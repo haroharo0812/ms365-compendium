@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Microsoft 365 統合ナレッジ集大成</title>
+<style>
+@page { size: A4; margin: 18mm 15mm 20mm 15mm; }
+:root{
+  --ink:#16202b; --sub:#4a5b6d; --line:#c9d4de; --line2:#e5ecf2;
+  --accent:#1f4e79; --accent2:#2b7a9b; --warn:#a5410a; --ok:#1c6b3f; --bg:#f5f8fa;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:"Yu Gothic","Meiryo","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink); font-size:9.4pt; line-height:1.72; margin:0;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1,h2,h3,h4{line-height:1.42; margin:0;}
+.part{
+  page-break-before:always; border-top:3px solid var(--accent);
+  margin:0 0 14pt 0; padding-top:10pt;
+}
+.part .pnum{font-size:8.6pt;letter-spacing:.22em;color:var(--accent2);font-weight:700;}
+.part h1{font-size:19pt;color:var(--accent);margin:2pt 0 6pt;letter-spacing:.02em;}
+.part .lead{font-size:9pt;color:var(--sub);border-left:3px solid var(--line);padding-left:8pt;margin-top:6pt;}
+h2{
+  font-size:12.6pt;color:var(--accent);margin:20pt 0 7pt;
+  border-bottom:1.6px solid var(--accent);padding-bottom:3pt;page-break-after:avoid;
+}
+h3{font-size:10.6pt;margin:14pt 0 5pt;color:#123a5c;page-break-after:avoid;
+   border-left:4px solid var(--accent2);padding-left:6pt;}
+h4{font-size:9.6pt;margin:10pt 0 3pt;color:#204a6b;page-break-after:avoid;}
+p{margin:0 0 6pt;}
+ul,ol{margin:0 0 7pt;padding-left:1.25em;}
+li{margin:0 0 2.5pt;}
+table{
+  width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:8.4pt;
+  page-break-inside:auto;
+}
+th,td{border:0.6pt solid var(--line);padding:3.4pt 5pt;vertical-align:top;text-align:left;}
+th{background:#e8eff5;font-weight:700;color:#12384f;}
+tbody tr:nth-child(even) td{background:#fafcfd;}
+tr{page-break-inside:avoid;}
+.small{font-size:8.2pt;color:var(--sub);}
+.box{border:0.8pt solid var(--line);background:var(--bg);padding:7pt 9pt;margin:8pt 0;page-break-inside:avoid;}
+.box.warn{border-color:#e2b48f;background:#fdf6f0;}
+.box.key{border-color:#9fc2d8;background:#f0f6fa;}
+.box.ok{border-color:#a8ceb6;background:#f2f9f4;}
+.box .bt{font-weight:700;font-size:9pt;margin-bottom:3pt;color:#123a5c;}
+.box.warn .bt{color:var(--warn);}
+.box.ok .bt{color:var(--ok);}
+.tag{
+  display:inline-block;font-size:7.4pt;padding:0.5pt 4pt;border-radius:2pt;
+  border:0.6pt solid var(--line);background:#fff;color:var(--sub);margin-right:3pt;white-space:nowrap;
+}
+.tag.v{border-color:#7fae8f;color:#1c6b3f;background:#f2f9f4;}
+.tag.o{border-color:#8fb4cf;color:#1f4e79;background:#eff6fb;}
+.tag.u{border-color:#d6b06a;color:#8a6212;background:#fdf9ef;}
+.tag.x{border-color:#d29a9a;color:#94282a;background:#fcf2f2;}
+code{font-family:"Consolas","Courier New",monospace;font-size:8.2pt;background:#eef3f7;padding:0 2pt;}
+/* cover */
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always;}
+.cover .eyebrow{font-size:9pt;letter-spacing:.34em;color:var(--accent2);font-weight:700;}
+.cover h1{font-size:31pt;line-height:1.3;color:var(--accent);margin:10pt 0 4pt;letter-spacing:.01em;}
+.cover h2{font-size:13pt;border:0;color:var(--sub);font-weight:500;margin:0 0 22pt;padding:0;}
+.cover .rule{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,#cfe0ea);margin:14pt 0 18pt;}
+.cover .meta{font-size:9.2pt;color:var(--sub);line-height:2;}
+.cover .scope{margin-top:26pt;border:0.8pt solid var(--line);padding:10pt 12pt;background:var(--bg);font-size:8.8pt;}
+.cover .scope b{color:var(--accent);}
+/* toc */
+.toc{page-break-after:always;}
+.toc h1{font-size:16pt;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4pt;margin-bottom:10pt;}
+.toc .l1{display:flex;justify-content:space-between;font-weight:700;font-size:10pt;color:var(--accent);margin:9pt 0 3pt;border-bottom:0.6pt dotted var(--line);}
+.toc .l2{display:flex;justify-content:space-between;font-size:8.8pt;margin:1.5pt 0 1.5pt 12pt;color:#2c3e50;}
+.toc .l2 span.t{flex:1;}
+.toc .pno{color:var(--sub);font-variant-numeric:tabular-nums;padding-left:6pt;}
+.kv{display:table;width:100%;}
+.kv>div{display:table-row;}
+.kv>div>span{display:table-cell;padding:2.6pt 5pt;border-bottom:0.6pt solid var(--line2);font-size:8.6pt;}
+.kv>div>span:first-child{width:32%;font-weight:700;color:#12384f;background:#f4f8fb;}
+.two{column-count:2;column-gap:12pt;}
+.two li{break-inside:avoid;}
+.nb{page-break-inside:avoid;}
+.fnote{font-size:8pt;color:var(--sub);border-top:0.6pt solid var(--line2);padding-top:4pt;margin-top:6pt;}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="eyebrow">MICROSOFT 365 KNOWLEDGE COMPENDIUM</div>
+  <h1>Microsoft 365 関連調査<br>統合ナレッジ集大成</h1>
+  <h2>M365 Copilot ／ Copilot Studio ／ Power Platform ／ セキュリティ統制 ／ 法令・内部統制 ／ 展開推進<br>— これまでの全調査・全成果物の内容を一冊に包括 —</h2>
+  <div class="rule"></div>
+  <div class="meta">
+    編集日：2026年9月8日<br>
+    対象期間：2026年6月下旬 〜 2026年9月上旬<br>
+    包括対象：Desktop\Calude 配下の Microsoft 関連成果物 約150ファイル（HTML／DOCX／PPTX／XLSX／MD／PS1）<br>
+    構成：全12部・付録2
+  </div>
+  <div class="scope">
+    <b>本書の性格</b>　個々の成果物への索引ではなく、<b>各成果物が確定させた事実・仕様・数値・設計判断を主題別に統合し直した「内容の集大成」</b>である。
+    原成果物の章立てを解体し、製品／ライセンス／仕様／統制／法令／展開／実装／基盤の軸で再編成した。巻末に全成果物インデックス（第XI部）と未確認事項一覧（第XII部）を置く。<br><br>
+    <b>凡例</b>　<span class="tag v">検証済</span>一次情報（Microsoft Learn・官公庁・公式IR）で逐語確認
+    <span class="tag o">公式</span>公式文書に記載
+    <span class="tag u">要確認</span>未確認・実機検証推奨
+    <span class="tag x">反証</span>調査により誤りと判明した想定
+  </div>
+</section>
+<section class="toc">
+<h1>目 次</h1>
+
+<div class="l1"><span>第 I 部　全体像と最重要確定事実</span><span class="pno" data-ref="part1">—</span></div>
+<div class="l2"><span class="t">1-1　プロジェクト全体マップ（何を・なぜ調べてきたか）</span><span class="pno" data-ref="s1-1">—</span></div>
+<div class="l2"><span class="t">1-2　時系列 — 2026年6月〜9月に確定したこと</span><span class="pno" data-ref="s1-2">—</span></div>
+<div class="l2"><span class="t">1-3　最重要確定事実 45</span><span class="pno" data-ref="s1-3">—</span></div>
+<div class="l2"><span class="t">1-4　反証された想定 — 前提にしてはいけないこと</span><span class="pno" data-ref="s1-4">—</span></div>
+
+<div class="l1"><span>第 II 部　製品体系・ライセンス・課金</span><span class="pno" data-ref="part2">—</span></div>
+<div class="l2"><span class="t">2-1　Copilot 製品ファミリーの全体像</span><span class="pno" data-ref="s2-1">—</span></div>
+<div class="l2"><span class="t">2-2　課金は「3つの財布」で考える</span><span class="pno" data-ref="s2-2">—</span></div>
+<div class="l2"><span class="t">2-3　行為別 課金マトリクス</span><span class="pno" data-ref="s2-3">—</span></div>
+<div class="l2"><span class="t">2-4　Copilot Credits 消費レート表</span><span class="pno" data-ref="s2-4">—</span></div>
+<div class="l2"><span class="t">2-5　価格一覧（日本円・USD）</span><span class="pno" data-ref="s2-5">—</span></div>
+<div class="l2"><span class="t">2-6　ゼロレート（No charge）の適用条件と逸脱境界</span><span class="pno" data-ref="s2-6">—</span></div>
+<div class="l2"><span class="t">2-7　損益分岐とライセンス層別設計（3案比較）</span><span class="pno" data-ref="s2-7">—</span></div>
+<div class="l2"><span class="t">2-8　有償ライセンスを外すと何が起きるか</span><span class="pno" data-ref="s2-8">—</span></div>
+<div class="l2"><span class="t">2-9　Power Platform ライセンスと課金二分法</span><span class="pno" data-ref="s2-9">—</span></div>
+<div class="l2"><span class="t">2-10　マネージド環境とライセンス準拠通知</span><span class="pno" data-ref="s2-10">—</span></div>
+
+<div class="l1"><span>第 III 部　Microsoft 365 Copilot 本体</span><span class="pno" data-ref="part3">—</span></div>
+<div class="l2"><span class="t">3-1　捉え方 —「1つの頭脳・多数の面・1つの土台」</span><span class="pno" data-ref="s3-1">—</span></div>
+<div class="l2"><span class="t">3-2　グラウンディングの地図</span><span class="pno" data-ref="s3-2">—</span></div>
+<div class="l2"><span class="t">3-3　面（アプリ）別の役割マップ</span><span class="pno" data-ref="s3-3">—</span></div>
+<div class="l2"><span class="t">3-4　他社AIとの構造比較 — なぜ「分かりにくい」のか</span><span class="pno" data-ref="s3-4">—</span></div>
+<div class="l2"><span class="t">3-5　部門別ユースケースと鉄板プロンプト</span><span class="pno" data-ref="s3-5">—</span></div>
+<div class="l2"><span class="t">3-6　高クオリティ成果物の作らせ方（3つのレバー）</span><span class="pno" data-ref="s3-6">—</span></div>
+<div class="l2"><span class="t">3-7　M365 Copilot で「できないこと」</span><span class="pno" data-ref="s3-7">—</span></div>
+
+<div class="l1"><span>第 IV 部　Copilot Studio 仕様と開発</span><span class="pno" data-ref="part4">—</span></div>
+<div class="l2"><span class="t">4-1　実行モデル — 決定論の層と確率の層</span><span class="pno" data-ref="s4-1">—</span></div>
+<div class="l2"><span class="t">4-2　オーケストレーション2方式</span><span class="pno" data-ref="s4-2">—</span></div>
+<div class="l2"><span class="t">4-3　ナレッジソースの仕様と制限</span><span class="pno" data-ref="s4-3">—</span></div>
+<div class="l2"><span class="t">4-4　クォータ・制限値 早見</span><span class="pno" data-ref="s4-4">—</span></div>
+<div class="l2"><span class="t">4-5　ツール・エージェントフロー・MCP・マルチエージェント</span><span class="pno" data-ref="s4-5">—</span></div>
+<div class="l2"><span class="t">4-6　チャネル別レンダリング差</span><span class="pno" data-ref="s4-6">—</span></div>
+<div class="l2"><span class="t">4-7　認証3方式と二層の認証</span><span class="pno" data-ref="s4-7">—</span></div>
+<div class="l2"><span class="t">4-8　指示制御の7原理と出力フォーマット確実度</span><span class="pno" data-ref="s4-8">—</span></div>
+<div class="l2"><span class="t">4-9　ALM とリリース手順（開発→本番）</span><span class="pno" data-ref="s4-9">—</span></div>
+<div class="l2"><span class="t">4-10　「できない」15ケースと代替提案</span><span class="pno" data-ref="s4-10">—</span></div>
+<div class="l2"><span class="t">4-11　図面・画像表示と引用（citation）制御</span><span class="pno" data-ref="s4-11">—</span></div>
+
+<div class="l1"><span>第 V 部　Power Platform</span><span class="pno" data-ref="part5">—</span></div>
+<div class="l2"><span class="t">5-1　構成製品とシードライセンスの境界</span><span class="pno" data-ref="s5-1">—</span></div>
+<div class="l2"><span class="t">5-2　Power Apps / Automate / PAD / Office Scripts</span><span class="pno" data-ref="s5-2">—</span></div>
+<div class="l2"><span class="t">5-3　SharePoint リスト vs Dataverse の分岐</span><span class="pno" data-ref="s5-3">—</span></div>
+<div class="l2"><span class="t">5-4　制限値（要求数・フロー・アプリ）</span><span class="pno" data-ref="s5-4">—</span></div>
+<div class="l2"><span class="t">5-5　AIハブと AI Builder クレジット廃止</span><span class="pno" data-ref="s5-5">—</span></div>
+<div class="l2"><span class="t">5-6　追加費用ゼロ 連携パターン集（P1〜P10）</span><span class="pno" data-ref="s5-6">—</span></div>
+<div class="l2"><span class="t">5-7　D365 ライセンス超過警告の構造</span><span class="pno" data-ref="s5-7">—</span></div>
+<div class="l2"><span class="t">5-8　環境ガバナンスと DLP（市民開発の統制）</span><span class="pno" data-ref="s5-8">—</span></div>
+
+<div class="l1"><span>第 VI 部　接続・連携・API</span><span class="pno" data-ref="part6">—</span></div>
+<div class="l2"><span class="t">6-1　Copilot への接続方式マップと判定フロー</span><span class="pno" data-ref="s6-1">—</span></div>
+<div class="l2"><span class="t">6-2　同期型／フェデレーテッド コネクタの仕様</span><span class="pno" data-ref="s6-2">—</span></div>
+<div class="l2"><span class="t">6-3　Box × M365 Copilot 4方式</span><span class="pno" data-ref="s6-3">—</span></div>
+<div class="l2"><span class="t">6-4　Graph API / JSON / Webhook</span><span class="pno" data-ref="s6-4">—</span></div>
+<div class="l2"><span class="t">6-5　RAG 構築 — Copilot Studio 単体 と Azure OpenAI 基盤</span><span class="pno" data-ref="s6-5">—</span></div>
+<div class="l2"><span class="t">6-6　基幹システム連携と Dr.Sum クッション設計</span><span class="pno" data-ref="s6-6">—</span></div>
+<div class="l2"><span class="t">6-7　接続先SaaSの安全性確認基準</span><span class="pno" data-ref="s6-7">—</span></div>
+
+<div class="l1"><span>第 VII 部　セキュリティ・ガバナンス・統制</span><span class="pno" data-ref="part7">—</span></div>
+<div class="l2"><span class="t">7-1　管理構造4層と「設定場所 早見表」</span><span class="pno" data-ref="s7-1">—</span></div>
+<div class="l2"><span class="t">7-2　エージェント管理の二層構造（実体と配布）</span><span class="pno" data-ref="s7-2">—</span></div>
+<div class="l2"><span class="t">7-3　過剰共有（オーバーシェアリング）— 全ての前提</span><span class="pno" data-ref="s7-3">—</span></div>
+<div class="l2"><span class="t">7-4　Microsoft Purview（ラベル・DLP・DSPM for AI）</span><span class="pno" data-ref="s7-4">—</span></div>
+<div class="l2"><span class="t">7-5　追加費用ゼロで組める DLP 具体案と副作用</span><span class="pno" data-ref="s7-5">—</span></div>
+<div class="l2"><span class="t">7-6　監査ログの二層構造（Dataverse 監査 vs Purview 監査）</span><span class="pno" data-ref="s7-6">—</span></div>
+<div class="l2"><span class="t">7-7　Web 検索グラウンディングのリスクと制御</span><span class="pno" data-ref="s7-7">—</span></div>
+<div class="l2"><span class="t">7-8　実インシデント・脆弱性の記録</span><span class="pno" data-ref="s7-8">—</span></div>
+<div class="l2"><span class="t">7-9　エージェント共有制限の仕様ギャップと代替策</span><span class="pno" data-ref="s7-9">—</span></div>
+<div class="l2"><span class="t">7-10　野良エージェントの棚卸しと検知→ブロック運用</span><span class="pno" data-ref="s7-10">—</span></div>
+<div class="l2"><span class="t">7-11　秘匿情報のAI処理 — 3方式のセキュリティ比較</span><span class="pno" data-ref="s7-11">—</span></div>
+<div class="l2"><span class="t">7-12　秘匿ラベルの設計と一括付与</span><span class="pno" data-ref="s7-12">—</span></div>
+<div class="l2"><span class="t">7-13　エンドポイントセキュリティ（CrowdStrike vs Microsoft統一）</span><span class="pno" data-ref="s7-13">—</span></div>
+<div class="l2"><span class="t">7-14　M365 設定変更の設計・運用（実行フェーズ）</span><span class="pno" data-ref="s7-14">—</span></div>
+
+<div class="l1"><span>第 VIII 部　法令・内部統制・責任あるAI</span><span class="pno" data-ref="part8">—</span></div>
+<div class="l2"><span class="t">8-1　前提 — 新しい規制対応ではなく既存義務のAI適用</span><span class="pno" data-ref="s8-1">—</span></div>
+<div class="l2"><span class="t">8-2　日本の法令（個情法・著作権法・不競法・特許法・AI推進法）</span><span class="pno" data-ref="s8-2">—</span></div>
+<div class="l2"><span class="t">8-3　日本政府の方針（AI事業者GL・AISI・人工知能基本計画）</span><span class="pno" data-ref="s8-3">—</span></div>
+<div class="l2"><span class="t">8-4　米国・EU・国際枠組み</span><span class="pno" data-ref="s8-4">—</span></div>
+<div class="l2"><span class="t">8-5　上場企業ガバナンス・J-SOX・IPE/EUC</span><span class="pno" data-ref="s8-5">—</span></div>
+<div class="l2"><span class="t">8-6　セキュリティ遵守事項カタログ（7章構造）</span><span class="pno" data-ref="s8-6">—</span></div>
+<div class="l2"><span class="t">8-7　利用ガイドライン骨子（10条構成）</span><span class="pno" data-ref="s8-7">—</span></div>
+
+<div class="l1"><span>第 IX 部　導入推進・展開・定着</span><span class="pno" data-ref="part9">—</span></div>
+<div class="l2"><span class="t">9-1　事例横断分析 — 6つの言えること</span><span class="pno" data-ref="s9-1">—</span></div>
+<div class="l2"><span class="t">9-2　国内16事例カタログ</span><span class="pno" data-ref="s9-2">—</span></div>
+<div class="l2"><span class="t">9-3　Work Trend Index と Forrester TEI</span><span class="pno" data-ref="s9-3">—</span></div>
+<div class="l2"><span class="t">9-4　Microsoft 公式の導入方法論</span><span class="pno" data-ref="s9-4">—</span></div>
+<div class="l2"><span class="t">9-5　KPI・効果測定の設計</span><span class="pno" data-ref="s9-5">—</span></div>
+<div class="l2"><span class="t">9-6　チャンピオン制度・研修・定着施策</span><span class="pno" data-ref="s9-6">—</span></div>
+<div class="l2"><span class="t">9-7　利用率底上げ（第0期＝目標と進め方の合意）</span><span class="pno" data-ref="s9-7">—</span></div>
+<div class="l2"><span class="t">9-8　実装判断の5段ラダーと8つのアンチパターン</span><span class="pno" data-ref="s9-8">—</span></div>
+
+<div class="l1"><span>第 X 部　エージェント実装カタログ</span><span class="pno" data-ref="part10">—</span></div>
+<div class="l2"><span class="t">10-1　実装した型の一覧</span><span class="pno" data-ref="s10-1">—</span></div>
+<div class="l2"><span class="t">10-2　模範3種（確実回答型・複雑分岐型・PP連携型）</span><span class="pno" data-ref="s10-2">—</span></div>
+<div class="l2"><span class="t">10-3　基幹システム回答エージェント — 4世代の設計変遷</span><span class="pno" data-ref="s10-3">—</span></div>
+<div class="l2"><span class="t">10-4　PCトラブルナビ（社内ヘルプデスク横展開）</span><span class="pno" data-ref="s10-4">—</span></div>
+<div class="l2"><span class="t">10-5　汎用3エージェント（経費・人件費・ヘルプデスク）</span><span class="pno" data-ref="s10-5">—</span></div>
+<div class="l2"><span class="t">10-6　保守点検アシスタント（Copilot Studio × ATK）</span><span class="pno" data-ref="s10-6">—</span></div>
+<div class="l2"><span class="t">10-7　その他の実装（工事管理・議事録・Excel限定 ほか）</span><span class="pno" data-ref="s10-7">—</span></div>
+<div class="l2"><span class="t">10-8　実装知見の集約（つまずきと定石）</span><span class="pno" data-ref="s10-8">—</span></div>
+
+<div class="l1"><span>第 XI 部　開発基盤・Azure・運用ツール</span><span class="pno" data-ref="part11">—</span></div>
+<div class="l2"><span class="t">11-1　プロコード拡張ポイント（C# 中心）</span><span class="pno" data-ref="s11-1">—</span></div>
+<div class="l2"><span class="t">11-2　Microsoft 365 Agents Toolkit と Agents SDK</span><span class="pno" data-ref="s11-2">—</span></div>
+<div class="l2"><span class="t">11-3　Azure OpenAI / Microsoft Foundry</span><span class="pno" data-ref="s11-3">—</span></div>
+<div class="l2"><span class="t">11-4　帳票 AI-OCR・構造化抽出</span><span class="pno" data-ref="s11-4">—</span></div>
+<div class="l2"><span class="t">11-5　基幹システム構築と Azure IaaS 設計</span><span class="pno" data-ref="s11-5">—</span></div>
+<div class="l2"><span class="t">11-6　PowerShell 管理・納品ツール</span><span class="pno" data-ref="s11-6">—</span></div>
+<div class="l2"><span class="t">11-7　センサー×クラウドAI（周辺領域）</span><span class="pno" data-ref="s11-7">—</span></div>
+
+<div class="l1"><span>第 XII 部　成果物インデックスと未確認事項</span><span class="pno" data-ref="part12">—</span></div>
+<div class="l2"><span class="t">12-1　成果物一覧（12カテゴリ・約150件）</span><span class="pno" data-ref="s12-1">—</span></div>
+<div class="l2"><span class="t">12-2　未確認事項の総覧</span><span class="pno" data-ref="s12-2">—</span></div>
+<div class="l2"><span class="t">12-3　時限性のある日付（ウォッチリスト）</span><span class="pno" data-ref="s12-3">—</span></div>
+<div class="l2"><span class="t">12-4　用語集</span><span class="pno" data-ref="s12-4">—</span></div>
+</section>
+<section class="part">
+  <div class="pnum">P A R T　I</div>
+  <h1 id="part1">全体像と最重要確定事実</h1>
+  <div class="lead">本部は、以降の全11部の要約であり、同時に「調べた結果、何が確定したのか」だけを抜き出した層である。個別の根拠・手順は該当部を参照。</div>
+</section>
+
+<h2 id="s1-1">1-1　プロジェクト全体マップ（何を・なぜ調べてきたか）</h2>
+
+<p>一連の調査・成果物は、単発の技術調査の集積ではなく、<b>「上場企業・約1,000〜1,500名規模のテナントに Microsoft 365 Copilot を安全に展開し、使われる状態まで持っていく」</b>という一本の実務課題から派生している。派生の筋は次の6系統に整理できる。</p>
+
+<table>
+<tr><th style="width:16%">系統</th><th style="width:34%">出発点となった問い</th><th>到達した答え（本書での所在）</th></tr>
+<tr><td><b>A. 製品理解</b></td><td>Copilot／Copilot Studio／Power Platform は何がどこまでできるのか</td><td>仕様総覧・制限値・チャネル差・オーケストレーション2方式の確定 → 第III・IV・V部</td></tr>
+<tr><td><b>B. お金</b></td><td>何をすると課金が発生するのか。ゼロ円の境界はどこか</td><td>「3つの財布」モデル、消費レート表、ゼロレート適用条件、ゼロコスト連携10パターン → 第II・V部</td></tr>
+<tr><td><b>C. 統制</b></td><td>秘匿情報（図面等）を守りながら開放するには何を設定するのか</td><td>管理構造4層＋設定場所早見表、E3範囲のDLP具体案、監査ログ二層構造 → 第VII部</td></tr>
+<tr><td><b>D. 法令</b></td><td>生成AI利用は新しい規制対応なのか</td><td>既存義務（会社法・J-SOX・個情法・不競法）のAI適用であるという整理 → 第VIII部</td></tr>
+<tr><td><b>E. 展開</b></td><td>なぜ配っても使われないのか</td><td>事例横断分析（業務ルール化が効く／教育コスト＞ライセンス費）→ 第IX部</td></tr>
+<tr><td><b>F. 実装</b></td><td>実際にエージェントを作ると何が起きるのか</td><td>模範3種〜基幹回答型4世代の設計変遷、つまずきと定石 → 第X部</td></tr>
+</table>
+
+<div class="box key">
+<div class="bt">全系統を貫く3つの大原則</div>
+<b>原則1｜Copilotは既存のアクセス権を継承する。</b>したがって過剰共有（オーバーシェアリング）の是正が、他のあらゆる統制の前提になる。<br>
+<b>原則2｜テナント内データは基盤モデルの学習に使われない（EDP）。ただし職場アカウントでのサインイン時に限る。</b>個人アカウント利用・Web検索クエリはこの枠組みの外側に出る。<br>
+<b>原則3｜技術で担保できるのは「検出・制限・記録」まで。</b>最終判断は人に残る。技術統制はゼロリスク化の手段ではなく、説明責任を果たすための証跡である。
+</div>
+
+<h2 id="s1-2">1-2　時系列 — 2026年6月〜9月に確定したこと</h2>
+
+<table>
+<tr><th style="width:14%">時期</th><th style="width:26%">フェーズ</th><th>この期間に確定した主要事実</th></tr>
+<tr><td>2026年6月下旬</td><td>製品理解・手順書整備</td><td>Copilot Studio／Power Apps／Power Automate／SharePoint／RAG／基幹システム構築の各手順書を整備。「開発環境で作る」「公開しないと反映されない」といった運用上の大原則を確立</td></tr>
+<tr><td>6/28〜29</td><td>全社展開資料一式</td><td>活用ガイド・利用規程・経営説明・ROI試算・取締役会資料・実装マトリクス・Cowork関連。ROIの損益分岐＝1人月1.5時間削減という基準値を確定</td></tr>
+<tr><td>7月上旬</td><td>セキュリティ・統制の検討開始</td><td>Purview完全ガイド、秘匿ラベル設計、秘匿情報AI処理の3方式比較、Box連携調査、責任あるAI政策法令。「Graphコネクタ経由の外部コンテンツに秘密度ラベルは効かない」を確定</td></tr>
+<tr><td>7月中旬</td><td>調査報告書ラッシュ</td><td>Power Platform仕様（25クレーム検証）／市民開発禁止／ライセンス起点／Box API連携4方式／DLP・監査ログ／接続6方式。<b>「ライセンスでは市民開発を止められない」「課金境界はトリガーで決まる」</b>を確定</td></tr>
+<tr><td>7月下旬</td><td>Copilot Studio 展開実務</td><td>PowerApps連携（AdaptiveCard＋エージェントフローでPower Apps不要）／ゼロコストパターン集／パイロット／<b>エージェント共有制限の仕様ギャップ（MC1138797）</b>／モデルエージェント3種／高度学習書／管理者ロール依頼</td></tr>
+<tr><td>8月上旬</td><td>設定変更の実行フェーズ</td><td>M365設定パラメータシート・運用設計・管理責任者説明資料・エージェントリリース手順・管理構造全体図（4層＋設定場所早見表）</td></tr>
+<tr><td>8月中旬</td><td>リファレンス整備と実装</td><td>4管理センター全機能一覧609行。基幹システム回答エージェントの設計→ChoiceSet構成→シンプル複合構成への設計変遷。<b>M365 Copilot USL 保有者は全行 No charge</b> を公式確認</td></tr>
+<tr><td>8月下旬〜9月上旬</td><td>周辺領域への拡張</td><td>PowerShell納品ツール3本／EDR比較（CrowdStrike vs Microsoft統一）／Azure OpenAI・Foundry（On Your Data 2026-10-14 廃止／AI Builderクレジット 2026-11 消滅）／3,000名規模 Azure IaaS 設計</td></tr>
+</table>
+
+<h2 id="s1-3">1-3　最重要確定事実 45</h2>
+<p class="small">以下はすべて一次情報（Microsoft Learn／公式価格ページ／Message Center／官公庁文書／公式IR）で確認済み、または敵対的検証を通過した事項。詳細と出典位置は各部を参照。</p>
+
+<h3>ライセンス・課金</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:60%">確定事実</th><th>含意</th></tr>
+<tr><td>1</td><td>Microsoft 365 Copilot ＝ <b>¥4,497／ユーザー／月</b>（年間サブスクリプション・税別・公式日本価格）</td><td>時間単価¥3,000なら月1.5時間の削減で損益分岐</td></tr>
+<tr><td>2</td><td>Microsoft 365 Copilot Chat は対象M365プラン保有者に<b>追加費用なし</b>で提供される（Web接地チャット・ファイルアップロード・Pages・画像生成を含む）</td><td>「Copilotを持っていない人はゼロ」ではない</td></tr>
+<tr><td>3</td><td>M365 Copilot ライセンス保有者がエージェントを利用する場合、公式レート表の主要行は<b>すべて No charge（ゼロレート）</b></td><td>社内エージェント展開の追加費用ゼロ設計が成立する根拠</td></tr>
+<tr><td>4</td><td>ただしゼロレートには例外がある。<b>エージェントフローの「エージェントが呼び出したとき」以外のトリガー・Computer Use・本人IDに紐づかない自律実行</b>は有償保有者でも課金</td><td>自律起動を入れた瞬間に課金モデルが変わる</td></tr>
+<tr><td>5</td><td>Copilot Credits パック＝<b>$200／月＝25,000クレジット（¥29,985）</b>、従量は $0.01／クレジット。2026-04-20以降、前払いパックは Azure サブスクリプション不要</td><td>非保有者に社内データ参照を許す場合の唯一の道</td></tr>
+<tr><td>6</td><td>主要レート：クラシック応答1／生成応答2／エージェントアクション5／<b>テナントGraphグラウンディング10</b>／エージェントフロー13（100アクション毎）／コンテンツ処理8（ページ毎）</td><td>社内データ参照が最も高い。1回≒10クレジット＝$0.1</td></tr>
+<tr><td>7</td><td>Power Apps Premium ¥2,998（2,000席以上 ¥1,799）／Power Automate Premium ¥2,248／Process ¥22,488／<b>Dataverse 追加容量 ¥5,997／GB／月</b></td><td>Premium境界を越えると全利用者課金になる</td></tr>
+<tr><td>8</td><td><b>ライセンスでは市民開発（Copilot Studio でのエージェント作成）を止められない。</b>止めるのは DLP データポリシー・発行無効化・環境ルーティング・作成者グループ制限の組合せ</td><td>「ライト権限に落とす」案は非推奨</td></tr>
+<tr><td>9</td><td>AI Builder クレジットは <b>2026年11月1日に消滅</b>し、Copilot Credits へ統合される（移行期はデュアルモード）</td><td>AI Builder前提の費用設計は作り直しが必要</td></tr>
+<tr><td>10</td><td>マネージド環境化すると、<b>環境内の全利用者にプレミアムライセンスが要求される</b>。ライセンス準拠通知は2026年6月に開始済み</td><td>既定環境のマネージド化は影響人数の事前見積りが必須</td></tr>
+<tr><td>11</td><td>Copilot Studio 内で作成した<b>エージェントフローは Power Automate ライセンス不要</b>（公式FAQ明記）。消費は13クレジット／100アクション</td><td>Premiumコネクタ利用時のライセンス設計が変わる</td></tr>
+<tr><td>12</td><td>Power Automate の標準コネクタのみのクラウドフローは E3 のシード権で<b>追加費用ゼロ</b>。Premiumコネクタ／Dataverse に触れた瞬間に課金</td><td>課金境界は「トリガー」と「コネクタ分類」で決まる</td></tr>
+</table>
+
+<h3>仕様・制限</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:60%">確定事実</th><th>含意</th></tr>
+<tr><td>13</td><td>ナレッジソースは<b>全種類合計500／エージェント</b>。ファイルは512MB／件・500件まで。SharePointは生成オーケストレーション時<b>最大25 URL</b></td><td>SharePoint全域を舐めさせる設計は不可</td></tr>
+<tr><td>14</td><td>SharePointファイルサイズ上限は、作成者がM365 Copilotライセンスなしで<b>7MB未満</b>、テナントにライセンス＋テナントGraphグラウンディング有効で<b>200MB（PDF/PPTX/DOCXは512MB）</b></td><td>「ファイルが読まれない」の典型原因</td></tr>
+<tr><td>15</td><td>SharePointリストは最大15リスト・合計120,000行（1リスト35,000行）、<b>クエリは先頭2,048行</b>、ルックアップ列12以下</td><td>大規模台帳のナレッジ化は成立しない</td></tr>
+<tr><td>16</td><td><b>秘密度ラベル（Confidential等）付き・パスワード保護文書はインデックスされない</b></td><td>ラベル運用とナレッジ設計は衝突しうる</td></tr>
+<tr><td>17</td><td>Adaptive Card は Teams＝スキーマ1.5まで、Web Chat＝1.6（Action.Execute不可）、<b>M365 Copilotチャネルでは Action.Execute 不可・カードは応答の最後にまとめて表示・埋め込みURLが削除される場合がある</b></td><td>チャネルを跨いだ「同じ見え方」は保証されない</td></tr>
+<tr><td>18</td><td><b>M365 Copilotチャネルでは Image メッセージ・Basic card・動画・GIF が表示されない。</b>画像表示は Adaptive Card 経由のみ</td><td>図面回答は Adaptive Card 一択</td></tr>
+<tr><td>19</td><td>ユーザーからのファイル添付は<b>全チャネル共通で不可</b></td><td>「写真を送って質問」は Copilot Studio 単体では成立しない</td></tr>
+<tr><td>20</td><td>エージェントフローの同期応答は<b>100秒以内</b>。超える処理は「受付だけ返して後から通知」構成にする</td><td>重い照合処理を会話中に走らせない</td></tr>
+<tr><td>21</td><td>Power Automate はアクション500／フロー、実行時間上限30日、実行履歴保持30日、<b>90日間トリガーされないフローは停止対象</b></td><td>年次フローは意図的に空実行が要る</td></tr>
+<tr><td>22</td><td>接続エージェント／子エージェントは<b>生成専用であり、子のUIは親会話に表示されない</b>。選択肢6個上限の回避手段としては不適</td><td>深い階層は独立エージェント分割＋ディープリンク誘導で解く</td></tr>
+<tr><td>23</td><td>GA済みの Copilot 機能は<b>管理者がオフにできない</b>（オフにするにはテナント管理者がサポート起票）</td><td>「全部止める」前提の統制設計は破綻する</td></tr>
+</table>
+
+<h3>統制・セキュリティ</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:60%">確定事実</th><th>含意</th></tr>
+<tr><td>24</td><td><b>Graphコネクタ経由の外部アイテム（Box等）には Purview 秘密度ラベル・DLP が効かない</b>（Microsoft公式明記）</td><td>Box連携の統制はランタイム型の選択かBox側で行う</td></tr>
+<tr><td>25</td><td>エージェントの「共有」制限設定は<b>組織全体共有リンクの作成者を制限するだけで、個別共有は対象外</b>（MC1138797）</td><td>「共有全面禁止」は機能ギャップ。事後統制で補う</td></tr>
+<tr><td>26</td><td>Purview 監査 (Standard) は E3 に包含され既定で有効。保持は<b>180日固定</b>。Copilot対話は <code>CopilotInteraction</code> として既に記録されている</td><td>「監査対象外」でも既にログは出ている</td></tr>
+<tr><td>27</td><td>Dataverse 監査と Purview 監査は別物。Dataverse は<b>変更前後値を保持し既定 Forever</b>、Purview は読み取り・エクスポートを含むが<b>変更前後値は送られない</b></td><td>フォレンジックには両方が要る</td></tr>
+<tr><td>28</td><td><b>Web検索（Bingグラウンディング）のクエリは EDP の中核契約枠組みの外側</b>にある。原則は数語のクエリだが、機密文書由来の断片が境界外に出る例外がMicrosoft自身により明記されている</td><td>Web検索制御が最も直接的な秘匿対策</td></tr>
+<tr><td>29</td><td><b>EchoLeak（CVE-2025-32711、CVSS 9.3 Critical）</b>＝ゼロクリックでの M365 Copilot 経由データ流出。契約保証は技術的脆弱性を防がない</td><td>「契約で守られている」は統制の代替にならない</td></tr>
+<tr><td>30</td><td>Purview DLP の「プロンプト処理自体の拒否」は<b>override（上書き）の仕組みが文書化されていない</b>。まずは「Web検索のみ遮断」から導入すべき</td><td>誤検知時に業務が止まる</td></tr>
+<tr><td>31</td><td>Power Platform DLP はコネクタ利用のみを制御対象とし、<b>ブラウザ経由の個人AI利用は止められない</b>。E3範囲の代替は Defender for Endpoint P1 のWebコンテンツフィルタ＋Edge URLBlocklist＋Tenant Restrictions v2 の3点セット</td><td>Shadow AI 対策はDLPの外側にある</td></tr>
+<tr><td>32</td><td>Restricted SharePoint Search (RSS) は<b>2026年7月31日から新規有効化不可</b>。後継は Restricted Content Discovery (RCD)</td><td>RSS前提の設計は作り直し</td></tr>
+<tr><td>33</td><td>Power Platform DLP でコネクタをブロックすると、<b>接続されたMCPサーバーのツールも同時にブロックされる</b></td><td>MCP統制はコネクタ統制と一体</td></tr>
+<tr><td>34</td><td>「Data sharing for Dynamics 365 Copilot and Power Platform Copilot AI Features」＝Microsoftによる入出力の人間レビュー許可。<b>既定は無効</b></td><td>秘匿情報を扱うテナントは無効維持</td></tr>
+<tr><td>35</td><td>日本リージョンの環境でも、<b>Copilot Studio の生成AI処理先は米国</b>（Move data across regions の同意が前提）</td><td>データレジデンシー説明で必ず論点化する</td></tr>
+<tr><td>36</td><td>Microsoft Defenderスイート（旧 M365 E5 Security）＝<b>¥1,799／ユーザー／月</b>。E3保有が前提で、MDE P2＋Defender for Office P2＋Defender for Identity＋Defender for Cloud Apps＋Entra ID P2 を内包</td><td>EDR導入時のMicrosoft案の基準額</td></tr>
+</table>
+
+<h3>接続・データ</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:60%">確定事実</th><th>含意</th></tr>
+<tr><td>37</td><td>同期型コネクタ（プレビルト）は<b>M365ライセンスのテナントならインデックス化に追加費用なし</b>（公式明記）。ただしCopilotの回答に使わせるには利用者のCopilotライセンスが必要</td><td>「コネクタは高い」は誤解</td></tr>
+<tr><td>38</td><td>フェデレーテッドコネクタは<b>照会する全ユーザーに M365 Copilot アドオン（またはE7）が必須</b>。Copilot Studio ライセンス／従量課金では利用できない。<b>Box は現時点で公開一覧に無い</b></td><td>非保有者への展開手段にならない</td></tr>
+<tr><td>39</td><td>Box Copilot Connector（同期型）の対象は<b>ユーザーの Favorites／Recents のみ・20万ファイル／テナント上限・除外指定不可</b>。増分クロールはACL変更を反映しない</td><td>「Box全域が検索できる」わけではない</td></tr>
+<tr><td>40</td><td>Box AI Agent in Copilot（ランタイム型・GA）は<b>全Boxプランに含まれ追加費用なし・Box AIユニット消費なし</b>。本人のBox権限を実行時に適用</td><td>統制上いちばん素直な方式＝推奨主軸</td></tr>
+<tr><td>41</td><td>Copilot Studio で Box を使う場合、<b>「Maker資格情報」に切り替えた瞬間に権限の壁が消える</b></td><td>設計上の最大の分岐点</td></tr>
+<tr><td>42</td><td>Azure OpenAI の <b>On Your Data は2026年10月14日に廃止</b>。RAGは別方式（Foundry Agent Service／自前構成等）へ移行が必要</td><td>既存PoCの作り直し要否を早期判断</td></tr>
+</table>
+
+<h3>展開・実装</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:60%">確定事実</th><th>含意</th></tr>
+<tr><td>43</td><td>Forrester TEI の複合組織モデルでは、3年現在価値で<b>教育・習熟コスト $6.9M ＞ ライセンス費 $5.7M</b>（新規1人あたり公式研修10時間＋年6時間の自己習熟）</td><td>教育を「付け足し」で見積もると失速する</td></tr>
+<tr><td>44</td><td>効いているのは推奨ではなく<b>業務ルール化</b>。NTTドコモは「議論は人・議事録はCopilot」「上司提出前にCopilotが一次レビュー」を業務前提にし、配備1か月で MAU 90%</td><td>KPIを「利用率」から「業務ルール」へ移す</td></tr>
+<tr><td>45</td><td>東京建物は<b>あえてCopilot Studioではなくエージェントビルダーに限定</b>し、1年弱で事業部門社員が約500体を作成。方針は「教えすぎない・作り込みすぎない」</td><td>高機能より「作れる人が多い」が勝つ</td></tr>
+</table>
+
+<h2 id="s1-4">1-4　反証された想定 — 前提にしてはいけないこと</h2>
+<p class="small">各調査の敵対的検証で <b>refuted</b>（誤り）と判定された想定。社内説明や設計の前提から外す必要がある。</p>
+
+<table>
+<tr><th style="width:38%">よくある想定 <span class="tag x">反証</span></th><th>調査結果</th></tr>
+<tr><td>「社内データへの接地（work grounding）は有償ライセンスでしか使えない」</td><td>PAYG（従量課金）により、無償 Copilot Chat ユーザーにも work接地チャット・テナント接地エージェントをオプション提供できる。「有償か、ゼロか」の二択ではない</td></tr>
+<tr><td>「有償ライセンス保有者なら拡張機能は全部ゼロレート」</td><td>ゼロレートは範囲限定。エージェントフローの他トリガー、Computer-Using Agent、本人IDに紐づかない自律実行は有償保有者でも課金</td></tr>
+<tr><td>「ライセンスを絞れば市民開発を禁止できる」</td><td>作成能力はライセンスに紐づかない。DLP・発行無効化・環境ルーティング・作成者セキュリティグループの組合せでのみ実質禁止が構成できる</td></tr>
+<tr><td>「エージェントの共有制限を有効にすれば共有を止められる」</td><td>設定対象は組織全体共有リンクの作成者制限のみ。個別共有（ユーザー／グループ指定）は対象外（MC1138797）</td></tr>
+<tr><td>「接続エージェント（子エージェント）を使えば選択肢6個上限を回避できる」</td><td>子エージェントは生成専用で、子のUI（選択肢・カード）は親会話に表示されない。上限回避には使えない</td></tr>
+<tr><td>「Copilot Studio の試用版でも公開して検証できる」</td><td>試用版は公開不可に仕様変更済み。個人検証は Business Premium＋M365 Copilot の実ライセンスで行う必要がある</td></tr>
+<tr><td>「Purview を入れれば Box 上のファイルも守れる」</td><td>Box は Purview DLP のネイティブ保護ロケーションではない。Graphコネクタ経由の外部アイテムにはラベルもDLPも効かない。MDCA／Box Shield との役割分担が必要</td></tr>
+<tr><td>「Power Platform DLP でブラウザからの ChatGPT 利用を止められる」</td><td>DLPの執行点はコネクタのみ。ブラウザ操作は Power Platform のランタイムを通らないため対象外</td></tr>
+<tr><td>「ビル管理法の室温基準は17〜28℃」</td><td>18〜28℃（建築物衛生法施行令）。※周辺領域の調査で訂正済み</td></tr>
+<tr><td>「Copilot は学習に使われないので何を入れても安全」</td><td>「学習に使われない」≠「保存されない・アクセスされない」。プロンプト・応答は保持され、管理者・監査・eDiscovery からアクセス可能であり、法的開示要求の対象にもなり得る</td></tr>
+</table>
+<section class="part">
+  <div class="pnum">P A R T　II</div>
+  <h1 id="part2">製品体系・ライセンス・課金</h1>
+  <div class="lead">「何をすると、いくら、誰に課金されるのか」。この問いに答えられないと、設計は必ずどこかで止まる。本部は調査で確定した価格・レート・境界を一箇所に集約したものである。価格はすべて 2026年7〜8月時点の公式掲載値（税別）。</div>
+</section>
+
+<h2 id="s2-1">2-1　Copilot 製品ファミリーの全体像</h2>
+
+<table>
+<tr><th style="width:20%">製品</th><th style="width:26%">正体</th><th>できること／位置づけ</th></tr>
+<tr><td><b>Microsoft 365 Copilot Chat</b></td><td>対象M365プランに包含（追加費用なし）</td><td>Webグラウンディングのチャット、ファイルアップロード、Copilot Pages、画像生成。<b>組織データには接地しない</b>（既定）。「指示＋公開Webのみ」の宣言型エージェントの利用も無償・既定有効</td></tr>
+<tr><td><b>Microsoft 365 Copilot</b>（有償アドオン）</td><td>¥4,497／人／月</td><td>work接地チャット（ファイル・会議・メール）、Word/Excel/PowerPoint/Teams等のアプリ内Copilot、SharePointエージェント、Analyst／Researcher、Copilot Analytics、SharePoint Advanced Management。エージェント利用のゼロレートもここに紐づく</td></tr>
+<tr><td><b>Copilot Studio</b></td><td>エージェント開発基盤（Power Platform上）</td><td>ローコードでの宣言型／カスタムエージェント作成。実行基盤は Power Platform 環境＋Dataverse。課金は Copilot Credits</td></tr>
+<tr><td><b>エージェントビルダー</b>（Agent Builder）</td><td>M365 Copilot 内の軽量作成機能</td><td>ノーコード。実体は Power Platform 側に持つが<b>統制はM365管理センター側</b>という「ねじれ」がある</td></tr>
+<tr><td><b>Microsoft 365 Agents Toolkit</b></td><td>プロコード開発ツール（旧 Teams Toolkit）</td><td>宣言型／カスタムエンジンエージェントをコードで開発。VS Code／Visual Studio／CLI</td></tr>
+<tr><td><b>Cowork</b></td><td>M365 Copilot 上のエージェント型ワークスペース</td><td>Anthropic をサブプロセッサとして利用。<b>Purview DLP 非対応</b>（GA直後の成熟度ギャップ）。Copilot Credits を消費</td></tr>
+<tr><td><b>Microsoft 365 E7</b></td><td>上位SKU</td><td>Copilot 相当を内包。フェデレーテッドコネクタ利用条件を満たす</td></tr>
+</table>
+
+<h3>エージェントの二類型（全ツール共通の前提概念）</h3>
+<table>
+<tr><th style="width:22%">類型</th><th>定義と特徴</th></tr>
+<tr><td><b>宣言型エージェント</b><br>（Declarative Agent / DA）</td><td>Copilot のオーケストレーター・モデルをそのまま使い、「指示・ナレッジ・アクション」を宣言するだけで作る。M365のセキュリティ・コンプライアンスをそのまま継承。実装が速い</td></tr>
+<tr><td><b>カスタムエンジンエージェント</b><br>（Custom Engine Agent / CEA）</td><td>オーケストレーションとモデルを自前で持つ。①独自オーケストレーション（複雑ワークフロー・厳密な業務ルール・複数システム統合。公式例：与信審査）②自前／ドメイン特化モデル ③Teams会議での複数ユーザー協働 ④M365外チャネル ⑤プロアクティブ起動 ⑥既存社外アシスタントのM365統合 — このいずれかが必要になった時が移行トリガー（公式の5＋1条件）</td></tr>
+</table>
+
+<h2 id="s2-2">2-2　課金は「3つの財布」で考える</h2>
+
+<table>
+<tr><th style="width:22%">財布</th><th style="width:26%">正体</th><th>何を賄うか</th></tr>
+<tr><td><b>① 無償枠</b><br>(Copilot Chat)</td><td>M365サブスクリプション（E3等）に自動包含。追加ライセンス不要</td><td>Webグラウンディングのチャット、ファイルアップロード、Copilot Pages、画像生成。「指示＋公開Webのみ」の宣言型エージェント利用も無償・既定有効。<b>組織データには接地しない</b></td></tr>
+<tr><td><b>② ユーザー単位の有償アドオン</b><br>(Microsoft 365 Copilot)</td><td>¥4,497／人／月</td><td>work接地チャット、アプリ内Copilot、SharePointエージェント、Analyst／Researcher、Copilot Analytics、SharePoint Advanced Management。<b>エージェント利用のゼロレートもこの財布に含まれる</b></td></tr>
+<tr><td><b>③ テナント単位の従量課金</b><br>(Copilot Credits)</td><td>(a) PAYGメーター（Azureサブスク経由・月末実費）<br>(b) 事前購入プラン<br>(c) 前払いパック ¥29,985／月＝25,000クレジット<br>※2026-04-20以降、前払いパックはAzureサブスク不要</td><td>無償ユーザーによるテナントデータ接地エージェントの利用。有償保有者でも例外的に課金される操作（他トリガーのエージェントフロー・CUA・自律実行）。オプションで work接地チャット自体を無償ユーザーへ提供することも可能</td></tr>
+</table>
+
+<h2 id="s2-3">2-3　行為別 課金マトリクス</h2>
+<table>
+<tr><th style="width:30%">行為</th><th style="width:23%">有償 M365 Copilot 保有者</th><th>無償 Copilot Chat ユーザー（E3のみ）</th></tr>
+<tr><td>(a) Copilot Chat での通常チャット（Web検索接地）</td><td>可・追加費用なし</td><td>可・追加費用なし（m365copilot.com／Teams／Outlook 等）</td></tr>
+<tr><td>(b) ファイルアップロード／Pages／画像生成</td><td>可</td><td>可・無償枠に含まれる</td></tr>
+<tr><td>(c) 社内データを参照する回答（work接地：SPO／OneDrive／メール／会議）</td><td>可・ライセンス内包</td><td><b>既定は不可。</b>PAYGセットアップでオプション提供可（従量課金）</td></tr>
+<tr><td>(d) Officeアプリ内 Copilot（Word/Excel/PPT/OneNote）</td><td>可・ライセンス内包</td><td><b>不可。</b>2026年5月の変更でアドオン未保有者のアプリ内 Copilot Chat 自体も削除（2,000席超テナント）。従量課金でも買えない＝有償ライセンス限定機能</td></tr>
+<tr><td>(e) エージェントビルダーでのエージェント作成</td><td>可（SPOナレッジ等フル機能）</td><td>条件付き可：ビルダー自体は「有償保有者 または PAYG有効テナントのユーザー」が対象。無課金テナントでは<b>指示＋公開Webのみ</b>、SPOナレッジ追加不可</td></tr>
+<tr><td>(f) 同エージェントの利用 — 指示＋公開Webのみ</td><td>可・追加費用なし</td><td>可・追加費用なし・既定で有効</td></tr>
+<tr><td>(f') 同 — SharePointナレッジ等テナントデータ参照</td><td>可・<b>ゼロレート</b></td><td>従量課金（Copilot Credits）・既定オフ。課金未設定なら機能制限＝動かない</td></tr>
+<tr><td>(g) Copilot Studio 製エージェントの利用（M365 Copilot／Chatチャネル）</td><td>可・ゼロレート（クラシック／生成応答・Graphグラウンディング。例外は 2-6）</td><td>従量課金で可。「利用は per-user Copilot ライセンスではなく Copilot Credits で賄われる」（公式）</td></tr>
+</table>
+
+<h2 id="s2-4">2-4　Copilot Credits 消費レート表</h2>
+<p class="small">公式レート表（2026-08-03 更新版で確認）。右列は M365 Copilot ライセンス保有ユーザーが利用した場合。</p>
+<table>
+<tr><th style="width:44%">機能</th><th style="width:26%">消費レート</th><th>M365 Copilot 保有者</th></tr>
+<tr><td>クラシック回答</td><td>1 クレジット</td><td>No charge</td></tr>
+<tr><td>生成回答</td><td>2 クレジット</td><td>No charge</td></tr>
+<tr><td>エージェントアクション（トリガー・Deep reasoning・トピック遷移・Computer use を含む）</td><td>5 クレジット</td><td>No charge（<b>※Computer use は対象外＝課金</b>）</td></tr>
+<tr><td>テナントGraphグラウンディング（社内データ参照）</td><td>10 クレジット</td><td>No charge</td></tr>
+<tr><td>エージェントフローアクション（100アクションあたり）</td><td>13 クレジット</td><td>No charge（<b>※「エージェントがフローを呼び出したとき」トリガー経由のみ</b>）</td></tr>
+<tr><td>テキスト・生成AIツール basic（10応答あたり）</td><td>1 クレジット</td><td>No charge</td></tr>
+<tr><td>同 standard（10応答あたり）</td><td>15 クレジット</td><td>No charge</td></tr>
+<tr><td>同 premium（10応答あたり／10クレジット per 1Kトークン）</td><td>100 クレジット</td><td>No charge</td></tr>
+<tr><td>コンテンツ処理ツール（1ページあたり）</td><td>8 クレジット</td><td>No charge</td></tr>
+<tr><td>音声（Classic／GenAI／Premium GenAI）</td><td>10／35／75 クレジット/分</td><td>表上は Core agent activity included</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">超過時の強制措置</div>
+前払い容量の <b>125% 到達でエージェントが無効化</b>され、管理者へ通知される。エージェント単位の月次上限（Hard stop）を Power Platform 管理センターで設定できるため、統制期は必ず上限を入れる。
+</div>
+
+<h2 id="s2-5">2-5　価格一覧（日本円・USD）</h2>
+<table>
+<tr><th style="width:44%">品目</th><th style="width:26%">米ドル</th><th>日本円（税抜）</th></tr>
+<tr><td>Microsoft 365 Copilot</td><td>$30／人／月</td><td>¥4,497</td></tr>
+<tr><td>Microsoft 365 Copilot Chat</td><td>—</td><td>追加費用なし（対象M365プラン保有者）</td></tr>
+<tr><td>Copilot Studio クレジットパック（25,000クレジット）</td><td>$200／月</td><td>¥29,985</td></tr>
+<tr><td>Copilot Studio 従量課金</td><td>$0.01／クレジット</td><td>円単価は公式非掲載（要ベンダー確認）</td></tr>
+<tr><td>Power Apps Premium</td><td>$20（2,000席以上 $12）</td><td>¥2,998（同 ¥1,799）</td></tr>
+<tr><td>Power Apps Per App</td><td>$5／人／アプリ／月</td><td>公式ja-jp非掲載（要ベンダー確認）</td></tr>
+<tr><td>Power Automate Premium</td><td>$15／人／月</td><td>¥2,248</td></tr>
+<tr><td>Power Automate Process</td><td>$150／フロー／月</td><td>¥22,488</td></tr>
+<tr><td>Power Automate Hosted Process</td><td>—</td><td>¥32,233</td></tr>
+<tr><td>Dataverse Database 追加容量</td><td>$40／GB／月</td><td>¥5,997</td></tr>
+<tr><td>Microsoft Defenderスイート（旧 M365 E5 Security）</td><td>$12.00／人／月</td><td>¥1,799</td></tr>
+</table>
+<p class="small">※2026年7月1日から Microsoft 365 の値上げが適用開始（E3 +8.3%／E5 +5.3%、既存契約は更新時から）。</p>
+
+<h2 id="s2-6">2-6　ゼロレート（No charge）の適用条件と逸脱境界</h2>
+<div class="box ok">
+<div class="bt">ゼロレートが成立する条件</div>
+① 利用者が <b>M365 Copilot ライセンスを保有</b>している　② <b>本人ID（Entra ID）で認証</b>して会話している　③ 起点が<b>ユーザーとの会話</b>である（＝エージェントがフローを呼び出したとき等）　④ フェアユース範囲内である
+</div>
+<table>
+<tr><th style="width:38%">境界を越える行為</th><th>結果</th></tr>
+<tr><td>エージェントフローを「エージェント呼び出し」以外のトリガー（スケジュール・イベント・Power Automate起動）で走らせる</td><td>有償保有者でも標準レートで課金</td></tr>
+<tr><td>Computer Use（コンピューター操作エージェント）を使う</td><td>ゼロレート対象外。機能別レートで消費</td></tr>
+<tr><td>自律エージェントを本人IDに紐づかない形で実行する</td><td>課金対象</td></tr>
+<tr><td>ライセンス非保有者に社内データ参照エージェントを使わせる</td><td>Copilot Credits 従量。既定オフのため課金未設定なら「動かない」</td></tr>
+<tr><td>Power Automate 側で作成したクラウドフローが Premium コネクタ／Dataverse を使う</td><td>Power Automate Premium ¥2,248／人 または Process ¥22,488／フロー</td></tr>
+<tr><td>Power Apps アプリが Dataverse 本体／Premium コネクタを使う</td><td>全利用者に Power Apps Premium ¥2,998（2,000席以上¥1,799）または Per App</td></tr>
+<tr><td>Dataverse 容量が既定超過／マネージド環境を有効化</td><td>DB追加 ¥5,997／GB／月。マネージド環境化は環境内全ユーザーにプレミアムライセンス要求</td></tr>
+</table>
+
+<h3>追加費用ゼロで成立する構成（11行の境界表）</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:52%">構成</th><th style="width:12%">追加費用</th><th>根拠</th></tr>
+<tr><td>1</td><td>Teams／M365 Copilot に公開し、M365 Copilot 保有者が本人ID認証で利用（生成AI応答・エージェントフロー・Premiumコネクタツール含む）</td><td><b>ゼロ</b></td><td>M365 Copilot ライセンスの包含範囲（フェアユース内）</td></tr>
+<tr><td>2</td><td>E3のみユーザーが「指示のみ・公開Webのみ」のエージェントを利用</td><td><b>ゼロ</b></td><td>Copilot Chat の無償範囲</td></tr>
+<tr><td>3</td><td>E3のみユーザーが社内データに触れるカスタムエージェントを利用</td><td>発生</td><td>従量 $0.01／クレジット または パック ¥29,985／月</td></tr>
+<tr><td>4</td><td>自律起動（スケジュール／イベント／Power Automateからの起動、Computer Use）</td><td>発生</td><td>M365 Copilot 保有者でもクレジット消費</td></tr>
+<tr><td>5</td><td>エージェントフロー（Copilot Studio 内作成。Premiumコネクタ・Dataverse接続を含む）</td><td>PAライセンス不要</td><td>公式FAQ明記。13クレジット／100アクション（#1の条件なら無償）</td></tr>
+<tr><td>6</td><td>Power Automate クラウドフローが標準コネクタのみ</td><td><b>ゼロ</b></td><td>E3付属のシード権</td></tr>
+<tr><td>7</td><td>クラウドフローが Premium コネクタ／Dataverse を使用</td><td>発生</td><td>PA Premium ¥2,248 または Process ¥22,488</td></tr>
+<tr><td>8</td><td>Power Apps フォームアプリが標準コネクタのみ（SharePointリスト等）</td><td><b>ゼロ</b></td><td>E3付属のシード権（アプリ数無制限）</td></tr>
+<tr><td>9</td><td>Power Apps アプリが Dataverse 本体／Premium コネクタを使用</td><td>発生</td><td>全利用者に PA Premium ¥2,998（¥1,799＠2,000席以上）</td></tr>
+<tr><td>10</td><td>Teams内完結の Dataverse for Teams（2GB以内・標準コネクタ）</td><td><b>ゼロ</b></td><td>E3付属。ただし Copilot Studio for Teams プランは生成オーケストレーション不可・Teams公開のみ</td></tr>
+<tr><td>11</td><td>Dataverse 容量超過／マネージド環境有効化</td><td>発生</td><td>DB追加 ¥5,997／GB／月。マネージド環境化は全ユーザーにプレミアム強制</td></tr>
+</table>
+
+<h2 id="s2-7">2-7　損益分岐とライセンス層別設計（3案比較）</h2>
+<table>
+<tr><th style="width:16%">観点</th><th style="width:26%">案A：現状維持（全員有償）</th><th style="width:30%">案B：層別（推奨方向）</th><th>案C：全員無償化＋従量</th></tr>
+<tr><td>構成</td><td>全員 ¥4,497／月</td><td>ヘビー層＝有償／ライト層（派遣等）＝無償Chat＋テナント従量課金（前払いパック）</td><td>全員無償Chat＋従量</td></tr>
+<tr><td>コスト</td><td>最大（1,000席で年約5,400万円規模）。従量ゼロ（ゼロレート）</td><td>有償席数×¥4,497＋パック数本。<b>損益分岐は月約310質問／人</b></td><td>ライセンス費ゼロ＋従量</td></tr>
+<tr><td>既存エージェント</td><td>無影響</td><td>ライト層は従量課金の有効化（既定オフ→オン）が必要</td><td>同左（全員分）</td></tr>
+<tr><td>失うもの</td><td>なし</td><td>ライト層の Office アプリ内 Copilot・work接地チャット（後者はPAYGで代替可）</td><td>全社の Office アプリ内 Copilot 喪失＝「Office in Copilot 推奨」方針と正面衝突。<b>非推奨</b></td></tr>
+<tr><td>管理負荷</td><td>最小</td><td>中（課金設定・上限管理・層の見直しサイクル）</td><td>中〜大</td></tr>
+</table>
+<div class="box key">
+<div class="bt">ROIの読み替え</div>
+ライセンス ¥4,497／月 ÷ 時間単価 ¥3,000 ＝ <b>月1.5時間／人で損益分岐</b>。実測効果は月5〜12時間（JCB 5〜6h／デンソー 12h／Toshiba 5.6h／Forrester 9h）＝分岐点の3〜8倍。<br>
+したがって<b>「元が取れるか」はすでに論点ではなく、「使われるか」だけが論点</b>である。経営説明もこの一本に絞るのが最も通りやすい。
+</div>
+
+<h2 id="s2-8">2-8　有償ライセンスを外すと何が起きるか</h2>
+<table>
+<tr><th style="width:34%">対象</th><th style="width:10%">影響時期</th><th>何が起きるか</th></tr>
+<tr><td>本人の work接地チャット・Officeアプリ内 Copilot</td><td>即時</td><td><b>喪失</b>（有償ライセンス内包機能）。Officeアプリ内はチャット自体も不可に。Webチャット・ファイルアップロード・Pages・画像生成は残る</td></tr>
+<tr><td>既存のSPO参照エージェント（誰が作ったかを問わず）の本人による利用</td><td>即時</td><td>テナント従量課金が設定済みなら継続（既定オフ→管理者が有効化要）。<b>未設定なら機能制限＝使えない</b>。「既存だから無傷」ではない</td></tr>
+<tr><td>「指示＋公開Webのみ」エージェントの本人による利用</td><td>—</td><td>影響なし（無償・既定有効）</td></tr>
+<tr><td>本人が作成・共有した既存エージェントの他ユーザーによる利用</td><td>—</td><td>継続すると推論される（課金・可否は利用者側で判定され、作成者ライセンスは判定要素として文書に登場しない）。ただし明文の保証はない <span class="tag u">要確認</span></td></tr>
+<tr><td>エージェントの存続・本人の編集権</td><td>?</td><td>公式明文なし。安全策として、無償化予定者が作成した共有エージェントは事前に有償保持者へ所有権移管 <span class="tag u">要確認</span></td></tr>
+<tr><td>チャット履歴・メモリ・下書きエージェント</td><td>?</td><td>剥奪時の保持・再割当時の復元可否は公式文書で確認できず <span class="tag u">要確認</span></td></tr>
+<tr><td>テナントの課金</td><td>設定次第</td><td>無償化ユーザーのテナントデータ接地利用分が Copilot Credits 消費に転化（ゼロレートの前提を失うため）</td></tr>
+</table>
+
+<h2 id="s2-9">2-9　Power Platform ライセンスと課金二分法</h2>
+<div class="box key">
+<div class="bt">課金二分法（この2軸だけで9割判定できる）</div>
+<b>軸1：コネクタ分類</b>　標準コネクタのみ＝E3のシード権で無償／Premiumコネクタ・Dataverse本体＝課金<br>
+<b>軸2：起動トリガー</b>　ユーザー会話起点＝ゼロレート／スケジュール・イベント・外部起動＝課金
+</div>
+<h3>損益分岐の目安：Premium（人単位） vs Process（フロー単位）</h3>
+<p>Power Automate Premium は ¥2,248／人／月、Process は ¥22,488／フロー／月。単純比較で <b>約10人</b> が分岐点になる。特定の少人数が使う業務フローは Premium、全社が起動する共通フローは Process が有利という判断軸で設計する。</p>
+
+<h3>Power Platform 要求制限（24時間あたり／ユーザー）</h3>
+<table>
+<tr><th style="width:46%">区分</th><th style="width:22%">正式上限</th><th>移行期間の緩和値（適用中）</th></tr>
+<tr><td>Power Apps／Automate Premium、D365 Enterprise</td><td>40,000／ユーザー</td><td>200,000／クラウドフロー</td></tr>
+<tr><td>per app、Pay-as-you-go、M365付属（E3等）</td><td>6,000／ユーザー</td><td>10,000／クラウドフロー</td></tr>
+<tr><td>Process／per flow、Copilot Studio</td><td>250,000／ライセンス</td><td>500,000／ライセンス</td></tr>
+</table>
+
+<h2 id="s2-10">2-10　マネージド環境とライセンス準拠通知</h2>
+<table class="nb">
+<tr><th style="width:26%">論点</th><th>確定内容</th></tr>
+<tr><td>ライセンス要件</td><td>マネージド環境内のアプリ・フローを実行する<b>全ユーザーにプレミアムライセンス（Power Apps／Automate Premium 等）が必要</b></td></tr>
+<tr><td>準拠通知</td><td>2026年6月からライセンス準拠通知が開始済み。有効化前に<b>影響人数の見積り</b>（既定環境のアプリ・フロー・エージェントの棚卸しと利用者ライセンスの突合）が必須</td></tr>
+<tr><td>環境ルーティング</td><td>新規メーカーを個人開発者環境へ自動誘導する機能。<b>プレミアムガバナンス機能</b>であり、生成される環境はすべてマネージド環境になる</td></tr>
+<tr><td>得られる統制</td><td>エージェント共有制限（Editor/Viewer制御）、IPファイアウォール、CMK、Customer Lockbox、週次の使用状況分析、ソリューションチェッカー強制など</td></tr>
+<tr><td>ロールバック</td><td>解除自体は可能。ただし有効化中に依存させた統制（共有制限等）は同時に失われるため、事前にロールバック手順とGo/No-Go基準を文書化しておく</td></tr>
+</table>
+<p class="small">確認手順は STEP 1〜8（実施権限と環境情報 → アプリ棚卸し → フロー・エージェント棚卸し → 利用者ライセンス突合と影響人数 → 有効化ダイアログの初期値確認 → 利用者通知の備え → ロールバック手順の事前確認 → Go/No-Go 判定）として Excel 25行のチェックリスト形式で整備済み。</p>
+<section class="part">
+  <div class="pnum">P A R T　III</div>
+  <h1 id="part3">Microsoft 365 Copilot 本体</h1>
+  <div class="lead">製品としての Copilot をどう捉え、どう使わせるか。仕様の羅列ではなく「利用者に説明できる形」に整理した層である。</div>
+</section>
+
+<h2 id="s3-1">3-1　捉え方 —「1つの頭脳・多数の面・1つの土台」</h2>
+<p>M365 Copilot を理解できない最大の原因は、これを<b>製品（目的地）だと思って探す</b>ことにある。実際には、</p>
+<ul>
+<li><b>1つの頭脳</b>＝大規模言語モデル（回答を生成する層）</li>
+<li><b>多数の面</b>＝Chat／Word／Excel／PowerPoint／Outlook／Teams／OneNote／Clipchamp など、同じ頭脳が顔を出す場所</li>
+<li><b>1つの土台</b>＝Microsoft Graph（テナント内の権限・データ）。ここが回答の根拠（グラウンディング）になる</li>
+</ul>
+<p>という<b>「層」</b>である。したがって「Copilot でこれはできますか」という問いは、原理的に<b>「どの面で、何に根ざして、誰の権限で」</b>という3つの問いに分解しないと答えが定まらない。</p>
+
+<div class="box key">
+<div class="bt">「面」を選ぶ3つの問い</div>
+① <b>成果物はどこに置きたいか</b>（Word文書なら Word の Copilot、集計なら Excel、資料なら PowerPoint）<br>
+② <b>根拠はどこにあるか</b>（社内文書＝work接地／一般知識＝Web接地／手元の素材＝ファイル添付）<br>
+③ <b>誰の権限で見せたいか</b>（本人の権限で見えるものしか出てこない）
+</div>
+
+<h2 id="s3-2">3-2　グラウンディングの地図</h2>
+<table>
+<tr><th style="width:22%">根ざす先</th><th style="width:26%">条件</th><th>特性・注意</th></tr>
+<tr><td>Web（Bing）</td><td>無償Chatでも可。既定オン</td><td>最新情報に強い。<b>クエリは EDP の中核契約枠組みの外</b>。Cloud Policy でオフにできるが、オフにすると「最新情報に基づく品質向上」を失う</td></tr>
+<tr><td>work接地（Graph）</td><td>M365 Copilot 有償ライセンス（または PAYG）</td><td>SharePoint／OneDrive／メール／会議・チャット。<b>本人のアクセス権をそのまま継承</b>する＝過剰共有があると事故る</td></tr>
+<tr><td>アップロードファイル</td><td>無償Chatでも可</td><td>その会話限りの根拠。手元素材を渡す最も確実な方法</td></tr>
+<tr><td>Copilotコネクタ（旧Graphコネクタ）</td><td>同期型は無償でインデックス可。回答利用には Copilot ライセンス</td><td>外部システムをMicrosoft Search索引に取り込む。<b>外部アイテムには秘密度ラベル・DLPが効かない</b></td></tr>
+<tr><td>フェデレーテッドコネクタ</td><td>照会する全ユーザーに Copilot（またはE7）必須</td><td>インデックスせずMCPでリアルタイム取得・読み取り専用。Purviewで監査可能</td></tr>
+<tr><td>エージェント（宣言型／CS製）</td><td>ナレッジ設定に依存</td><td>参照範囲を明示的に絞れる＝統制しやすい。「何に根ざすか」を設計者が握れる唯一の形</td></tr>
+</table>
+
+<h2 id="s3-3">3-3　面（アプリ）別の役割マップ</h2>
+<table>
+<tr><th style="width:16%">面</th><th style="width:30%">最も強い用途</th><th>実務上の勘所</th></tr>
+<tr><td><b>Copilot Chat</b></td><td>生成の母艦。調査・構成案・下書き・HTML生成</td><td>ここで作り、他の面へ流し込むのが最短。長い前提はファイルに逃がす</td></tr>
+<tr><td><b>Word</b></td><td>文書の下書きと整形。参照ファイル指定（/ で参照）</td><td>テンプレを<b>先に</b>当てる。後から体裁を直すより速い</td></tr>
+<tr><td><b>PowerPoint</b></td><td>構成の一括生成、Wordからの起こし</td><td>ブランドテンプレを適用してから生成させる。図は人が差す</td></tr>
+<tr><td><b>Excel</b></td><td>集計・分析・グラフ・数式説明</td><td>表がテーブル化されていないと精度が落ちる。<b>2026年6月に財務向け Skills／トレーサビリティが強化</b></td></tr>
+<tr><td><b>Outlook</b></td><td>要約・返信下書き・スレッド整理</td><td>「要点3つ＋次アクション」の型を配ると定着が早い</td></tr>
+<tr><td><b>Teams</b></td><td>会議の要約・決定事項抽出・未読キャッチアップ</td><td><b>会議室の音響環境が精度を決める</b>（話者識別）。見落とされがちで効果が大きい</td></tr>
+<tr><td><b>Clipchamp</b></td><td>台本から研修・手順動画</td><td>E3範囲で1080p・透かしなし。データはテナント内（OneDrive/SharePoint）に留まる</td></tr>
+<tr><td><b>Analyst／Researcher</b></td><td>高度分析・深掘り調査</td><td>Copilot の中核体験の一部として扱われ、エージェント設定の対象外</td></tr>
+</table>
+
+<h2 id="s3-4">3-4　他社AIとの構造比較 — なぜ「分かりにくい」のか</h2>
+<table>
+<tr><th style="width:18%">製品</th><th style="width:16%">形</th><th>設計思想と、その結果</th></tr>
+<tr><td>M365 Copilot</td><td><b>層</b></td><td>既存の業務アプリと権限基盤の上に薄く広く乗る。到達範囲（社内データ・全アプリ）を最適化した結果、<b>入口が多すぎて「最初の5分」が分かりにくい</b></td></tr>
+<tr><td>Claude</td><td>目的地</td><td>単一の対話面に集約。最初の5分の体験を最適化。到達範囲は渡した素材の中</td></tr>
+<tr><td>Gemini</td><td>目的地</td><td>同上。Google Workspace 連携は別レイヤー</td></tr>
+<tr><td>NotebookLM</td><td>目的地</td><td>「渡した資料だけ」に閉じることを設計思想にしている＝根拠が明快</td></tr>
+</table>
+<div class="box">
+<div class="bt">弱点の裏返しが強み</div>
+層であることの弱点（入口が多い・面ごとに機能差がある・何に根ざすか見えにくい）は、そのまま強み（<b>既存の権限をそのまま継承する／既存の業務動線を壊さない／テナント境界の外へ出ない</b>）でもある。<br>
+したがって推進側の仕事は「Copilotを分かりやすくする」ことではなく、<b>分かりにくさを人間が補う4点セット</b>——①入口の指定 ②業務ルール化 ③2クリックで実行できる形での配布 ④良い素材（Grounding）の整備——を用意することである。
+</div>
+
+<h2 id="s3-5">3-5　部門別ユースケースと鉄板プロンプト</h2>
+<h3>全社員が覚える「鉄板5本」</h3>
+<ol>
+<li>会議の要約（決定事項・宿題・期限の3点抽出）</li>
+<li>長文メール／資料の要約（要点3つ＋次アクション）</li>
+<li>メモ → 整った文書（報告書・議事録・お礼メール）</li>
+<li>提出前の一次レビュー（誤字・論理の飛び・不足観点）</li>
+<li>過去の類似案件を探す（work接地の検索）</li>
+</ol>
+
+<h3>部門別</h3>
+<table>
+<tr><th style="width:20%">部門</th><th>用途</th></tr>
+<tr><td>現場・サービス技術者</td><td>作業報告書・点検報告書の作成（現場メモ→ドラフト）／過去類似案件の検索／マニュアル・手順の即時参照。<b>入口はTeamsモバイル。「報告書」「引き継ぎ」「過去事例検索」の3点に絞る</b></td></tr>
+<tr><td>営業</td><td>見積・提案書のドラフト／商談メモ→お礼メール／顧客別の過去対応サマリ／競合比較表</td></tr>
+<tr><td>経理・財務</td><td>Excelデータの分析・グラフ化／規程・FAQの下書き／月次資料の構成案。Excel の Skills とトレーサビリティは監査対応上も重要</td></tr>
+<tr><td>人事・労務</td><td><b>大量の自由記述の処理で桁違いの効果</b>（アンケート・面談記録・応募書類の整理）</td></tr>
+<tr><td>法務・契約</td><td>公式シナリオ「迅速な契約レビュー」。現場が先に一次レビューする運用（クレスコ）が有効</td></tr>
+<tr><td>内部統制・監査</td><td>規程との突合下書き、証跡整理。<b>導入審査そのものは各社とも軽い</b>（JCB・CDWの一次情報）</td></tr>
+<tr><td>情報システム</td><td>推進側の自助（手順書生成・問い合わせ回答の下書き・スクリプト生成）</td></tr>
+</table>
+
+<h2 id="s3-6">3-6　高クオリティ成果物の作らせ方（3つのレバー）</h2>
+<table>
+<tr><th style="width:22%">レバー</th><th>内容</th></tr>
+<tr><td><b>① 良い素材（Grounding）</b></td><td>参照させる文書・テンプレ・過去成果物を先に用意する。素材の質が出力の天井を決める</td></tr>
+<tr><td><b>② 良い指示（Prompt）</b></td><td>6要素フレーム＝<b>役割／目的／読み手／制約／出力形式／評価基準</b>。長い前提はファイルへ逃がし、指示文は短く呼び出す</td></tr>
+<tr><td><b>③ 摩擦のない流し込み</b></td><td>Chatで作った中身をOfficeへ移す経路を決めておく。「デザイン性のあるHTMLで」と指示すると見栄えが上がるのは、HTMLが構造とスタイルを同時に表現できるため。HTMLの中身をOfficeへ移すルートは3つ（貼り付け／Word経由／PowerPointのテキスト取り込み）</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">指示が効かないときの原則</div>
+AIは指示に<b>「必ず」従うわけではない</b>。守らせたい一線は「〜してください」ではなく<b>禁止事項</b>として書く。<br>
+想定と違ったら、Copilot 自身に「この結果を出すには、どう指示すべきだったか」を聞く（メタプロンプト）。<br>
+同じ指示なのに結果が変わるときは、<b>既定設定（パーソナライズ・履歴・Web検索のオンオフ）</b>を疑う。
+</div>
+
+<h2 id="s3-7">3-7　M365 Copilot で「できないこと」</h2>
+<table>
+<tr><th style="width:30%">できないこと</th><th>正確な内容と代替</th></tr>
+<tr><td>動画生成（AIアバター・PR映像）</td><td>M365側に生成機能は存在しない。Clipchamp は編集ツール。台本→Clipchamp／PowerPoint録画がE3唯一の現実解。アバター動画は他社SaaS領域</td></tr>
+<tr><td>既存音声ファイルからの高精度議事録の完全自動化</td><td>Word/OneNote の Transcribe、Teams会議内Copilot、OneNoteモバイルのマルチモーダルキャプチャ（iOS・2026年5月GA）で成立する範囲がある。所定書式への整形は Copilot Studio＋Azure AI Speech＋Power Automate の構成が必要</td></tr>
+<tr><td>非定型Excelの正確な集計</td><td>ナレッジソースとしてのExcelは表構造に依存。前処理（1シート1テーブル・ヘッダ正規化）が必須。集計自体はフロー／Office Scripts に逃がす</td></tr>
+<tr><td>「毎回一言一句同じ回答」</td><td>生成層では保証できない。トピックの固定メッセージ（決定論の層）で実装する</td></tr>
+<tr><td>回答の学習・自己改善</td><td>使うほど賢くなる仕組みはない。ナレッジと指示を人が更新する</td></tr>
+<tr><td>ユーザーからのファイル添付でのエージェント質問</td><td>全チャネル共通で不可。Copilot Chat の定型プロンプト、または Copilot Studio フル版の画像入力機能で代替</td></tr>
+</table>
+<section class="part">
+  <div class="pnum">P A R T　IV</div>
+  <h1 id="part4">Copilot Studio 仕様と開発</h1>
+  <div class="lead">本プロジェクトの主戦場。仕様総覧・制限値・オーケストレーション・チャネル差・指示制御・ALM・「できないこと」を、実構築で確認できた範囲まで含めて集約する。</div>
+</section>
+
+<h2 id="s4-1">4-1　実行モデル — 決定論の層と確率の層</h2>
+<p>Copilot Studio のエージェントは6要素で構成される：<b>①指示（Instructions）②ナレッジ ③トピック ④ツール（アクション） ⑤トリガー ⑥チャネル</b>。設計上いちばん重要な視点は、これらが<b>2つの層</b>に分かれていることである。</p>
+<table>
+<tr><th style="width:18%">層</th><th style="width:30%">構成要素</th><th>性質</th></tr>
+<tr><td><b>決定論の層</b></td><td>トピック（Messageノード・Questionノード・条件分岐）、Adaptive Card、フロー呼び出し</td><td>書いたとおりに<b>必ず</b>動く。「確実に同じ回答を返す」要件はここでしか実現できない</td></tr>
+<tr><td><b>確率の層</b></td><td>指示文、生成回答、ナレッジ検索、生成オーケストレーション</td><td>確率的に動く。指示は「プログラム」ではなく「プロンプト」であり、守られない場合がある</td></tr>
+</table>
+<div class="box key">
+<div class="bt">確実性の序列</div>
+<b>ノード ＞ 指示</b>。守らせたい要件があるなら、指示文を強くするのではなくノード（トピック）に落とす。これが Copilot Studio 設計の第一原則である。
+</div>
+
+<h2 id="s4-2">4-2　オーケストレーション2方式</h2>
+<table>
+<tr><th style="width:22%">観点</th><th style="width:39%">生成オーケストレーション</th><th>クラシック</th></tr>
+<tr><td>トピック選択</td><td>説明文ベースで自律選択</td><td>トリガーフレーズ一致</td></tr>
+<tr><td>ツール</td><td>オーケストレーターが自律呼び出し</td><td>トピック内から明示呼び出しのみ</td></tr>
+<tr><td>ナレッジ</td><td>プロアクティブ検索</td><td>フォールバック（Conversational boosting）</td></tr>
+<tr><td>複数インテント</td><td>複数トピック／ツールの連鎖実行が可能</td><td>単一トピックのみ</td></tr>
+<tr><td>不足入力</td><td>質問を自動生成</td><td>Questionノードを手動作成</td></tr>
+</table>
+<p><b>選択の指針。</b>「確実に言うことを聞かせる」要件（回答の一意性・分岐の再現性）が主なら<b>クラシック</b>。柔軟な自然言語対応が主なら<b>生成</b>。実構築では、確実回答型のエージェントで生成オーケストレーションを使ったことがトラブルの主因になった事例があり、<b>クラシックへの切替が最重要ステップ</b>として手順書に明記されている。</p>
+<div class="box">
+<div class="bt">選択の決め手は指示文ではない</div>
+オーケストレーターがトピック／ツールを選ぶ決め手は、指示文よりも<b>名前と説明文（description）</b>である。「呼ばれない」問題の8割はここで解決する。
+</div>
+
+<h2 id="s4-3">4-3　ナレッジソースの仕様と制限</h2>
+<table>
+<tr><th style="width:22%">ソース</th><th style="width:24%">検索方式</th><th style="width:22%">生成モードの上限</th><th>認証</th></tr>
+<tr><td>公開Web</td><td>Bing検索（指定サイトのみ）</td><td>25サイト</td><td>不要</td></tr>
+<tr><td>ドキュメント（アップロード）</td><td>Dataverseにチャンク化＋ベクトル索引</td><td>全ドキュメント（25件フィルタ対象外）</td><td>不要</td></tr>
+<tr><td>SharePoint</td><td>GraphSearch</td><td>25 URL</td><td>利用者の Entra ID</td></tr>
+<tr><td>Dataverse</td><td>Dataverse内RAG</td><td>無制限</td><td>利用者の Entra ID</td></tr>
+<tr><td>Copilotコネクタ（旧Graphコネクタ）</td><td>Microsoft Search索引</td><td>無制限</td><td>利用者の Entra ID</td></tr>
+</table>
+<h3>精度チューニングの主要手段</h3>
+<ol>
+<li>ドキュメント構造化（見出し階層・1テーマ1セクション・表は簡潔に）</li>
+<li>ナレッジソースの絞り込み（多いほど精度が落ちる）</li>
+<li>説明文（description）の具体化</li>
+<li>回答生成ノードのカスタム指示でトピック単位にしつける</li>
+<li>Web検索をオフにして社内資料のみに限定</li>
+<li>ファイル名・図番号を本文中に明示（引用制御の間接手段）</li>
+<li>「分からない場合は分からないと答える」を指示に明記（ハルシネーション抑止）</li>
+</ol>
+
+<h2 id="s4-4">4-4　クォータ・制限値 早見</h2>
+<table>
+<tr><th style="width:32%">項目</th><th>値</th></tr>
+<tr><td>エージェントへのメッセージ</td><td>8,000 RPM（有償プラン、Dataverse環境ごと）</td></tr>
+<tr><td>生成AIメッセージのレート</td><td>プリペイドパック数に応じ 50 RPM／1,000 RPH（1-10パック）→ 150パック超で加算。試用・開発者環境は 10 RPM／200 RPH。従量課金環境・M365 Copilotユーザーは 100 RPM／2,000 RPH</td></tr>
+<tr><td>ナレッジソース</td><td>全種類合計 <b>500／エージェント</b></td></tr>
+<tr><td>インストラクション</td><td>8,000文字</td></tr>
+<tr><td>ファイルアップロード</td><td>512MB／ファイル、500ファイルまで（画像はPDF内埋め込みのみ）</td></tr>
+<tr><td>トピック／スキル／トリガーフレーズ</td><td>1,000／エージェント（Dataverse環境。Teams環境は250）／100／200 per トピック</td></tr>
+<tr><td>コネクタペイロード</td><td>5MB（GCCは450KB）</td></tr>
+<tr><td>SharePointサイトURL（生成オーケストレーション時）</td><td>最大25（モダンページのみ。DOC(X)／PPT(X)／PDF対応）</td></tr>
+<tr><td>SharePointファイルサイズ</td><td>作成者がM365 Copilotなし＝7MB未満／テナントにライセンス＋テナントGraphグラウンディング有効＝200MB（PDF・PPTX・DOCXは512MB）</td></tr>
+<tr><td>SharePointリスト</td><td>最大15リスト・合計120,000行（1リスト35,000行）、クエリは先頭2,048行、ルックアップ列12以下</td></tr>
+<tr><td>OneDrive／SharePointアップロード型</td><td>1ソース最大1,000ファイル・50フォルダ・10階層、同期4〜6時間。<b>秘密度ラベル付き・パスワード保護文書はインデックス不可</b></td></tr>
+<tr><td>Dataverseナレッジ</td><td>最大2ソース／エージェント、15テーブル／ソース（クラシック時）</td></tr>
+<tr><td>Teamsプランのセッション</td><td>1ユーザー24時間あたり10セッション（全エージェント横断）</td></tr>
+<tr><td>選択肢（ChoiceSet／Questionノード）</td><td>実装上6個が目安。深い階層は独立エージェント分割＋ディープリンク誘導で解く</td></tr>
+<tr><td>Adaptive Card サイズ</td><td>実勢上限 約28KB。データURI画像は 15〜18KB へ圧縮が必須</td></tr>
+</table>
+
+<h2 id="s4-5">4-5　ツール・エージェントフロー・MCP・マルチエージェント</h2>
+<h3>ツールの5類型</h3>
+<ol>
+<li><b>コネクタ操作の直接追加</b>（SharePoint「項目の作成」等）— 手軽。エラー処理は弱い</li>
+<li><b>エージェントフロー</b>（Copilot Studio 内で作成）— <b>Power Automate ライセンス不要</b>。13クレジット／100アクション</li>
+<li><b>カスタムコネクタ</b>（OpenAPI定義）— operationId と summary が選択精度を決める</li>
+<li><b>HTTP要求ノード</b>— トピック内から外部REST APIを直接呼ぶ</li>
+<li><b>MCPサーバー</b>（GA済み）— オンボーディングウィザードで接続。<b>コネクタをDLPでブロックすると、接続されたMCPサーバーのツールも同時にブロックされる</b></li>
+</ol>
+<div class="box warn">
+<div class="bt">フローがツール一覧に出ない — 頻出のつまずき</div>
+エージェントのツールとして追加できる条件（公式）を1つでも外すと一覧に現れない。特に多いのは<b>「公開し忘れ」</b>と<b>「トリガー種別違い（＝『エージェントがフローを呼び出したとき』でない）」</b>。加えて<b>エージェントと同じ環境で作っているか</b>も必ず確認する。
+</div>
+
+<h3>マルチエージェント / A2A</h3>
+<table>
+<tr><th style="width:26%">形態</th><th>性質と適否</th></tr>
+<tr><td>接続エージェント／子エージェント</td><td><b>生成専用</b>。子のUI（選択肢・カード）は親会話に表示されない。選択肢上限の回避には<b>不適</b></td></tr>
+<tr><td>A2A（Agent2Agent、2026年4月GA）</td><td>エージェント間の相互呼び出し。設計ベストプラクティスは公式に9項目</td></tr>
+<tr><td>推奨構成</td><td><b>独立エージェント分割 ＋ 受付エージェントからのディープリンク誘導</b>。トピックYAMLの複製で構造を再利用でき、共通フロー（例：検索フロー FL-01）は共用できる</td></tr>
+</table>
+
+<h2 id="s4-6">4-6　チャネル別レンダリング差</h2>
+<table>
+<tr><th style="width:26%">機能</th><th style="width:18%">Teams</th><th style="width:30%">M365 Copilot／Copilot Chat</th><th>Web Chat（既定）</th></tr>
+<tr><td>Adaptive Card</td><td>○（スキーマ1.5まで）</td><td>○（画像表示はカード経由のみ・Action.Execute 不可）</td><td>○（1.6可・Action.Execute 不可）</td></tr>
+<tr><td>Image メッセージ</td><td>○</td><td><b>×（ContentFiltered）</b></td><td>○</td></tr>
+<tr><td>Basic card／動画／GIF</td><td>○</td><td><b>×</b></td><td>○</td></tr>
+<tr><td>会話開始メッセージ（挨拶）</td><td>○</td><td>×（おすすめプロンプト表示で代替）</td><td>○</td></tr>
+<tr><td>メッセージ内の埋め込みURL</td><td>○（TeamsマニフェストのvalidDomains注意）</td><td>セキュリティ上<b>削除される場合がある</b></td><td>○</td></tr>
+<tr><td>引用</td><td>○（最大20件）</td><td>○</td><td>○</td></tr>
+<tr><td>カードの表示タイミング</td><td>リアルタイム</td><td><b>応答の最後にまとめて表示</b></td><td>リアルタイム</td></tr>
+<tr><td>ユーザーからのファイル添付</td><td colspan="3"><b>全チャネル共通で不可</b></td></tr>
+<tr><td>認証必須ナレッジ（SharePoint等）</td><td>1:1チャットのみ（グループチャット不可）</td><td>○（本人のID・権限で参照）</td><td>構成による</td></tr>
+</table>
+
+<h2 id="s4-7">4-7　認証3方式と二層の認証</h2>
+<div class="box key">
+<div class="bt">二層の認証を区別する（最重要概念）</div>
+<b>層1：エージェントへのアクセス認証</b>（誰がこのエージェントと会話できるか）と、<b>層2：エージェントが外部システムへ接続する際の資格情報</b>（誰の権限でデータを取るか）は別物である。層2で「Maker資格情報」を選ぶと、<b>利用者の権限の壁が消える</b>。
+</div>
+<table>
+<tr><th style="width:26%">方式</th><th>内容・制約</th></tr>
+<tr><td>No authentication</td><td>リンクを知る誰でも会話可。公開情報のみ。PPACのデータポリシーで認証必須化されている場合は選択不可</td></tr>
+<tr><td>Authenticate with Microsoft（既定）</td><td>Entra ID 認証を自動構成。<b>Teams＋M365チャネル専用</b>。Teams内では再サインイン不要。使える変数は User.ID／User.DisplayName のみ（User.AccessToken 不可）。共有によるアクセス制御が可能。Dataverseナレッジはこの方式でないと使用不可</td></tr>
+<tr><td>Authenticate manually</td><td>Entra ID V2（フェデレーション資格情報／証明書／シークレット）、汎用OAuth2 対応。User.AccessToken／User.IsLoggedIn 利用可。SSO構成可（Token exchange URL）</td></tr>
+</table>
+
+<h2 id="s4-8">4-8　指示制御の7原理と出力フォーマット確実度</h2>
+<h3>なぜ「指示に従わない」のか — 7つの原理</h3>
+<ol>
+<li><b>指示は「プログラム」ではなく「プロンプト」</b>である</li>
+<li><b>指示が読まれる場面は限定的</b>である（常に全文が参照されるわけではない）</li>
+<li><b>確実性の序列は「ノード ＞ 指示」</b></li>
+<li>指示は<b>コードと同様に扱われ、壊れ方をする</b>（矛盾・過長・重複で効かなくなる）</li>
+<li>指示では<b>変更できないものがある</b>（公式に一覧が存在する）</li>
+<li>エージェントは<b>直近10ターンの会話履歴</b>を見ている</li>
+<li>選択の決め手は指示文より<b>名前と説明文（description）</b></li>
+</ol>
+
+<h3>出力フォーマットの確実度マトリクス</h3>
+<table>
+<tr><th style="width:8%">確実度</th><th style="width:26%">手段</th><th>使いどころ</th></tr>
+<tr><td>最高</td><td>Messageノード＋変数</td><td>定型文・固定回答。一言一句を保証したいとき</td></tr>
+<tr><td>高</td><td>Adaptive Card</td><td>表・フォーム・画像。<b>「Teamsで表が崩れる」問題の正解</b></td></tr>
+<tr><td>中</td><td>プロンプトツール（JSON出力例で固定）</td><td>生成結果を構造化したいとき</td></tr>
+<tr><td>中</td><td>回答生成ノードのカスタム指示</td><td>ナレッジ回答をトピック単位でしつける</td></tr>
+<tr><td>低</td><td>エージェント全体の指示文のみ</td><td>トーン・語調などの緩い制御</td></tr>
+</table>
+
+<h3>指示文の公式テンプレートと規範</h3>
+<p>公式テンプレートは <b>制約 → 応答形式 → ガイダンス</b> の順。実務規範は「短く・具体的に・禁止事項で書く・矛盾を作らない・例を1つ入れる・出力形式を明示する・範囲外の扱いを書く」。<br>
+デバッグは<b>「剥がして戻す」法</b>（指示を最小構成まで削って動作を確認し、1つずつ戻す）が公式手順。テストパネルとアクティビティマップ（生成オーケストレーション専用の「根拠を表示」）を併用する。</p>
+
+<h2 id="s4-9">4-9　ALM とリリース手順（開発→本番）</h2>
+<table>
+<tr><th style="width:10%">STEP</th><th style="width:30%">作業</th><th>要点</th></tr>
+<tr><td>STEP 0</td><td>事前確認</td><td>ロール・環境・DEV側エージェントの状態（未公開の変更がないか）</td></tr>
+<tr><td>STEP 1</td><td>環境への権限付与</td><td>対象環境の System Administrator へ自己昇格（管理センター）</td></tr>
+<tr><td>STEP 2</td><td>ソリューション作成とエージェント追加</td><td>フロー・環境変数・カスタムコネクタも忘れず追加</td></tr>
+<tr><td>STEP 3</td><td>マネージドでエクスポート</td><td>DEV側</td></tr>
+<tr><td>STEP 4</td><td>本番へインポート</td><td>PROD側</td></tr>
+<tr><td>STEP 5</td><td>インポート後の再設定と公開</td><td><b>引き継がれない項目がある（公式明記）＝認証設定の再構成が必須</b></td></tr>
+<tr><td>STEP 6</td><td>Teams／M365 Copilot チャネル接続</td><td>表示情報（アイコン・説明）とアクセス許可（共有）</td></tr>
+<tr><td>STEP 7</td><td>管理者承認への提出と承認</td><td>M365管理センターで承認</td></tr>
+<tr><td>STEP 8</td><td>利用者側での動作確認</td><td>M365 Copilot／Teams の両方で確認</td></tr>
+<tr><td>STEP 9（任意）</td><td>自動インストール・ピン留め</td><td>セットアップポリシーで利用者の操作をゼロ化</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">利用部門への影響（切替時）</div>
+本番移行に伴い旧エージェントから新エージェントへ切り替わると、<b>チャット履歴は引き継がれない</b>。自動配布（ACM＋セットアップポリシー）を使えば利用者の操作はほぼ不要にできる。周知メールのテンプレートと新旧の見分け方を事前に配ることで問い合わせが激減する。
+</div>
+
+<h2 id="s4-10">4-10　「できない」15ケースと代替提案</h2>
+<table>
+<tr><th style="width:38%">利用部門の要望</th><th>回答と代替</th></tr>
+<tr><td>1. 同じ質問には毎回一言一句同じ答えを</td><td>生成では不可。<b>トピックの固定メッセージ</b>で実装</td></tr>
+<tr><td>2. この質問では必ず○○を参照して</td><td>直接指定は不可。トピック分岐＋回答生成ノードのソース限定で近似</td></tr>
+<tr><td>3. アップした図面（CAD／スキャンPDF）の内容に答えて</td><td>不可。テキスト化・メタデータ化して台帳を作り、図面はリンク／カード画像で提示</td></tr>
+<tr><td>4. SharePointを更新したのにすぐ反映されない</td><td>同期4〜6時間。即時性が要るならDataverseかフロー参照へ</td></tr>
+<tr><td>5. 前回の会話の続き／好みを覚えて</td><td>会話履歴は直近10ターン。恒久記憶はDataverseに自前で持つ</td></tr>
+<tr><td>6. 毎朝自動でリマインドを送って</td><td>エージェントではなくPower Automateのスケジュールフローで実装（課金境界に注意）</td></tr>
+<tr><td>7. Excelの表を読み込ませたのに集計を間違える</td><td>集計は生成に任せない。フロー／Office Scriptsで計算し結果を返す</td></tr>
+<tr><td>8. ナレッジ全文書を対象に網羅レポートを作って</td><td>RAGは網羅処理に向かない。バッチ処理フロー（パターン4）で実装</td></tr>
+<tr><td>9. 回答が遅い／使用制限エラー</td><td>RPM／RPH上限。ナレッジ削減・トピック化・パック追加</td></tr>
+<tr><td>10. 会員制ポータルの情報も答えさせたい</td><td>認証付きWebは不可。APIがあればカスタムコネクタ、なければ手動取り込み</td></tr>
+<tr><td>11. 数分かかる重い処理を会話中に</td><td>同期応答は100秒。<b>受付だけ返して後から通知</b>する非同期構成（パターン2）</td></tr>
+<tr><td>12. Teamsで見えたボタンがCopilot Chatで消える</td><td>チャネル差（4-6）。カード前提の設計をやめ、AI聞き取り方式へ</td></tr>
+<tr><td>13. 利用者ごとに見せる情報を変えたい</td><td>User.ID で分岐し、フロー側でロール判定してから返す</td></tr>
+<tr><td>14. 使うほど賢くなってほしい</td><td>学習機能はない。フィードバック収集トピック＋人による更新運用で代替</td></tr>
+<tr><td>15. 根拠を必ず示して／出典のないことは言わないで</td><td>引用は制御できるが保証はできない。ナレッジ限定＋「登録がない場合は定型文」の決定論分岐で担保</td></tr>
+</table>
+
+<h2 id="s4-11">4-11　図面・画像表示と引用（citation）制御</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>確定内容</th></tr>
+<tr><td>RAGでの画像自動表示</td><td><b>存在しない。</b>ナレッジ内の画像が回答に自動で出てくることはない</td></tr>
+<tr><td>画像を出す唯一の実用手段</td><td><b>Adaptive Card（1.5）＋画像URL または データURI</b>。M365 Copilotチャネルではカード経由のみ画像が出る</td></tr>
+<tr><td>SharePoint画像の認証問題</td><td>直リンクは認証で表示されない。実務上の定石は<b>SharePointサムネイルURL方式</b>（コミュニティ確立・公式ドキュメント未記載）</td></tr>
+<tr><td>データURI方式</td><td>Dataverseの複数行テキスト列にBase64を格納してカードに差す。<b>カード実勢上限28KB／画像は15〜18KBへ圧縮必須</b>。圧縮スクリプト（PowerShell）を整備済み</td></tr>
+<tr><td>引用の順序・優先度</td><td><b>直接制御は不可。</b>間接制御は4手段（ナレッジ絞り込み／ファイル名・見出しの明示／説明文の具体化／回答生成ノードのカスタム指示）</td></tr>
+<tr><td>ページレベル引用</td><td>可能。図番号を本文に書いておく運用と組み合わせると、利用者が原本に辿り着ける</td></tr>
+<tr><td>秘匿図面の扱い</td><td>ナレッジに入れず、<b>メタデータ（図番号・機種・改訂）だけを検索対象にし、実体は権限付きリンクで提示</b>する設計が安全側</td></tr>
+</table>
+<section class="part">
+  <div class="pnum">P A R T　V</div>
+  <h1 id="part5">Power Platform</h1>
+  <div class="lead">Copilot Studio の実行基盤であり、同時に「追加費用ゼロで業務を回す」ための道具箱。境界（何が無償か）と制限値（どこで詰まるか）を中心に集約する。</div>
+</section>
+
+<h2 id="s5-1">5-1　構成製品とシードライセンスの境界</h2>
+<table>
+<tr><th style="width:18%">製品</th><th style="width:34%">役割</th><th>M365（E3等）シード権でできること</th></tr>
+<tr><td>Power Apps</td><td>業務アプリ（キャンバス／モデル駆動）</td><td><b>標準コネクタのみのキャンバスアプリは作成数無制限で無償</b>。Dataverse本体・Premiumコネクタは不可</td></tr>
+<tr><td>Power Automate</td><td>自動化（クラウドフロー／デスクトップフロー）</td><td><b>標準コネクタのみのクラウドフローは無償</b>。承認（Approvals）・子フローも無償で使える</td></tr>
+<tr><td>Power BI</td><td>可視化</td><td>Freeライセンスでは自分用のみ。共有にはPro</td></tr>
+<tr><td>Power Pages</td><td>外部向けサイト</td><td>別ライセンス</td></tr>
+<tr><td>Copilot Studio</td><td>エージェント</td><td>Copilot Credits の消費モデル（第II部）</td></tr>
+<tr><td>Dataverse</td><td>共通データ基盤</td><td>本体はPremium。<b>Dataverse for Teams（2GB以内・Teams内完結）はE3付属</b></td></tr>
+<tr><td>AI Builder</td><td>AI部品（OCR等）</td><td>クレジット制。<b>2026年11月1日にクレジット消滅 → Copilot Credits へ統合</b></td></tr>
+</table>
+
+<h2 id="s5-2">5-2　Power Apps / Automate / PAD / Office Scripts</h2>
+<h3>Power Apps の勘所</h3>
+<ul>
+<li><b>委任（Delegation）</b>が最大の落とし穴。委任非対応の関数は先頭500〜2,000件しか処理されず、静かに誤った結果を返す</li>
+<li>Power Fx は Excel 関数の発想（自動再計算）。実務で使う関数は限られる（Filter／Sort／Patch／If／IsBlank／LookUp／Collect／Navigate／Notify）</li>
+<li>オフラインは2方式（コレクション＋SaveData／Dataverseオフラインプロファイル）</li>
+<li>デバイス機能（カメラ・GPS・バーコード・手書き署名・音声）は現場アプリの中核</li>
+<li>配布は Teams 埋め込み／モバイルアプリ／Intune 経由。会社管理端末に限定するには条件付きアクセスを併用</li>
+</ul>
+
+<h3>Power Automate の制限値</h3>
+<table>
+<tr><th style="width:30%">項目</th><th>値</th></tr>
+<tr><td>アクション数</td><td>500／フロー（超えるなら子フロー）。ネスト深度8、Switchケース25、変数250</td></tr>
+<tr><td>実行時間上限</td><td>30日（承認等の保留込み）。実行履歴保持30日</td></tr>
+<tr><td>トリガー間隔</td><td>最短60秒〜最長500日。<b>90日間トリガーされないフローは停止対象</b>（Premium所有者のフローは免除）</td></tr>
+<tr><td>Apply to each</td><td>Low 5,000／その他 100,000件。並列度1-50（既定1）</td></tr>
+<tr><td>同時実行制御</td><td>OFFで無制限／ONで1-100（既定25）。待機キュー＝並列度＋10</td></tr>
+<tr><td>HTTP同期タイムアウト</td><td>120秒（非同期は最大30日）。メッセージサイズ100MB（チャンク時1GB）</td></tr>
+<tr><td>24時間スループット</td><td>Low 10k／Medium 200k／High 500k（移行期間値）。Low＝Free・M365・per app／Medium＝Premium・手動／子フロー／High＝Process</td></tr>
+<tr><td>カスタムコネクタ</td><td>50個／ユーザー、500リクエスト／分／接続</td></tr>
+</table>
+
+<h3>Power Automate Desktop（PAD）</h3>
+<ul>
+<li>Windows 付属で<b>アテンド（有人）実行は無償</b>。<b>無人実行・オーケストレーションは有償</b>（Premium／Hosted Process）</li>
+<li>判断フレームは<b>「クラウドフロー原則・PAD例外」</b>。APIがある相手にPADを使わない</li>
+<li>クラウドフロー＋PAD連携では実行モード3種（アテンド／無人／ホステッド）の差が費用と運用に直結する</li>
+</ul>
+
+<h3>Office Scripts</h3>
+<ul>
+<li>Excel on the web 中心。<b>Power Automate から呼び出せる点が本命</b></li>
+<li>VBA資産の移行先として問われることが多いが、<b>1:1の置換ではない</b>（VBAのイベント・アドイン依存機能は移らない）</li>
+<li>典型のはまりどころは「ファイルロック」と「型崩れ」</li>
+</ul>
+
+<h2 id="s5-3">5-3　SharePoint リスト vs Dataverse の分岐</h2>
+<table>
+<tr><th style="width:26%">観点</th><th style="width:36%">SharePoint リスト</th><th>Dataverse</th></tr>
+<tr><td>費用</td><td>E3で無償</td><td>Premium（全利用者に課金）</td></tr>
+<tr><td>実用行数</td><td>数千〜3万行程度。<b>しきい値5,000件のビュー制限</b>とインデックス設計に注意</td><td>大規模可</td></tr>
+<tr><td>リレーション</td><td>ルックアップは12列まで等の制約</td><td>正式なリレーショナル</td></tr>
+<tr><td>権限</td><td>アイテム単位は運用が破綻しやすい</td><td>行レベルセキュリティが標準</td></tr>
+<tr><td>監査</td><td>バージョン履歴中心</td><td>列単位の監査（変更前後値・既定Forever）</td></tr>
+<tr><td>判断</td><td colspan="2"><b>「Premiumを払わない」制約があるならSharePointリスト一択。</b>ただし1〜2年後に一斉不調（しきい値・パフォーマンス）が起きる典型があるため、初期からインデックス列とアーカイブ運用を設計しておく</td></tr>
+</table>
+
+<h2 id="s5-4">5-4　制限値（要求数・フロー・アプリ）</h2>
+<p>Power Platform Requests（PPR）の区分は第II部 2-9 の表を参照。設計上の含意は次の3点。</p>
+<ul>
+<li>E3シード権のユーザーは <b>6,000要求／日</b>（移行緩和で10,000／クラウドフロー）。大量ループを回す設計は成立しない</li>
+<li>スロットリングは「止まる」のではなく<b>遅延と部分失敗</b>として現れるため、エラーハンドリングの型（再試行ポリシー・スコープ＋実行条件・失敗時通知）を必ず入れる</li>
+<li>接続アカウントは個人名義にしない。<b>退職耐性</b>のためサービスアカウント（またはグループ所有）に寄せる</li>
+</ul>
+
+<h2 id="s5-5">5-5　AIハブと AI Builder クレジット廃止</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>確定内容</th></tr>
+<tr><td>AIハブの正体</td><td>AI Builder の入口。プロンプト機能は <b>Copilot Studio ブランドへ統合</b>された</td></tr>
+<tr><td>プロンプトビルダー</td><td>モデル選択が可能（GPT-5系・Claude 等が選択肢に登場）。JSON出力の固定が実務の要</td></tr>
+<tr><td>課金の大転換</td><td><b>AI Builder クレジットは 2026年11月1日に廃止</b>。Copilot Credits へ統合。移行期はデュアルモード。シードクレジットは2026年11月1日まで有効</td></tr>
+<tr><td>Power Fx からの呼び出し</td><td>キャンバスアプリからカスタムプロンプトを直接呼べる。<b>Environment.AI 関数</b>で6つのAI機能がすぐ使える</td></tr>
+<tr><td>Dataverse プロンプト列</td><td><b>2026年7月29日GA</b>。データ層に埋め込まれたAI（列の値としてAI生成結果を保持）</td></tr>
+<tr><td>Dataverse 低コードプラグイン</td><td>Power Fx プラグイン（プレビュー）</td></tr>
+</table>
+
+<h2 id="s5-6">5-6　追加費用ゼロ 連携パターン集（P1〜P10）</h2>
+<div class="box key">
+<div class="bt">ゼロコスト設計の3原則</div>
+① <b>受け皿は SharePoint リストに統一する</b>（Dataverseに触れない）<br>
+② <b>自律起動を禁止する</b>（課金境界はトリガーで決まる）<br>
+③ <b>キューで疎結合にする</b>（重い処理は会話から切り離し、リストを介して非同期に処理する）
+</div>
+<table>
+<tr><th style="width:8%">#</th><th style="width:30%">パターン</th><th>構成</th></tr>
+<tr><td>P1</td><td>会話受付 → リスト登録</td><td>Adaptive Card（Ask with Adaptive Card）→ エージェントフロー → SharePointリスト</td></tr>
+<tr><td>P2</td><td>非同期実行（100秒の壁の突破）</td><td>受付フローで即応答 → 別フローが後続処理 → Teams通知で完了連絡</td></tr>
+<tr><td>P3</td><td>承認を挟む更新（Human in the loop）</td><td>Approvals（E3無償）→ 承認後にリスト更新</td></tr>
+<tr><td>P4</td><td>全文書バッチ処理（網羅レポート）</td><td>スケジュールではなく手動トリガーの子フローで反復し、結果をリストに蓄積</td></tr>
+<tr><td>P5</td><td>図面メタデータ検索（秘匿対応）</td><td>実体は渡さず、メタデータのみ検索。回答は権限付きリンク</td></tr>
+<tr><td>P6</td><td>定期レポート</td><td>Power Automate のスケジュールフロー（<b>エージェントから起動しない</b>ことで課金回避）</td></tr>
+<tr><td>P7</td><td>マルチエージェント受付（ルーター型）</td><td>受付エージェントがディープリンクで各専門エージェントへ誘導</td></tr>
+<tr><td>P8</td><td>問い合わせ → チケット起票 → 進捗照会</td><td>リストをチケット台帳として使い、照会は同一フローの引数違い</td></tr>
+<tr><td>P9</td><td>フィードバック収集</td><td>選択式＋任意入力のトピックでリストに蓄積し、ナレッジ改善に回す</td></tr>
+<tr><td>P10</td><td>ひとりテスト（パイロット）</td><td><b>OneDrive上のExcelを受け皿にする</b>。管理者承認ゼロで検証まで到達できる</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">地雷総覧 — これをやった瞬間に課金が発生する</div>
+① Dataverse 本体をデータソースにする　② Premium コネクタを使う　③ スケジュール／イベントで自律起動する　④ Power Automate 側でフローを作り Premium 要素を含める　⑤ Computer Use を使う　⑥ マネージド環境を有効化する　⑦ Dataverse 容量既定を超える
+</div>
+
+<h2 id="s5-7">5-7　D365 ライセンス超過警告の構造</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>内容</th></tr>
+<tr><td>警告の正体</td><td>管理センターの「要注意」レポート。<b>D365ライセンスに含まれる Power Automate の権利は「アプリコンテキスト内」という条件付き</b>であり、コンテキスト外と判定されたフローが並ぶ</td></tr>
+<tr><td>判定基準</td><td>公式の3つの自問（そのフローはD365アプリの機能を実現しているか／D365以外のデータを主に扱っていないか／D365アプリから独立して価値を持っていないか）</td></tr>
+<tr><td>救済ルール</td><td>自動的に「コンテキスト内」とみなされ適用除外になるケースがある。またフローを<b>アプリへ「関連付け」</b>することで解消できる（Power Automate ポータル または PowerShell で一括）</td></tr>
+<tr><td>評価対象</td><td>「誰のライセンスで評価されるか」は<b>フローの種類で決まる</b>（自動／インスタント／スケジュール）</td></tr>
+<tr><td>結末</td><td>実務上は3パターン（A：適用除外に該当＝対応不要／B：関連付けで解消／C：コンテキスト外＝4つの選択肢を費用比較）に落ちる</td></tr>
+</table>
+
+<h2 id="s5-8">5-8　環境ガバナンスと DLP（市民開発の統制）</h2>
+<h3>「直接禁止する設定」は存在しない — 組合せで実質禁止を構成する</h3>
+<table>
+<tr><th style="width:26%">手段</th><th>効果と副作用</th></tr>
+<tr><td><b>DLP データポリシー</b>（中核）</td><td>コネクタ分類（Business／Non-business／Blocked）で公開を実質阻止。<b>違反する既存フローは24時間以内に自動停止・違反アプリは起動不可</b>になるため、事前棚卸しが必須</td></tr>
+<tr><td>生成AIエージェントの<b>発行（publish）無効化</b></td><td>PPACテナント全体。作成は許すが世に出せなくする</td></tr>
+<tr><td><b>環境ルーティング</b></td><td>新規メーカーを個人開発者環境へ自動誘導（GA）。プレミアムガバナンス機能で、生成環境はマネージド環境</td></tr>
+<tr><td><b>Copilot Studio authors</b> 設定</td><td>セキュリティグループで作成者を限定。「各自が勝手に作る」への最も直接的な統制</td></tr>
+<tr><td>試用（バイラル）サインアップの遮断</td><td>Microsoft Graph PowerShell。セルフサービス購入の遮断は MSCommerce PowerShell</td></tr>
+<tr><td>環境作成の制限</td><td>テナント設定で一般ユーザーの環境新規作成を禁止＋セキュリティグループで環境アクセスを限定</td></tr>
+<tr><td>エージェントビルダーの制御</td><td>M365管理センター側。<b>ブロック可能</b>。ただし本プロジェクトの方針は「作成は許容し、統制は共有・公開側でかける」</td></tr>
+</table>
+
+<h3>Default環境の扱い（3つの実施内容）</h3>
+<ol>
+<li><b>利用状況の確認</b>：PPACインベントリ（推奨・Global Readerで可）／M365管理センター利用状況レポート（<b>最終利用日が取れる唯一の標準画面</b>）／Copilot Studio の分析（最大360日）／pac CLI・Dataverse直接クエリ。<b>データ保持期間の制約があるため調査は早期着手</b></li>
+<li><b>本番環境への移行</b>：ソリューションのエクスポート／インポート。移行されない項目（認証設定等）の再設定チェックリストが必要。<b>Copilot Chat「エージェントビルダー」製エージェントは移行不可</b></li>
+<li><b>開発禁止とIT限定権限</b>：上表の組合せ。実施順序が重要（既存エージェントへの影響を先に評価する）</li>
+</ol>
+<p class="small">管理基盤の選定については、<b>CoE スターターキットは新規採用しない</b>方針で整理済み（維持コストと環境依存の副作用が、現行体制の規模に見合わないため）。</p>
+<section class="part">
+  <div class="pnum">P A R T　VI</div>
+  <h1 id="part6">接続・連携・API</h1>
+  <div class="lead">「社内データや外部システムを、どうやって Copilot に届けるか」。方式の数だけ統制とコストの形が変わるため、方式選択そのものが設計の中心になる。</div>
+</section>
+
+<h2 id="s6-1">6-1　Copilot への接続方式マップと判定フロー</h2>
+<table>
+<tr><th style="width:18%">方式</th><th style="width:30%">「即開始できる」判定基準</th><th>データの扱い・ライセンス</th></tr>
+<tr><td><b>A. 同期型コネクタ</b>（プレビルト）</td><td>管理センターのコネクタギャラリーに接続先が掲載されていること。Microsoft＋パートナーで100種超（Box／Confluence／Google Drive／Salesforce／ServiceNow／SAP／Jira／Workday／Zendesk／オンプレファイルサーバー等）。掲載されていれば資格情報の入力だけで動く＝<b>開発ゼロ</b></td><td>外部データをクロールしMicrosoft Graphへインデックス化（元データは外部のまま）。元システムのACLを尊重。<b>インデックス化に追加費用なし</b>（公式明記）。回答利用には利用者のCopilotライセンス</td></tr>
+<tr><td><b>B. フェデレーテッドコネクタ</b>（Microsoft公開分）</td><td>Microsoft公開一覧に接続先が入っていること。現在：Canva／CB Insights／Daloopa／FactSet（近日）／Googleカレンダー／Google連絡先／HubSpot／Intercom／Linear／LSEG／Morningstar／Moody's／Notion／PitchBook／S&amp;P Global。<b>Box は一覧に無い</b></td><td>インデックス化しない。利用時にMCPでリアルタイム取得・読み取り専用。本人がOAuth認証。Purviewで監査可能。<b>照会する全ユーザーにM365 Copilot（またはE7）が必須</b></td></tr>
+<tr><td><b>C. 宣言型エージェント</b>（社内データ参照のみ）</td><td>①ナレッジがSharePoint／アップロード文書／既設コネクタ経由データのみ ②アクション（外部API呼出し）を追加しない ③作成はローコード画面のみ — <b>1つでも外れたら「開発案件」</b></td><td>参照先の権限モデルに準拠。ライセンス保有者は No charge</td></tr>
+<tr><td><b>D. カスタム同期コネクタ／プロコード</b></td><td>上記に当てはまらないもの</td><td>スキーマ定義・Entra ID登録・取得コードの開発と継続保守。別途要件定義＋開発</td></tr>
+</table>
+
+<h3>ライセンス条件（必須確認）</h3>
+<table>
+<tr><th style="width:38%">ライセンス</th><th>同期型（Search）</th><th>同期型（Copilot接地・エージェント）</th><th>フェデレーテッド</th></tr>
+<tr><td>Microsoft 365（任意のプラン）</td><td>✅</td><td>❌</td><td>❌</td></tr>
+<tr><td>Microsoft 365 ＋ M365 Copilot アドオン</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Microsoft 365 E7</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Microsoft 365 ＋ Copilot Studio ライセンス</td><td>✅</td><td>エージェントのみ（Copilot接地は不可）</td><td>❌</td></tr>
+<tr><td>M365 Copilot 従量課金（PAYG）</td><td>✅</td><td>エージェントのみ（Copilot接地は不可）</td><td>❌</td></tr>
+</table>
+
+<h2 id="s6-2">6-2　同期型／フェデレーテッド コネクタの仕様</h2>
+<h3>接続先（ベンダー）側で費用が発生しうるポイント</h3>
+<ol>
+<li><b>API利用権のプラン要件</b>（コンテンツAPIが上位プラン限定、またはAPIアドオン契約）</li>
+<li><b>APIコール従量課金</b>（同期型の定期クロールはコール数を消費。特に初回フルクロール）</li>
+<li><b>サービスアカウントのライセンス</b>（コネクタ用アカウントに有償シートが必要な場合）</li>
+<li><b>パートナー製コネクタ自体のライセンス</b>（Microsoft製は無償と公式明記／パートナー製は有償の場合あり）</li>
+</ol>
+<p class="small">ベンダー確認は8問のチェックリストとして整備済み（照会文にそのまま転用可）。</p>
+
+<h2 id="s6-3">6-3　Box × M365 Copilot 4方式</h2>
+<table>
+<tr><th style="width:14%">観点</th><th style="width:22%">① Box Copilot Connector</th><th style="width:22%">② Box AI Agent in Copilot</th><th style="width:21%">③ Copilot Studio＋MCP／コネクタ</th><th>④ 自社開発</th></tr>
+<tr><td>アーキテクチャ</td><td>synced（Graphへ複製）</td><td>ランタイム（実行時にBox API）</td><td>ランタイム（MCP／コネクタ）</td><td>synced（自社クローラー）</td></tr>
+<tr><td>データ所在</td><td><b>M365側に複製が保存される</b></td><td>Boxに留まる</td><td>Boxに留まる</td><td>M365側に複製</td></tr>
+<tr><td>権限の適用</td><td>External Item ACL（クロール時点のスナップショット）。<b>増分クロールはACL変更を反映しない</b></td><td><b>本人のBox権限を実行時に適用</b>（分類ラベル・Governanceも維持）</td><td>既定はエンドユーザー資格情報。<b>Maker資格情報へ切替可＝最大の分岐点</b></td><td>自社実装</td></tr>
+<tr><td>体験</td><td>Copilot Chatの通常回答に自然に混ざる</td><td>サイドバーで「Box」選択 or「@Box」明示呼び出し</td><td>作成したエージェントを呼ぶ</td><td>①と同様</td></tr>
+<tr><td>対象範囲</td><td><b>Favorites／Recents のみ・20万ファイル／テナント上限・除外指定不可</b></td><td>ユーザーがBoxで見える全コンテンツ（リアルタイム）</td><td>ツール設計次第（Box全域可）</td><td>設計次第</td></tr>
+<tr><td>追加費用</td><td>インデックス自体は無料</td><td><b>全Boxプランに含まれ追加費用なし・AIユニット消費なし</b></td><td>Copilot Studio 課金／Premium クラス</td><td>開発・保守＋スロットリング設計</td></tr>
+<tr><td>リードタイム</td><td>2〜4週間（Boxへのフォーム申請必須）</td><td>数時間〜（Box管理コンソール設定のみ）</td><td>数日〜</td><td>数週間〜数か月</td></tr>
+<tr><td>書き込み</td><td>不可</td><td>現状は読み取り専用</td><td>可（ツール設計次第）</td><td>可</td></tr>
+</table>
+<div class="box key">
+<div class="bt">推奨主軸は方式②（Box AI Agent in Copilot）</div>
+理由は3つ。①<b>複製が残らない</b>ため、データレジデンシー・KeySafe鍵・秘密度ラベルの論点が発生しない。②<b>権限変更が即時に効く</b>（クロール遅延がない）。③<b>追加費用なし</b>。<br>
+逆に方式①の構造的制約は「複製が残る」「権限が遅れる」「ラベルが効かない」の3点セットであり、これは設定で消せない。
+</div>
+
+<h3>方式①の詳細仕様（採用する場合に必ず押さえる値）</h3>
+<table>
+<tr><th style="width:26%">項目</th><th>内容</th></tr>
+<tr><td>インデックス対象</td><td>ユーザーの Favorites／Recents 内のファイルのみ。フォルダ指定・所有者指定・分類ラベルによる除外は<b>不可</b></td></tr>
+<tr><td>ファイル上限</td><td>200,000ファイル／テナント（既定。履歴：3万→10万→20万と拡大）</td></tr>
+<tr><td>ユーザー上限</td><td>約50,000ユーザー／EID</td></tr>
+<tr><td>インデックス内容</td><td>メタデータは常時。任意でコンテンツ（本文は先頭約1〜2ページ＋サムネイル、テキスト4MB上限、Box対応の120超形式）</td></tr>
+<tr><td>同期</td><td>自動実行のみ。<b>スケジュール指定不可</b></td></tr>
+<tr><td>暗号化</td><td>M365側保存はOffice 365の鍵（Customer Key持ち込み可）。<b>Box KeySafe の鍵はM365側インデックスに適用されない</b></td></tr>
+</table>
+
+<h3>DLPは3層で考える</h3>
+<ol>
+<li><b>Purview DLP／秘密度ラベル</b> — 外部アイテムには効かない（＝方式①④の防御にならない）</li>
+<li><b>Power Platform DLP</b> — 方式③の統制（Box／Box MCP Server コネクタの分類）</li>
+<li><b>Box 側の DLP・ツール統制</b> — Box Shield（Smart Access／自動分類／脅威検出5ルール）、MIP連携（片方向：MIP→Box分類）</li>
+</ol>
+
+<h2 id="s6-4">6-4　Graph API / JSON / Webhook</h2>
+<table>
+<tr><th style="width:16%">技術</th><th>押さえるべき仕様</th></tr>
+<tr><td><b>JSON</b></td><td>データ型6種＋2リテラル。よくある間違いは末尾カンマ・シングルクォート・コメント。実務ではJSON Schema／JSONPath／NDJSONが登場する</td></tr>
+<tr><td><b>Webhook</b></td><td>受信側チェックリスト＝<b>署名検証・タイムスタンプ検証・冪等性・IP制限・タイムアウトと再送</b>。M365では「Teams通知＝Workflows方式（追加費用なし）」と「汎用受信口＝Power Automate『HTTP要求の受信時』（Premium）」を区別する</td></tr>
+<tr><td><b>Microsoft Graph API</b></td><td>認証は委任アクセス／アプリ専用アクセスの2系統。ODataクエリ（$select／$filter／$expand）、ページング（@odata.nextLink）、スロットリング（429＋Retry-After）、JSONバッチ（最大20件）。変更検知はデルタクエリと変更通知（Webhook）。<b>Graph API 自体の利用に追加ライセンスは不要</b>だが、参照するデータのライセンスは必要</td></tr>
+</table>
+<p class="small">実装の入口は Graph Explorer（コード不要・5分）。本格実装は Entra ID アプリ登録 → 認証フロー選択（委任／クライアント資格情報）→ PowerShell・Python・生HTTPのいずれか。</p>
+
+<h3>API 対象から除外すべきもの（上場企業の判断基準）</h3>
+<ul>
+<li><b>データの除外5類型</b>：①未公表の決算・重要事実 ②特許出願前情報・営業秘密（図面等） ③要配慮個人情報・特定個人情報 ④顧客との守秘義務契約に基づく情報 ⑤法令上の保存・開示制約があるもの</li>
+<li><b>操作の除外</b>：書き込み系APIは段階制（読み取り専用 → 下書き作成 → 承認付き更新 → 自動更新）。いきなり自動更新は置かない</li>
+</ul>
+
+<h2 id="s6-5">6-5　RAG 構築 — Copilot Studio 単体 と Azure OpenAI 基盤</h2>
+<table>
+<tr><th style="width:22%">観点</th><th style="width:36%">A：Copilot Studio 単体RAG</th><th>B：Azure OpenAI ＋ AI Search</th></tr>
+<tr><td>難易度・期間</td><td>数時間〜。ノーコード</td><td>数週間〜。開発者・インフラ担当が必要</td></tr>
+<tr><td>権限</td><td>SharePoint／Dataverseの権限を自動継承</td><td>セキュリティトリミングを<b>自前で設計</b>（3方式）</td></tr>
+<tr><td>チューニング</td><td>限定的（ナレッジ整備と指示文）</td><td>チャンク分割・埋め込み・ハイブリッド＋セマンティック検索を自由に設計</td></tr>
+<tr><td>データ範囲</td><td>M365内が中心</td><td>M365外データも Blob に集約できる</td></tr>
+<tr><td>費用</td><td>ライセンス保有者はゼロレート</td><td>Azure従量（モデル・AI Search・ストレージ）</td></tr>
+<tr><td>選択基準</td><td colspan="2"><b>まずAで始める。</b>Bが必須になる代表ケースは、①M365外の大量データが主対象 ②精度チューニング要求が強い ③独自UI・独自オーケストレーションが必要 ④基幹システムからもRAGを再利用したい</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">Azure OpenAI 側の重要な時限事項</div>
+<b>On Your Data は 2026年10月14日に廃止。</b>RAGの実装方式は Foundry Agent Service や自前構成（AI Search＋Responses API）へ移行が必要。既存PoCがOn Your Data前提なら作り直しの要否を早期に判断する。
+</div>
+
+<h2 id="s6-6">6-6　基幹システム連携と Dr.Sum クッション設計</h2>
+<h3>基幹連携の3方式</h3>
+<ol>
+<li><b>M365 Copilot ＋ Graph（Copilot）コネクタ</b> — 基幹データを「読ませる」</li>
+<li><b>Copilot Studio カスタムエージェント ＋ カスタムコネクタ</b> — 基幹を「操作させる」</li>
+<li><b>Power Apps 埋め込み Copilot／Copilot APIs</b> — 自社アプリから「呼び出す」</li>
+</ol>
+
+<h3>Dr.Sum（DWH／BI）× Copilot のクッション設計</h3>
+<table>
+<tr><th style="width:26%">論点</th><th>整理</th></tr>
+<tr><td>緊張関係</td><td>M365 Copilot は「基幹非連携」を前提に RCM 対象外として監査法人と合意しているケースがある。DWH/BIを介した参照はこの前提と衝突しうるため、<b>先に統制上の位置づけを合意する</b>必要がある</td></tr>
+<tr><td>いつ J-SOX スコープに入るか</td><td>DWH/BI が<b>財務報告に用いられる数値の生成過程</b>に入った時点。単なる分析閲覧なら外れる余地がある</td></tr>
+<tr><td>核心論点</td><td><b>IPE（企業作成情報）と EUC の統制</b>。クッション（中間テーブル・抽出ビュー）を挟む設計は、その中間物自体がIPEになるため、生成・変更・検証の統制を定義しないと監査で説明できない</td></tr>
+<tr><td>設計の型</td><td>①参照系のみに限定 ②中間物は自動生成・人手介在なし ③生成ロジックのバージョン管理 ④突合証跡の保存 ⑤アクセス権の最小化 — この5点を「監査説明の型」として共通化する</td></tr>
+</table>
+
+<h2 id="s6-7">6-7　接続先SaaSの安全性確認基準</h2>
+<div class="box key">
+<div class="bt">審査を止めない3原則</div>
+① <b>ベースラインは「Microsoft が既に保証している水準」</b>に置く（それ以上を新規に要求しない）<br>
+② <b>認証（ISO 27001／SOC 2 Type II 等）で一括確認できるものは個別質問しない</b><br>
+③ <b>即承認トラック</b>を用意する（認証あり＋学習不使用の明文＋日本国内または同等の移転根拠 → 即承認）
+</div>
+<h3>接続先確認シート（15項目の骨子）</h3>
+<table>
+<tr><th style="width:22%">区分</th><th>確認項目</th></tr>
+<tr><td>A. 組織的信頼性</td><td>ISO/IEC 27001、SOC 2 Type II、ISO/IEC 27017・27018 の有無と適用範囲、監査報告書の入手可否</td></tr>
+<tr><td>B. データ取扱い</td><td><b>「入力データを基盤モデルの学習に使用しない」ことの明文</b>、保持期間、保存先（リージョン）、サブプロセッサ一覧、削除要求への対応</td></tr>
+<tr><td>C. 技術的保護</td><td>認証方式（SSO／SCIM）、権限の粒度、通信・保存の暗号化、監査ログのエクスポート可否、IP制限</td></tr>
+<tr><td>D. 契約・サポート</td><td>DPA の有無、越境移転の根拠、インシデント通知の時限、SLA、終了時のデータ返還</td></tr>
+</table>
+<p><b>「再学習されない」確認の証拠の強さの序列</b>：①契約書（DPA・付属文書）の条項 ②公開されているサービス規約・トラストセンターの記載 ③ベンダー担当者の書面回答 ④営業口頭 — この順に採用し、④は根拠にしない。</p>
+<p class="small"><b>過剰確認の抑止</b>：既に認証で担保されている項目、Microsoft 側で担保される項目（テナント分離等）、接続方式上そもそも発生しない項目（読み取り専用コネクタでの書き込みリスク等）は聞かない。審査を軽くすること自体が統制の持続性を高める。</p>
+<section class="part">
+  <div class="pnum">P A R T　VII</div>
+  <h1 id="part7">セキュリティ・ガバナンス・統制</h1>
+  <div class="lead">本書で最も分量が多い部。「どこに何の設定があるか」「E3の範囲で何ができるか」「何ができないか」を、公式仕様と実機確認の両面から確定させた層である。</div>
+</section>
+
+<h2 id="s7-1">7-1　管理構造4層と「設定場所 早見表」</h2>
+<p>Copilot の管理が分かりにくい根本原因は、<b>設定が5つの管理面に分散し、しかも「実体の管理」と「配布の管理」が別の面にある</b>ことにある。全体は4層で捉える。</p>
+<table>
+<tr><th style="width:16%">層</th><th style="width:26%">管理面</th><th>主な制御対象</th></tr>
+<tr><td><b>第1層：ライセンス・体験</b></td><td>M365管理センター</td><td>ライセンス割当・PAYG課金・セルフサービス購入・ピン留め・Copilot Frontier・エージェント設定・他社LLMプロバイダー許可・Copilot Search・使用状況レポート</td></tr>
+<tr><td><b>第2層：ランタイム</b></td><td>Power Platform 管理センター（PPAC）</td><td>環境・DLPデータポリシー・共有制限・容量・Copilot Studio 統制・生成AI設定（Move data across regions／Bing search／M365 services）・課金上限</td></tr>
+<tr><td><b>第3層：データ保護</b></td><td>Microsoft Purview</td><td>秘密度ラベル・DLP・DSPM for AI・監査・eDiscovery・保持</td></tr>
+<tr><td><b>第4層：ID・アクセス・端末</b></td><td>Entra ID／Intune／Teams管理センター／SharePoint管理センター／Cloud Policy</td><td>条件付きアクセス・MFA・PIM／端末統制／会議Copilot／Restricted Content Discovery／<b>Web検索の許可（Cloud Policy のみ）</b></td></tr>
+</table>
+
+<h3>設定場所 早見表 —「制御したいこと」から引く</h3>
+<table>
+<tr><th style="width:52%">制御したいこと</th><th>設定場所</th></tr>
+<tr><td>Copilot ライセンスの割当／PAYG課金／セルフサービス購入の禁止</td><td>M365管理センター（Copilot &gt; Settings ／ Billing &amp; usage）</td></tr>
+<tr><td>Copilot Chat のピン留め（Teams・Outlook 等）</td><td>M365管理センター（Copilot &gt; Settings &gt; User access）</td></tr>
+<tr><td><b>Copilot の Web 検索（グラウンディング）の許可／禁止</b></td><td><b>Cloud Policy（config.office.com）のみ</b> — M365管理センターにはリンクしかない</td></tr>
+<tr><td>Office アプリ（Word/Excel/PPT/Outlook/OneNote）の Copilot を止める</td><td>Cloud Policy／グループポリシー（接続エクスペリエンス ポリシー）</td></tr>
+<tr><td>会議での Copilot の可否・トランスクリプト保存の強制</td><td>Teams管理センター（会議ポリシー &gt; Recording &amp; transcription &gt; Copilot）</td></tr>
+<tr><td>エージェントの種類許可・組織公開の承認・ユーザー割当</td><td>M365管理センター（Agents：Registry／requests／settings）</td></tr>
+<tr><td>Copilot Studio エージェントの共有制限・コネクタ統制（DLP）・容量</td><td>PPAC（環境／環境グループ／データポリシー／Copilot ハブ）</td></tr>
+<tr><td>Power Apps・Power Automate 内の Copilot 機能</td><td>PPAC（環境 &gt; Settings &gt; Features／テナント設定）— <b>GA済み機能はオフ不可</b></td></tr>
+<tr><td>機微データを Copilot の応答に使わせない（ファイル・メール単位）</td><td>Purview（秘密度ラベル ＋ DLP for Copilot）</td></tr>
+<tr><td>特定サイトを丸ごと Copilot・全社検索から外す</td><td>SharePoint管理センター（Restricted Content Discovery）</td></tr>
+<tr><td>プロンプト・応答の監査／eDiscovery／保持</td><td>Purview（監査／eDiscovery／保持ポリシー「Microsoft Copilot Experiences」）</td></tr>
+<tr><td>場所・デバイス・MFA条件でのアクセス制御</td><td>Entra ID（条件付きアクセス — Office 365 スイート対象で Copilot に適用）</td></tr>
+<tr><td>Copilot 利用状況・導入効果の測定</td><td>Copilot Analytics（Viva Insights）／PPAC Copilot ハブ</td></tr>
+</table>
+
+<h2 id="s7-2">7-2　エージェント管理の二層構造（実体と配布）</h2>
+<table>
+<tr><th style="width:22%">作成経路</th><th style="width:26%">実体・ランタイムの管理</th><th style="width:22%">M365 Copilot への配布管理</th><th>備考</th></tr>
+<tr><td>Copilot Studio（フル）→ M365 Copilot チャネルへ公開</td><td>PPAC（環境・DLP・共有制限・認証・課金）</td><td>M365管理センター（提出→承認→割当／ブロック）</td><td><b>共有制限は PPAC 側。</b>M365管理センターの Sharing 設定は Agent Builder 製のみ対象（既知の管理境界）</td></tr>
+<tr><td>Copilot Studio（フル）→ Web／Teams 等 他チャネル</td><td>PPAC のみ（チャネル公開制御を含む）</td><td>対象外</td><td>チャネル制御は PPAC &gt; Security &gt; Agent access channels（プレビュー）</td></tr>
+<tr><td><b>Agent Builder</b>（M365 Copilot 内の軽量作成）</td><td><b>M365管理センターのみ</b></td><td>M365管理センター（Agents 設定・Registry）</td><td>実体は Power Platform 側にあるのに、<b>PPACの Copilot Studio 使用状況ページには含まれない</b>（公式明記）＝「実体はPower Platform、統制はM365」のねじれ</td></tr>
+<tr><td>Agents Toolkit 製</td><td>M365管理センター（統合アプリ／Agents）</td><td>同左</td><td>—</td></tr>
+<tr><td>SharePoint エージェント</td><td>SharePointサイトの .agent ファイル権限</td><td>M365管理センター（課金）</td><td>—</td></tr>
+<tr><td>Frontier エージェント（App Builder／Workflows）</td><td><b>M365管理センター＋PPAC の両方</b>（二重管理点）</td><td>M365管理センター</td><td>Workflows のフローは既定環境に保存（環境ルーティング有効時はルーティング先）</td></tr>
+</table>
+
+<h2 id="s7-3">7-3　過剰共有（オーバーシェアリング）— 全ての前提</h2>
+<div class="box key">
+<div class="bt">なぜ最初にこれなのか</div>
+Copilot は<b>既存のアクセス権をそのまま継承する</b>。したがって「見えてはいけないものが見える」状態は、Copilot が作った問題ではなく<b>もともとあった問題が可視化されただけ</b>である。ラベルもDLPも、この土台が崩れていると効かない。
+</div>
+<table>
+<tr><th style="width:30%">対策</th><th>内容・ライセンス</th></tr>
+<tr><td>SharePoint 権限の棚卸し</td><td>「組織全員」共有リンクの禁止、サイト所有者の再指名、共有リンクの既定を「特定のユーザー」へ</td></tr>
+<tr><td>Restricted Content Discovery（RCD）</td><td>SharePoint Advanced Management。特定サイトを Copilot・全社検索の対象から外す。<b>推奨手段</b></td></tr>
+<tr><td>Restricted SharePoint Search（RSS）</td><td>許可100サイト上限・精度低下を公式明記。<b>2026年7月31日から新規有効化不可（退役）</b>。導入非推奨</td></tr>
+<tr><td>秘密度ラベル（暗号化・EXTRACT権なし）</td><td>暗号化ラベル付きファイルは EXTRACT 権のないユーザーへの回答に使われない。図面等を回答範囲から外す統制として機能する（正当な権限者の生産性も同時に落ちるトレードオフ）</td></tr>
+<tr><td>DSPM for AI</td><td>可視化・推奨事項・ワンクリックポリシー。<b>「どこが過剰共有か」を発見する入口</b></td></tr>
+</table>
+
+<h2 id="s7-4">7-4　Microsoft Purview（ラベル・DLP・DSPM for AI）</h2>
+<table>
+<tr><th style="width:20%">機能</th><th>できること</th></tr>
+<tr><td>情報保護（秘密度ラベル）</td><td>ラベル設計 → 公開ポリシー → 手動適用 → 自動ラベル付け（クライアント側／サービス側の2方式）。暗号化と使用権（VIEW／EXTRACT等）の設計が Copilot の挙動に直結</td></tr>
+<tr><td>DLP</td><td>場所（Exchange／SharePoint／OneDrive／Teams／エンドポイント／<b>Microsoft 365 Copilot ロケーション</b>）ごとにポリシーを適用。段階的な強制レベル（監査のみ→警告→ブロック）</td></tr>
+<tr><td>データライフサイクル管理</td><td>保持ポリシー・保持ラベル。Copilot 対話には「Microsoft Copilot Experiences」の保持ポリシーが対応</td></tr>
+<tr><td>内部リスク管理（IRM）</td><td>退職予定者の大量ダウンロード等の検知</td></tr>
+<tr><td>監査／eDiscovery</td><td>Audit (Standard) は E3 包含・既定有効・<b>保持180日</b>。プロンプト／応答の<b>本文は監査ログに含まれず</b>、本文は eDiscovery または DSPM for AI で参照する</td></tr>
+<tr><td>DSPM for AI</td><td>Copilot 利用の可視化・推奨事項・ワンクリックポリシー・プロンプト／応答の分析。<b>Copilot 導入の主役機能</b></td></tr>
+</table>
+<h3>Copilot 対話の監査に記録される主要プロパティ</h3>
+<p class="small"><code>CopilotInteraction</code>（Microsoft製Copilot）／<code>ConnectedAIAppInteraction</code>（組織登録のサードパーティAI）として自動記録。主要プロパティは <b>AccessedResources</b>（応答生成にアクセスした全リソースのID・SiteUrl・Type・SensitivityLabelId・PolicyDetails・<b>XPIADetected＝プロンプトインジェクション検知フラグ</b>）、AISystemPlugin、AgentId／AgentName、AppHost。</p>
+
+<h2 id="s7-5">7-5　追加費用ゼロで組める DLP 具体案と副作用</h2>
+<table>
+<tr><th style="width:34%">施策</th><th style="width:10%">費用</th><th>副作用（利便性・精度への影響）</th></tr>
+<tr><td>① Power Platform テナント全体データポリシー（M365標準コネクタのみ許可）</td><td>E3で可</td><td><b>副作用あり。</b>違反する既存フローが24時間以内に自動停止・違反アプリは起動不可。<b>事前棚卸しが必須</b></td></tr>
+<tr><td>② Copilot Studio 仮想コネクタのブロック（未認証チャット禁止・公開チャネル制限 等）</td><td>E3で可</td><td>項目による。公開先制限系は影響小、公開Webナレッジ禁止は回答範囲が狭まる</td></tr>
+<tr><td>③ Purview DLP：Japan PII テンプレート（EXO／SPO／ODB の社外共有制御）</td><td>E3で可</td><td><b>副作用あり。</b>誤検知時に送信・共有がブロックされ得る。override（業務上の正当性入力）で緩和可能</td></tr>
+<tr><td>④ Purview DLP：Copilot プロンプト保護（SIT検知で応答拒否／Web検索遮断）</td><td>E3で可</td><td><b>副作用あり。</b>誤検知時にプロンプト自体が拒否される（<b>上書き手段の記載なし</b>）。導入は「Web検索遮断のみ」から段階的に</td></tr>
+</table>
+
+<h3>ブロック対象にする Copilot Studio 仮想コネクタ</h3>
+<table>
+<tr><th style="width:34%">仮想コネクタ</th><th style="width:28%">統制効果</th><th>副作用と緩和策</th></tr>
+<tr><td>Chat without Microsoft Entra ID authentication</td><td>未認証（匿名・社外公開）エージェントの禁止</td><td>社外向け・匿名利用エージェントが作れなくなる。<b>既定でNon-business群に入りやすく、一括ブロック運用だと意図せず対象になる</b></td></tr>
+<tr><td>Knowledge source with public websites and data</td><td>公開Webナレッジの禁止</td><td>回答範囲が狭まる。<b>全面ブロックでなくエンドポイントフィルタリングで特定サイトのみ許可／拒否</b>が公式に案内されている</td></tr>
+<tr><td>Knowledge source with SharePoint and OneDrive</td><td>ナレッジ対象の制限（図面等の秘匿サイトを除外可）</td><td>過度に絞ると回答網羅性が低下</td></tr>
+<tr><td>HTTP</td><td>HTTP要求ノードによる任意外部送信の遮断</td><td>外部API連携が不可に。<b>コネクタをブロックすると接続されたMCPサーバーのツールも同時にブロックされる</b></td></tr>
+<tr><td>公開チャネル系（Facebook／WhatsApp／Direct Line／SharePoint channel 等）</td><td>Teams＋M365以外への公開禁止</td><td>社内利用のみなら影響なし</td></tr>
+<tr><td>Skills／トリガー系</td><td>スキル連携・イベントトリガー（自動起動）の禁止</td><td>自律動作型が作れなくなる（統制期はむしろ望ましい）</td></tr>
+</table>
+
+<h3>回答精度に大きく影響するため慎重判断が必要な制限</h3>
+<table>
+<tr><th style="width:34%">制限</th><th style="width:12%">影響</th><th>公式記載の要点</th></tr>
+<tr><td>M365 Copilot の Web グラウンディング無効化（Cloud Policy）</td><td>精度：中</td><td>Web参照は「最新情報に接地することで回答品質を向上させる」と公式に記載。オフ時は<b>LLM単体で回答</b>となり最新情報・時事が使えない。ユーザー側トグルも強制無効化</td></tr>
+<tr><td>環境の「Bing search」オフ</td><td>精度：中</td><td>Copilot Studio の生成回答が Bing API によるインデックス・検索を使えなくなる</td></tr>
+<tr><td>環境の「Move data across regions」オフ</td><td>機能：大</td><td>日本環境のAzure OpenAI処理先は米国のため、オフにすると生成AI機能の多くが利用不可になる可能性が高い。Bing search・M365 services 連携の前提条件でもある</td></tr>
+<tr><td>Restricted SharePoint Search</td><td>導入非推奨</td><td>精度低下を公式明記。100サイト上限。2026年7月31日から新規有効化不可</td></tr>
+<tr><td>秘密度ラベル（EXTRACT権なし暗号化）</td><td>設計どおりの保護</td><td>AIアプリがデータを返すには VIEW に加え <b>EXTRACT 使用権</b>が必要。意図的なトレードオフ</td></tr>
+</table>
+
+<h3>E3 では不可（E5系アドオンが必要）な DLP 機能</h3>
+<ul>
+<li>Endpoint DLP（Service domains／ブラウザ・ドメイン制限）— 対応SKUは E5／A5／G5／Purview Suite のみ</li>
+<li>Defender for Cloud Apps によるセッション制御・未承認アプリの自動ブロック</li>
+<li>Audit (Premium)（1年以上の保持・高度な検索）</li>
+<li>Insider Risk Management の高度シナリオ／Communication Compliance の一部</li>
+</ul>
+
+<h2 id="s7-6">7-6　監査ログの二層構造（Dataverse 監査 vs Purview 監査）</h2>
+<div class="box key">
+<div class="bt">Copilot の「ログ」は二層である</div>
+<b>層1：Dataverse 監査</b>（環境内のデータ変更履歴。変更前後値を保持）と <b>層2：Purview 統合監査ログ</b>（テナント横断のアクティビティ。読み取り・エクスポートを含む）。<b>この2つは代替関係ではなく補完関係</b>で、フォレンジックには両方が要る。
+</div>
+<table>
+<tr><th style="width:20%">観点</th><th style="width:38%">Dataverse 監査</th><th>Purview 監査ログ</th></tr>
+<tr><td>保存場所</td><td>環境内のDataverseログストレージ（ログ容量を消費）</td><td>テナントの統合監査ログ</td></tr>
+<tr><td>閲覧場所</td><td>モデル駆動型アプリの「監査履歴」／「監査の概要」ビュー。Web API／SDKでも取得可</td><td>Purviewポータル &gt; 監査 &gt; 検索。<code>Search-UnifiedAuditLog</code>／Graph API</td></tr>
+<tr><td>保持期間</td><td>既定 <b>Forever（無期限）</b>、カスタム最大24,855日</td><td>Audit Standard：<b>180日固定</b>（Premium＝E5系で1年〜）</td></tr>
+<tr><td>対象</td><td>データ変更（作成／更新／削除）、共有・ロール変更、アクセスログ。<b>読み取りとエクスポートは対象外</b></td><td>SDK層の全メッセージ＝<b>読み取り（Retrieve／RetrieveMultiple）、Excelエクスポート、レポート表示、Microsoft支援エンジニアの操作</b>等を含む</td></tr>
+<tr><td>変更前後値</td><td><b>保持する</b></td><td>送られない（監査オフ列・秘匿列は「*」表記）</td></tr>
+<tr><td>有効化</td><td>環境 → テーブル → 列の3層でオン</td><td>環境監査オン＋Log access／Read logs＋Enable SAS Logging の全段が必要。<b>本番環境のみ</b></td></tr>
+<tr><td>必要権限</td><td>View Audit History／View Audit Summary 特権</td><td>Purview の Audit Logs／View-Only Audit Logs ロール</td></tr>
+</table>
+
+<h3>環境設定の3つのチェックボックスの正体</h3>
+<table>
+<tr><th style="width:26%">設定</th><th>記録内容と行き先</th></tr>
+<tr><td>監査を開始する（Start Auditing）</td><td>データ変更（CUD、共有権限、ロール変更、N:N関連付け）→ 環境内のDataverseログストレージ。この下にテーブル単位・列単位の3層構成がある</td></tr>
+<tr><td>アクセスのログ（Log access）</td><td>サインイン等のシステムアクセス → Dataverse内。<b>本番環境のみ Purview にも送信</b></td></tr>
+<tr><td>読み取りログ（Read logs）</td><td>読み取り操作 → <b>Purviewのみ</b>（環境内の監査履歴には表示されない）。テーブル側で「単一レコードの監査」「複数レコードの監査」も併せてオンにする必要がある</td></tr>
+</table>
+
+<h3>費用と、有効化しない場合のリスク</h3>
+<table>
+<tr><th style="width:36%">項目</th><th style="width:10%">費用</th><th>根拠</th></tr>
+<tr><td>Dataverse 監査の有効化・閲覧</td><td><b>ゼロ</b></td><td>要件は権限のみ（system administrator／system customizer）</td></tr>
+<tr><td>Purview 監査（Audit Standard）</td><td><b>ゼロ</b>（E3包含）</td><td>適切なサブスクリプションを持つ全組織で既定有効。保持180日</td></tr>
+<tr><td>Power Platform 管理アクティビティログ</td><td><b>ゼロ</b></td><td>テナント既定で収集・無効化不可</td></tr>
+<tr><td>費用が発生し得る唯一のケース</td><td>—</td><td><b>ログ容量の超過</b>（Dataverse ログストレージ）。定期的な削除ジョブとエクスポート運用で回避する</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">監査ログを有効化しない場合の4リスク</div>
+① <b>改ざん・誤操作の事後検証が不可能</b>　② 情報漏えい時のフォレンジック不能 → <b>漏えい報告が最大範囲になる</b>　③ 内部不正の検知・立証不能　④ インシデント対応体制の前提が成立しない<br>
+加えて、<b>ログは遡及しない</b>（有効化した時点から先しか記録されない）。「将来監査対象になったら入れる」は成立しない。
+</div>
+<p class="small"><b>退避手順（180日で消える前提）</b>：月次で <code>Search-UnifiedAuditLog</code> により前月分をCSVエクスポートし、SharePoint／Azure Storage に保存。無償の現実解であり、運用カレンダーに月次タスクとして組み込む。</p>
+<h2 id="s7-7">7-7　Web 検索グラウンディングのリスクと制御</h2>
+<h3>契約上の二層構造 — ここが最重要のギャップ</h3>
+<table>
+<tr><th style="width:26%">領域</th><th>契約上の位置づけ</th></tr>
+<tr><td>プロンプト・応答・Graphデータ</td><td>Enterprise Data Protection（EDP）の対象。<b>基盤モデルの学習には使用されない</b>（契約上の約束）。ただし<b>Entra ID（職場アカウント）でのサインイン時のみ</b>適用</td></tr>
+<tr><td><b>Web検索（Bing連携）の検索クエリ</b></td><td><b>EDPの中核契約枠組みの外側</b>。原則は「数語のクエリ」だが、<b>機密文書由来の断片が境界外に出る例外がMicrosoft自身により明記されている</b></td></tr>
+<tr><td>越境データ移転</td><td>設計上発生する。日本環境でも生成AI処理先は米国のケースがある。Anthropicモデル等は国内処理コミットメントの対象外</td></tr>
+</table>
+<div class="box warn">
+<div class="bt">「学習に使われない」≠「保存されない・アクセスされない」</div>
+プロンプト・応答は<b>記録・保持され、管理者・監査・eDiscovery からアクセス可能</b>である。さらに eDiscovery 対象データは法的開示要求（訴訟・当局要求・CLOUD Act 等）の対象になり得る。<br>
+したがって「学習に使われないから何を入れてもよい」という説明は誤りであり、<b>マスキング・抽象化は「あった方が良い」ではなく「講じるべき」</b>である。
+</div>
+
+<h3>制御手段と業務影響</h3>
+<table>
+<tr><th style="width:30%">手段</th><th style="width:22%">効き方</th><th>業務影響</th></tr>
+<tr><td>Cloud Policy「Allow web search in Copilot」をオフ</td><td>テナント／グループ単位でWeb接地を停止。ユーザー側トグルも強制無効化</td><td>最新情報・時事に答えられなくなる。<b>影響は大きいが説明可能</b></td></tr>
+<tr><td>Purview DLP「Performing Web Searches」を遮断</td><td>該当プロンプトのWeb接地のみ遮断。<b>社内データでの回答は継続</b></td><td>限定的。<b>まずここから導入するのが推奨</b></td></tr>
+<tr><td>Purview DLP「Processing prompts」（プレビュー）</td><td>プロンプト処理自体を拒否</td><td><b>誤検知時にプロンプトが丸ごと拒否され、override の仕組みが記載されていない。</b>Officeアプリ内ではブロック理由の表示が不明瞭な場合あり</td></tr>
+<tr><td>入力禁止区分の設定（規程）</td><td>データ区分に基づく運用統制</td><td>最優先・低コスト。技術統制の前に置く</td></tr>
+<tr><td>マスキング・抽象化の実務ルール化</td><td>入力前の人による処理</td><td>教育とセットで機能する</td></tr>
+</table>
+
+<h2 id="s7-8">7-8　実インシデント・脆弱性の記録</h2>
+<table>
+<tr><th style="width:26%">事象</th><th>内容と含意</th></tr>
+<tr><td><b>EchoLeak</b><br>CVE-2025-32711／CVSS 9.3 Critical</td><td>M365 Copilot に対する<b>ゼロクリックのデータ流出脆弱性</b>。利用者が何も操作しなくても、細工されたコンテンツを Copilot が処理することで情報が外部へ出る経路が成立した。<b>契約保証は技術的脆弱性を防がない</b>ことの実証</td></tr>
+<tr><td>ChatGPT 共有会話の検索インデックス化（2025年7-8月）</td><td>共有リンクが検索エンジンにインデックスされ、意図しない公開が発生。<b>「共有」機能そのものがリスク源</b>になる</td></tr>
+<tr><td>プロンプトインジェクション</td><td>ベンダー自身が<b>「完全には防げない」</b>と認めている類型。Purview 監査には <code>XPIADetected</code> フラグが存在する</td></tr>
+<tr><td>ASCII smuggling／オーバーシェアリング</td><td>EchoLeak 以前から存在するリスク類型。不可視文字による指示混入など</td></tr>
+<tr><td>AOL検索ログ事件（2006）</td><td><b>匿名化の限界</b>を示す歴史的確立事例。「クエリは数語だから安全」という論理の反証として使える</td></tr>
+<tr><td>LLMの記憶化（memorization）研究</td><td>学習に使われた情報は抽出され得る、という研究知見。EDPの重要性を裏付ける</td></tr>
+</table>
+
+<h2 id="s7-9">7-9　エージェント共有制限の仕様ギャップと代替策</h2>
+<div class="box warn">
+<div class="bt">結論：個別共有の「事前禁止」は、世界中のどのテナントでも不可能</div>
+M365管理センターの「共有」制限設定は、<b>組織全体共有リンクの作成者を制限するだけ</b>であり、<b>個別共有（ユーザー／グループ指定）は対象外</b>である。根拠は①英語版 Microsoft Learn（agent-settings）②Message Center <b>MC1138797</b>（2025年9月）③エージェントビルダー側の公式ドキュメント ④複数の独立した第三者解説。
+</div>
+<h3>本来の要件（情シス数名以外は共有不可）を満たす代替策</h3>
+<table>
+<tr><th style="width:8%">案</th><th style="width:30%">手段</th><th>評価</th></tr>
+<tr><td>A</td><td>エージェントビルダーの入口（「エージェントを作成する」）自体を情シス以外に閉じる</td><td>作成を止めれば共有も起きない。ただし全社の内製方針と衝突する</td></tr>
+<tr><td>B</td><td>ライセンスのサービスプラン無効化で作成能力を止める</td><td>技術的には可能だが副作用が大きく<b>本プロジェクトでは非採用</b></td></tr>
+<tr><td>C</td><td><b>事後統制：共有されたエージェントの棚卸し・ブロック・削除</b></td><td><b>推奨・併用必須。</b>「共有されても使えない」状態を作る検知→ブロック運用</td></tr>
+<tr><td>D</td><td>Copilot Studio 製エージェントの共有制限は別系統（PPAC／マネージド環境）</td><td>Agent Builder 製とは管理面が違うことを前提に設計する</td></tr>
+<tr><td>E</td><td>Microsoft への機能要望・サポートケース</td><td>論点リストを整備済み</td></tr>
+</table>
+
+<h2 id="s7-10">7-10　野良エージェントの棚卸しと検知→ブロック運用</h2>
+<h3>コマンドラインによる日次棚卸し（追加ライセンスなしで成立する手順）</h3>
+<table>
+<tr><th style="width:10%">手順</th><th style="width:34%">内容</th><th>確度・条件</th></tr>
+<tr><td><b>A</b></td><td>Copilot Studio 製エージェントの共有先一覧CSV（<b>Dataverse Web API</b>）。対象環境URLは pac CLI で取得</td><td><b>確実・ライセンス不要</b></td></tr>
+<tr><td><b>B</b></td><td>全エージェントの共有先一覧（<b>Graph Package Management API</b>）。GA部分＝棚卸し、beta＝事後ブロック</td><td>ライセンス要件の実態を B-0 で判定してから使う</td></tr>
+<tr><td><b>C</b></td><td>日次スクリーニング：共有件数・テナント全体共有の検知（<b>Azure Resource Graph</b>）</td><td>確実（共有列はプレビュー）・ライセンス不要</td></tr>
+<tr><td><b>D</b></td><td>追加済みユーザーの近似列挙（全ユーザーの installedApps 走査）</td><td>可能性レベル・Entraアプリ登録が必要</td></tr>
+<tr><td><b>E</b></td><td>監査ログによる共有操作の検知（E3標準監査）／Teamsモジュール／既定環境の旧Agent Builder</td><td>補完手段。監査ログは信頼性に限界あり</td></tr>
+</table>
+<h3>検知→ブロックの運用フロー</h3>
+<ol>
+<li><b>検知</b>：日次スクリーニング（手順C）で新規共有・テナント全体共有を発見</li>
+<li><b>トリアージ</b>：リスク順（テナント全体公開 &gt; 外部共有 &gt; 秘匿サイトをナレッジにしている &gt; 認証なし &gt; その他）</li>
+<li><b>ブロック</b>：Graph API（beta）でブロック／Copilot Studio 製は<b>検疫（quarantine）API（GA）</b>が最も堅い遮断手段</li>
+<li><b>是正</b>：作成者へ連絡し、公開承認プロセスに載せ直す</li>
+<li><b>再発防止</b>：DLP・環境ルーティング・作成者グループ限定のガードレール敷設</li>
+</ol>
+<h3>世の中の実運用（同じ課題への他社の解）</h3>
+<ul>
+<li><b>パターン①（Microsoft自社）</b>：作成は全開放し、「放置と過剰共有」を仕組みで統制</li>
+<li><b>パターン②（段階ゾーンモデル）</b>：個人 → チーム → 全社と、公開範囲が広がるほど統制強度を上げる</li>
+<li><b>パターン③</b>：検知→ブロックの自動化</li>
+<li><b>パターン④（国内の論調）</b>：入口規制よりも「自動統制・可視化」へ</li>
+</ul>
+<div class="box ok">
+<div class="bt">本プロジェクトの現実解</div>
+<b>「作成は自由（個人開発環境）・公開は承認制」</b>。入口を閉じずに、公開と共有の側に統制を集中させる。将来的には Microsoft Agent 365 やポリシーテンプレートが統制レイヤーとして加わる見込み。
+</div>
+
+<h2 id="s7-11">7-11　秘匿情報のAI処理 — 3方式のセキュリティ比較</h2>
+<table>
+<tr><th style="width:18%">観点</th><th style="width:26%">M365 Copilot</th><th style="width:26%">Azure OpenAI</th><th>ローカルLLM</th></tr>
+<tr><td>層としての位置</td><td>SaaS（既存権限の上に乗る）</td><td>PaaS（自社が設計する）</td><td>オンプレ（自社が全て背負う）</td></tr>
+<tr><td>データの入口</td><td>Graph経由で<b>自動的に社内全体</b>が対象になり得る</td><td>渡したものだけ</td><td>渡したものだけ</td></tr>
+<tr><td>最大の論点</td><td><b>過剰共有</b></td><td>閉域化と鍵管理</td><td>運用・更新の継続性</td></tr>
+<tr><td>学習利用</td><td>されない（EDP・職場アカウント時）</td><td>されない（不正使用監視の人間レビューもオプトアウト可）</td><td>構造的に発生しない</td></tr>
+<tr><td>越境</td><td>発生し得る（Web検索・処理先）</td><td>リージョン選択で制御可</td><td>発生しない</td></tr>
+<tr><td>監査</td><td>Purview で標準的に取れる</td><td>自社実装</td><td>自社実装</td></tr>
+<tr><td>図面・最高機密</td><td>入力しない設計が基本</td><td>閉域構成なら選択肢になる</td><td>最も強いが精度とコストのトレードオフ</td></tr>
+<tr><td>推奨</td><td colspan="3"><b>ハイブリッド構成。</b>日常業務＝M365 Copilot／秘匿度の高い定型処理＝Azure OpenAI（閉域）／最高機密の実験＝ローカルLLM。3者は競合ではなく<b>層が違う</b></td></tr>
+</table>
+<p class="small">ローカルLLMの実務：PoCは Ollama＋Open WebUI（1台）、本番は vLLM＋RAG＋統制。VRAM見積りと量子化の理解が前提になる。Azure OpenAI の本番必須統制は Private Endpoint／Entra IDキーレス認証／APIMゲートウェイ／コンテンツフィルタ設定／ログ保存。</p>
+
+<h2 id="s7-12">7-12　秘匿ラベルの設計と一括付与</h2>
+<h3>二つのラベル体系を正確に区別する</h3>
+<table>
+<tr><th style="width:26%">体系</th><th>性質</th></tr>
+<tr><td>Purview 秘密度ラベル（MIP）</td><td>ファイルに埋め込まれ、暗号化と使用権を伴う。<b>Office形式・PDF等に付与できるが、外部アイテム（Graphコネクタ経由）には効かない</b></td></tr>
+<tr><td>Box 分類ラベル</td><td>Box内のメタデータ。Box Shield の Smart Access（分類ベースのアクセス制御）と連動。<b>MIP→Box分類の連携は片方向</b></td></tr>
+</table>
+<h3>一括付与の3手段</h3>
+<table>
+<tr><th style="width:14%">手段</th><th style="width:26%">方法</th><th>適用範囲と注意</th></tr>
+<tr><td><b>A</b></td><td>Box 分類ラベルのフォルダカスケード</td><td>Box内の一括付与。公式に一括適用が可能。<b>上書きと作業順序に注意</b></td></tr>
+<tr><td><b>B</b></td><td>PowerShell による MIP ラベルのフォルダ一括付与</td><td>モジュールの世代交代に注意。現状把握 → 全件適用 → 未ラベルのみ適用（上書き回避）→ 上位ラベル適用 → 結果検証、の5手順</td></tr>
+<tr><td><b>C</b></td><td>Information Protection スキャナー</td><td>大規模・継続型。<b>条件なし・全ファイルへの既定ラベル一括適用は公式構成</b></td></tr>
+</table>
+<div class="box key">
+<div class="bt">推奨戦略</div>
+<b>「NASにあるうちに一括付与 → Boxへ移行」。</b>Box に載ってからでは MIP ラベルの一括付与手段が限られるため、移行前に手段B／Cで付与しておくのが最も工数が小さい。
+</div>
+<p class="small">ラベル体系は4段階（公開／社内／社外秘／極秘）を基本とし、<b>暗号化は上位2段階のみ</b>に限定する二層設計が実務的。暗号化ラベルは Box 上でのプレビュー・検索・共同編集に影響するため、全段階に暗号化を適用すると業務が止まる。</p>
+
+<h2 id="s7-13">7-13　エンドポイントセキュリティ（CrowdStrike vs Microsoft統一）</h2>
+<p class="small">Microsoft スタックの守備範囲を確定させる目的で実施した比較調査（2026年8月）。前提は約1,500ユーザー／台。</p>
+<table>
+<tr><th style="width:16%">シナリオ</th><th style="width:26%">エンドポイント保護</th><th style="width:22%">資産管理／MDM</th><th>定価年額（概算）</th></tr>
+<tr><td>S0 現行路線の更新</td><td>Trend V1ES Essentials（EDR込）約1,658万円/年</td><td>OPTiM Biz Premium 継続 約1,764万円/年</td><td>約3,422万円</td></tr>
+<tr><td><b>S1 Microsoft統一</b></td><td>E3＋<b>Defenderスイート</b>（MDE P2ほか）約3,238万円/年</td><td>Intune（E3内包・追加0円）※機能ギャップあり</td><td><b>約3,238万円</b></td></tr>
+<tr><td>S2 CrowdStrike導入</td><td>Falcon Enterprise 定価 約4,162万円/年（実勢は要見積）</td><td>OPTiM Biz Premium 継続</td><td>約5,926万円（定価ベース）</td></tr>
+<tr><td>S3 E5フル統一（参考）</td><td>M365 E5 へ更改（E3差額）</td><td>—</td><td>約5,666万円（差額）</td></tr>
+</table>
+<table>
+<tr><th style="width:26%">論点</th><th>確定内容</th></tr>
+<tr><td>E3 で既に持っているもの</td><td>Defender for Endpoint <b>P1</b>（次世代AV・Webコンテンツフィルタ・攻撃面減少）、Intune、Entra ID P1、Defender for Office P1（2026年Q3の機能追加で拡充）</td></tr>
+<tr><td>EDR を持つ場合の追加</td><td><b>Microsoft Defenderスイート ¥1,799／人／月</b>（旧 M365 E5 Security、2025年10月1日改称・機能と価格は不変）。MDE P2＋Defender for Office P2＋Defender for Identity＋Defender for Cloud Apps＋Entra ID P2 を内包</td></tr>
+<tr><td>CrowdStrike の基準エディション</td><td><b>Falcon Enterprise $184.99／台／年</b>（月払い$19.99）。<b>日本円定価は非公開</b>で実勢は要見積。Falcon Go は100デバイス上限のため大規模は対象外</td></tr>
+<tr><td>時間軸</td><td><b>Apex One SaaS は 2026年12月31日サポート終了</b>。該当する場合は年内の移行判断が必須</td></tr>
+<tr><td>最大のギャップ</td><td><b>PC操作ログと内部統制</b>。OPTiM Biz Premium 等が提供する操作ログ機能は Intune では代替できない</td></tr>
+<tr><td>第三者評価</td><td>MITRE ATT&amp;CK Evaluations／Gartner／Forrester／民間テスト機関のいずれでも両社は上位。<b>評価結果から一方の優劣を断定することはできない</b></td></tr>
+<tr><td>リスク論</td><td>CrowdStrike 2024年7月19日の世界的障害と、Microsoft 側のインシデント。<b>単一ベンダー集中の是非は両論あり、費用だけで決める論点ではない</b></td></tr>
+</table>
+
+<h2 id="s7-14">7-14　M365 設定変更の設計・運用（実行フェーズ）</h2>
+<h3>設計書の骨子</h3>
+<ol>
+<li><b>監査・ログ</b>：Dataverse監査の有効化、Purview監査の退避運用</li>
+<li><b>環境ガバナンス</b>：環境作成の制限（Phase 1）→ 棚卸しと移行 → 環境ルーティング（Phase 2）／Dataverse容量の配分</li>
+<li><b>DLP（コネクタ統制）</b>：<b>シミュレート優先</b>で停止事故を構造的に防ぐ</li>
+<li><b>課金統制</b>：クレジット上限・PAYG予算上限・通知</li>
+<li><b>Copilot設定</b>：M365管理センター側19項目＋エージェント設定7項目＋組織設定4項目</li>
+<li><b>エージェント統制</b>：Copilot Studio 製＝設定で統制／エージェントビルダー製＝規程と監視で補完</li>
+<li><b>情報保護</b>（Phase 3）：ラベル＋DLP</li>
+<li><b>通知設計・実施計画・検証とロールバック・見送り事項と再評価条件</b></li>
+</ol>
+<h3>運用設計（定例作業）</h3>
+<table>
+<tr><th style="width:16%">周期</th><th>作業</th></tr>
+<tr><td>週次</td><td>メッセージセンター確認（<b>継続ウォッチリスト</b>に沿って機能更新を追う）</td></tr>
+<tr><td>月次</td><td>①監査ログのエクスポート・退避 ②Copilot Studio 共有状況の棚卸し ③新規環境の確認と払い出し ④〜⑥ライセンス・容量・クレジットの定点観測 ⑦DLPシミュレート検知 ⑧新コネクタ審査</td></tr>
+<tr><td>半期</td><td>全項目の突合（設計書とパラメータシートと実環境の三者照合）</td></tr>
+<tr><td>随時</td><td>通知トリアージと初動、変更管理・申請フロー（受付窓口はグループアカウント）</td></tr>
+</table>
+<p class="small">パラメータシートは Excel（M365管理C_Copilot設定／同_エージェント設定／同_組織設定／PPAC_テナント設定23項目／PPAC_データポリシーDLP 8項目／PPAC_環境・Dataverse 8項目／Purview 11項目）として整備し、「変更前／変更後」を1行ずつ残す構成にしている。加えて4管理センター（M365／Power Platform／Purview／Entra）の全機能を左ペイン階層で <b>609行</b> 収載したリファレンスを別途整備済み。</p>
+<section class="part">
+  <div class="pnum">P A R T　VIII</div>
+  <h1 id="part8">法令・内部統制・責任あるAI</h1>
+  <div class="lead">生成AI統制は「新しい規制への対応」ではなく「既存義務のAIへの適用」である。この整理が、社内の合意形成を最も速くする。</div>
+</section>
+
+<h2 id="s8-1">8-1　前提 — 新しい規制対応ではなく既存義務のAI適用</h2>
+<table>
+<tr><th style="width:26%">既存義務</th><th>AI利用への適用</th></tr>
+<tr><td><b>会社法</b>：内部統制システム整備義務</td><td>取締役会が「損失の危険の管理に関する体制」を整備する義務の中に、生成AI利用に伴うリスク管理が含まれる（e-Gov逐語確認）</td></tr>
+<tr><td><b>金商法・J-SOX</b>：内部統制報告制度</td><td><b>「ITへの対応」は内部統制の基本的要素</b>（金融庁）。AIの利用は新しい統制項目ではなく、既存のIT統制の対象範囲</td></tr>
+<tr><td><b>コーポレートガバナンス・コード</b>（東証）</td><td>全社的リスク管理・内部監査の枠組みにAIを組み込む（JPX PDF逐語確認）</td></tr>
+<tr><td><b>個人情報保護法</b></td><td>技術的安全管理措置は<b>「講じなければならない」</b>（義務）。生成AIへの入力は取扱いの一形態（e-Gov・PPC PDF逐語確認）</td></tr>
+<tr><td><b>不正競争防止法・特許法</b></td><td>営業秘密の<b>秘密管理性</b>は入力管理が崩れると失われ得る。特許は出願前情報の入力で<b>新規性喪失</b>のリスク（e-Gov・METI・特許庁で確認）</td></tr>
+<tr><td><b>政府ガイドライン</b></td><td>AI事業者ガイドライン、サイバーセキュリティ経営ガイドライン（METI PDF逐語確認）</td></tr>
+</table>
+<div class="box key">
+<div class="bt">社内説明の一行</div>
+「AI固有の新規制に対応するのではなく、<b>すでに負っている義務を、AIという新しい経路にも適用する</b>だけである」。この言い方にすると、統制部門・監査部門との論点が『必要性』から『十分性』へ移り、議論が前に進む。
+</div>
+
+<h2 id="s8-2">8-2　日本の法令</h2>
+<table>
+<tr><th style="width:22%">法令</th><th>要点</th></tr>
+<tr><td><b>AI推進法</b><br>（人工知能関連技術の研究開発及び活用の推進に関する法律）</td><td>推進法であり、罰則を伴う規制法ではない。国・事業者の努力義務と体制整備が中心 <span class="tag v">検証済</span></td></tr>
+<tr><td><b>個人情報保護法</b></td><td>(a) 個人情報保護委員会「生成AIサービスの利用に関する注意喚起等」（2023年6月2日）(b) その後の当局の動き (c) 3年ごと見直し（令和8年改正法案）— <b>課徴金導入へ</b> (d) M365 Copilot への個人データ入力は<b>クラウド例外／Q&amp;A 7-53</b> の枠組みで整理できる</td></tr>
+<tr><td><b>著作権法</b></td><td>(a) <b>30条の4（情報解析等）</b>＝AI学習を許容する世界的にも広い権利制限 (b) 文化審議会「AIと著作権に関する考え方について」（2024年3月15日）(c) 文化庁「AIと著作権に関するチェックリスト&amp;ガイダンス」（2024年7月31日）</td></tr>
+<tr><td><b>不正競争防止法</b></td><td>営業秘密とプロンプト入力。<b>秘密管理性の維持</b>が防衛線。他社営業秘密の不正取得・使用防止も同時に論点</td></tr>
+<tr><td><b>特許法</b></td><td>出願前情報の入力による新規性喪失。図面・技術情報を扱う業種では最も直接的な損害類型</td></tr>
+<tr><td>労働法制</td><td>AIによる人事評価の適法性・説明可能性</td></tr>
+<tr><td>その他</td><td>ディープフェイク・名誉毀損関連、金融庁・コーポレートガバナンス（上場企業への示唆）</td></tr>
+</table>
+
+<h2 id="s8-3">8-3　日本政府の方針</h2>
+<table>
+<tr><th style="width:26%">文書・機関</th><th>位置づけ</th></tr>
+<tr><td><b>AI事業者ガイドライン</b></td><td>日本のAIガバナンスの中核文書。<b>3主体（開発者・提供者・利用者）×10原則</b>の構造。企業側の実装はこの10原則にマッピングして示すのが最も通りやすい</td></tr>
+<tr><td>AISI（AIセーフティ・インスティテュート）</td><td>評価手法・安全性の技術的検討を担う</td></tr>
+<tr><td>AI戦略会議・AI制度研究会「中間とりまとめ」（2025年2月4日）</td><td>AI推進法の設計図</td></tr>
+<tr><td><b>人工知能基本計画</b>（2025年12月23日 閣議決定）</td><td>「信頼できるAI」による「日本再起」を掲げる</td></tr>
+<tr><td>広島AIプロセス</td><td>日本発の国際枠組み。<b>グローバル展開企業にとって有利な「共通言語」</b>になる</td></tr>
+</table>
+
+<h2 id="s8-4">8-4　米国・EU・国際枠組み</h2>
+<table>
+<tr><th style="width:26%">枠組み</th><th>要点</th></tr>
+<tr><td><b>米国</b></td><td>政権交代による大転換（EO 14110 撤回 → EO 14179）。<b>America's AI Action Plan</b>（2025年7月23日）。<b>NIST AI RMF</b> は政権交代を超えて存続する実務基準であり、<b>グローバルポリシーの推奨骨格</b>として使える。OMB M-25-21／M-25-22（2025年4月3日）。州法の動向と連邦プリエンプションの攻防</td></tr>
+<tr><td><b>EU AI Act</b>（Regulation (EU) 2024/1689）</td><td>世界唯一の包括的AIハードロー。<b>Digital Omnibus により施行スケジュールが延期</b>されている点が実務上の最新論点</td></tr>
+<tr><td>OECD AI原則</td><td>2019年採択・2024年5月改訂</td></tr>
+<tr><td>G7広島AIプロセス</td><td>国際指針・国際行動規範（11項目）</td></tr>
+<tr><td><b>ISO/IEC 42001:2023</b></td><td>AIマネジメントシステム（AIMS）。<b>ISMS（27001）の隣に置ける認証</b>であり、体制整備の到達点として設定しやすい</td></tr>
+<tr><td>UNESCO・国連ほか</td><td>倫理勧告等</td></tr>
+</table>
+<p class="small">拠点別の適用整理（日本・米国・EU）と越境データの論点（M365テナント一元化との関係）は、グローバル展開企業向けの版で拠点別適用マトリクスとして整理済み。</p>
+
+<h2 id="s8-5">8-5　上場企業ガバナンス・J-SOX・IPE/EUC</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>整理</th></tr>
+<tr><td>J-SOX／ITGC</td><td>アクセス管理・変更管理・運用管理の3領域にAI利用を組み込む。<b>エージェントの作成・公開・共有は「変更管理」の対象</b>として設計する</td></tr>
+<tr><td>会社法上の内部統制システム構築義務</td><td>取締役の善管注意義務。統制の不在そのものが責任論点になる</td></tr>
+<tr><td>インサイダー取引規制</td><td>未公表の重要事実・決算情報の入力禁止を規程で明示する</td></tr>
+<tr><td><b>IPE（企業作成情報）と EUC</b></td><td>AIが生成した中間物・集計表が財務報告の過程に入ると IPE になる。<b>生成ロジックのバージョン管理・突合証跡・アクセス権最小化</b>が求められる（第VI部 6-6 と対応）</td></tr>
+<tr><td>ログ保全・電子帳簿保存法</td><td>証跡の保存期間と改ざん防止。監査ログ180日問題（第VII部 7-6）はここに直結する</td></tr>
+<tr><td>実務者の観測</td><td>各社の一次情報では<b>「導入審査そのものは軽い」</b>という証言が複数（JCB・CDW）。過度に重い審査設計は、統制の実効性ではなく導入の遅延を生む</td></tr>
+</table>
+
+<h2 id="s8-6">8-6　セキュリティ遵守事項カタログ（7章構造）</h2>
+<p class="small">全社展開時に「何を守るのか」を漏れなく示すための構造。各項目は法令・公式仕様の出典付きで整備済み。</p>
+<table>
+<tr><th style="width:26%">章</th><th>収録している遵守事項</th></tr>
+<tr><td>第1章 個人情報・プライバシー</td><td>利用目的の特定・公表／適正取得・要配慮個人情報／安全管理措置（組織的・人的・物理的・技術的＋外的環境の把握）／クラウド利用・第三者提供・委託先監督／漏えい報告・本人通知／特定個人情報（マイナンバー）／GDPR域外適用</td></tr>
+<tr><td>第2章 著作権・特許・営業秘密</td><td>生成AIへの入力／RAGインデックス化と著作権／AI生成物の権利帰属・侵害／特許の新規性喪失・出願戦略／自社営業秘密の秘密管理性維持／他社営業秘密の不正取得・使用防止</td></tr>
+<tr><td>第3章 上場企業ガバナンス</td><td>J-SOX・IT統制／会社法の内部統制システム構築義務・善管注意義務／CGコード／インサイダー取引規制／生成AIガバナンス体制／利用ログ・証跡保全（ITGC・電帳法）</td></tr>
+<tr><td>第4章 AI固有脅威と政府指針</td><td>AIガバナンス体制／ハルシネーション・出力検証／プロンプトインジェクション・不正データ／シャドーAI／内部不正／過剰共有の解消／経営層のサイバーセキュリティ責任／ISMS・AIMS</td></tr>
+<tr><td>第5章 M365 Copilot のデータ取扱い</td><td>テナント分離・データ境界／基盤モデル非学習・<b>著作権補償（Customer Copyright Commitment）</b>／アクセス権継承／個人情報のCopilot処理／Webグラウンディング・データ所在地・サブプロセッサー／EDPの適用条件</td></tr>
+<tr><td>第6章 技術統制カタログ</td><td>秘密度ラベル（EXTRACT使用権）／DLP for Copilot／DSPM for AI／SharePoint Advanced Management（RCD・RSS）／Entra ID（条件付きアクセス・MFA・PIM）／IRM・Communication Compliance・Endpoint DLP・Defender</td></tr>
+<tr><td>第7章 横断的・運用上の遵守事項</td><td>委託先・再委託・サブプロセッサー連鎖の継続監督／<b>JML（Joiner-Mover-Leaver）オフボーディング</b>／私的アカウント・BYODとシャドーAIの技術的封じ込め／海外拠点・越境移転（個情法28条）／ログ保全期間・改ざん防止／教育・同意・誓約書／インシデント対応（CSIRT連携）／Copilot Studio・コネクタ・プラグイン拡張</td></tr>
+</table>
+
+<h2 id="s8-7">8-7　利用ガイドライン骨子（10条構成）</h2>
+<table>
+<tr><th style="width:16%">条</th><th>内容</th></tr>
+<tr><td>第1条</td><td>目的</td></tr>
+<tr><td>第2条</td><td>適用範囲（対象者・対象サービス・対象端末）</td></tr>
+<tr><td>第3条</td><td>用語の定義</td></tr>
+<tr><td>第4条</td><td>基本原則（最終判断は人／出力の検証義務／既存規程の優先）</td></tr>
+<tr><td><b>第5条</b></td><td><b>情報分類別の入力可否</b>（この条が実質的な中核。区分ごとに○／条件付き／禁止を明示）</td></tr>
+<tr><td>第6条</td><td>禁止事項（未公表の重要事実、出願前情報、他社営業秘密、要配慮個人情報 等）</td></tr>
+<tr><td>第7条</td><td>出力物の取り扱い（検証・出典明示・二次利用）</td></tr>
+<tr><td>第8条</td><td>権限とアクセス（過剰共有の是正責任）</td></tr>
+<tr><td>第9条</td><td>違反時の対応</td></tr>
+<tr><td>第10条</td><td>問い合わせ・所管</td></tr>
+</table>
+<div class="box">
+<div class="bt">現場向けの「1枚ルール」</div>
+規程本体とは別に、<b>A4一枚・禁止事項3つ・確認事項2つ</b>に圧縮したポスター版を用意する。規程を読ませることではなく、机の前に貼れる密度まで落とすことが遵守率を上げる。
+</div>
+<section class="part">
+  <div class="pnum">P A R T　IX</div>
+  <h1 id="part9">導入推進・展開・定着</h1>
+  <div class="lead">「配ったのに使われない」への回答。公式事例16件＋海外事例＋Work Trend Index＋Forrester TEI を横断分析し、実務に落とせる形にした層である。</div>
+</section>
+
+<h2 id="s9-1">9-1　事例横断分析 — 6つの言えること</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:26%">言えること</th><th>根拠</th></tr>
+<tr><td>1</td><td><b>投資判断の焦点はROIではなく活用率</b></td><td>¥4,497 ÷ 時間単価¥3,000 ＝ 月1.5時間で損益分岐。実測は月5〜12時間（JCB 5〜6h／デンソー 12h／Toshiba 5.6h／Forrester 9h）＝分岐点の3〜8倍。「元が取れるか」はもう論点ではない</td></tr>
+<tr><td>2</td><td><b>教育コストはライセンス費より大きい</b></td><td>Forrester TEI の複合組織モデルで3年現在価値は教育・習熟 $6.9M ＞ ライセンス $5.7M。前提は新規1人あたり公式研修10時間＋年6時間の自己習熟。<b>年間1人4〜16時間を業務時間として明示的に確保する</b></td></tr>
+<tr><td>3</td><td><b>効くのは「使ってください」ではなく業務ルール化</b></td><td>NTTドコモ：会議は「議論は人・議事録はCopilot」、資料は「上司提出前にCopilotが一次レビュー」を業務の前提に → 配備1か月でMAU 90%、KPI「月10時間創出」超過達成。SBテクノロジーは営業部門のMBOに必須項目化 → 利用率92%</td></tr>
+<tr><td>4</td><td><b>現場技術者にはホワイトカラー型の使い方が届かない</b></td><td>九電＝宿直体制表素案・ヒヤリハット水平展開／デンソー＝夜勤班長が昼間会議の要約を確認／Siemens＝フィールド技術者10,000人超・年間140万件超の作業報告書をAI生成。<b>現場向けは「報告書」「引き継ぎ」「過去事例検索」の3点に絞り、入口はTeamsモバイル</b></td></tr>
+<tr><td>5</td><td><b>エージェントは「高機能」より「作れる人が多い」が勝つ</b></td><td>東京建物：あえて Copilot Studio ではなくエージェントビルダーに限定して抵抗感を下げ、1年弱で約500体を事業部門社員が作成。方針は「教えすぎない・作り込みすぎない」。SCSK：「全社展開を見据えると高度なプロンプト作成スキルの習得は現実的ではない」</td></tr>
+<tr><td>6</td><td><b>データ整備の遅れが天井になる</b></td><td>朝日新聞社：「統一された保管ルールがないため検索性・再利用性に課題」／日本製鉄：SharePoint Online に集約済みだったため「新たな保管場所も権限設計も不要ですぐ使える環境が整っていた」。<b>ストレージ集約方針は Copilot の効き方を左右する最上流の意思決定</b></td></tr>
+</table>
+
+<h2 id="s9-2">9-2　国内16事例カタログ（要点）</h2>
+<table>
+<tr><th style="width:16%">企業</th><th style="width:24%">展開の推移</th><th style="width:14%">利用率</th><th>定量効果／効いた施策</th></tr>
+<tr><td>NTTドコモ</td><td>パイロット → 2026年1月 全社26,700</td><td>MAU 90%（1か月）</td><td>KPI「月10時間/人」超過達成。Copilot万博（4社100件超・2,000人視聴）／年間延べ25,000人がイベント参加／コミュニティ4,000人</td></tr>
+<tr><td>九州電力グループ</td><td>2023/11 PoC 400名 → 2024/4 1,800名 → 2025/5 約1万人</td><td>—</td><td>時間削減 最大9.9%→13.2%。リバースメンタリング（若手→経営層）／チャレンジカップ83件／「フル活用した1日」事例集</td></tr>
+<tr><td>日本製鉄</td><td>2024/4 パイロット300 → 2025/1 4,400 → グループ11,000</td><td>—</td><td>年間数万時間。<b>70%部門割当＋30%手挙げ／30日未使用でライセンス返却・再配分</b>／プロンプトコンテスト</td></tr>
+<tr><td>デンソー</td><td>2023/10 300 → 2024/4 6,000 → 2024/7 30,000</td><td>—</td><td>先行300名で1人月12時間削減。効果測定を3か月に1回の本部長会議で報告／コピペ可能なプロンプト＋回答例</td></tr>
+<tr><td>三井物産</td><td>2023/9 EAP 300 → 2024/12 全社（派遣含む）</td><td>MAU 96〜100%</td><td>個別相談会を本社で週1回・延べ120回／各部門にキーユーザー／「楽しい」→「こんな使い方をしている人がカッコイイ」へのメッセージ転換</td></tr>
+<tr><td>JCB</td><td>2024/1 440 → 10月 1,600 → 2025年度 全社員</td><td>月間83%（半年平均）</td><td>PoC：300人中7割が時間減を実感・平均5時間/月。週次Tips配信／勉強会動画の受講必須化＋ガイドライン小テスト／社長が月1回推奨</td></tr>
+<tr><td>朝日新聞社</td><td>2024/8 検証300名 → 2025/5 ほぼ全部署</td><td>実績あり9割超</td><td>平均週2時間・最大週20時間。社長がトップのAI委員会／AIエバンジェリスト育成</td></tr>
+<tr><td>東京建物</td><td>2024/3 Chat全社 → 2025/5 全社完了</td><td>MAU 平均約80%</td><td>7割以上が効率化に寄与と回答／<b>約500体のエージェントを1年弱で内製</b></td></tr>
+<tr><td>SBテクノロジー</td><td>2024/9 決定 → 2か月後に全社1,100人</td><td>92%</td><td>「時間削減ではなく時間の使い方の変化」を指標に。賞金100万円のコンテスト（応募490件超）／営業MBOに必須項目化</td></tr>
+<tr><td>OBC</td><td>検証50 → 154 → 2026/2 1,115</td><td>MAU 90%前後</td><td><b>ROI 1.78</b>（6か月の支援価値約5.75億円／ライセンス費約3.22億円）。<b>会議室スピーカー整備・音声プロファイル登録で話者識別精度を改善</b></td></tr>
+<tr><td>住友商事</td><td>2023/9 EAP 300 → 2024/4 8,800（日本企業初のグローバル全社導入）</td><td>—</td><td>生成AI実装支援組織「SC-Ai Hub」設立／社内食堂で動画放映／各SBUにアンバサダー</td></tr>
+<tr><td>SCSK</td><td>挙手制3,000 → 2025年春 約7,000</td><td>—</td><td>「1人月業務で1.1人月のパフォーマンス」を想定。10余りの候補から3つに絞ってエージェント化</td></tr>
+<tr><td>千代田区</td><td>2024/8 実証150名 → 2025/10 全庁約900</td><td>92%→95%</td><td>月平均約300時間削減。<b>「なんでも相談会」を段階的に減衰（毎週→隔週→月1）</b>／「いいね選手権」</td></tr>
+<tr><td>学情</td><td>2025/2 から3か月で6回研修（各回200〜250名）</td><td>100%</td><td>3か月で5,004時間削減・1,305万円削減。新入社員の業務開始前研修にハンズオンを組込</td></tr>
+<tr><td>ソフトクリエイト</td><td>営業部門単位</td><td>—</td><td>1人90分/日削減（事前準備30＋商談後集約30＋提案作成30）。商談録画を「背景／目的／手段／達成基準」に構造化</td></tr>
+<tr><td>ユーザーサイド</td><td>営業推進課からスモールスタート</td><td>—</td><td>月10時間の残業削減。初回約1か月でExcelマクロ・Power BIダッシュボードを4つ作成</td></tr>
+</table>
+<p class="small">海外はフィールドサービス中心に別途収録（Siemens Smart Infrastructure ほか）。Microsoft 公式の Frontline エージェントは「シフト開始のキャッチアップ」「シフト終了の引き継ぎ下書き」が主機能。</p>
+
+<h2 id="s9-3">9-3　Work Trend Index と Forrester TEI</h2>
+<ul>
+<li><b>組織が効果を左右する</b>：同じツールでも、先進企業と平均企業では行動が違う（トップの関与・業務再設計・測定の有無）</li>
+<li><b>「変革のパラドックス」</b>：使われ方の内訳を見ると、置き換えではなく上乗せに使われている段階が長い</li>
+<li><b>Forrester TEI</b>：複合組織モデルの3年現在価値。<b>教育・習熟コスト $6.9M ＞ ライセンス費 $5.7M</b>。効果は1人あたり月9時間相当。自社試算のひな形として使える</li>
+<li><b>Gartner</b>：エージェント活用は現状5%→将来40%という予測が、投資判断の外部根拠として使われる</li>
+</ul>
+
+<h2 id="s9-4">9-4　Microsoft 公式の導入方法論</h2>
+<table>
+<tr><th style="width:22%">段階</th><th>内容</th></tr>
+<tr><td>準備</td><td>データ基盤・権限の整備、成功指標の定義、体制の設置</td></tr>
+<tr><td>パイロット</td><td>部門を絞り、測定可能な形で実施</td></tr>
+<tr><td>段階展開</td><td>Wave 方式。部門割当＋手挙げの併用が実務的</td></tr>
+<tr><td>全社展開</td><td>教育・コミュニティ・事例共有を並走</td></tr>
+<tr><td>最適化</td><td>未利用ライセンスの回収と再配分、エージェント化への移行</td></tr>
+</table>
+<p>公式が挙げる役割：<b>エグゼクティブスポンサー／プログラムマネージャー／チャンピオン／IT管理者／変革管理担当</b>。提供される支援には Copilot Success Kit（資材一式）、Scenario Library（業種別シナリオ）、Frontline エージェントがある。<br>
+<b>ロールアウト失敗の主因</b>としてMicrosoftが挙げるのは、①経営の関与不足 ②教育の不足 ③データ基盤の未整備 ④効果測定の欠如。</p>
+
+<h2 id="s9-5">9-5　KPI・効果測定の設計</h2>
+<table>
+<tr><th style="width:26%">手段</th><th>取れるもの・注意</th></tr>
+<tr><td>Copilot Dashboard（Viva Insights）</td><td>アクティブ利用者・アプリ別利用・時間削減の推計。アクセス権は Viva feature access management 経由</td></tr>
+<tr><td>M365管理センター 使用状況レポート</td><td>Copilot usage／Copilot Chat usage／Copilot readiness。<b>最終利用日が取れる</b></td></tr>
+<tr><td>PPAC Copilot ハブ</td><td>アクティブエージェント数（直近28日）、セッション成功率、上位10エージェント、メッセージ消費</td></tr>
+<tr><td>アンケート</td><td>「時間削減」より<b>「時間の使い方の変化」</b>を聞く設計が実態に合う（SBテクノロジー）</td></tr>
+</table>
+<div class="box key">
+<div class="bt">KPIを「利用率」から「業務ルール」へ移す</div>
+利用率（MAU）は結果指標であって行動指標ではない。<b>「議事録はCopilotが一次作成する」「上司提出前に一次レビューを通す」といった業務ルールの遵守率</b>をKPIにすると、推進側の打ち手が具体化する。目標値の相場は MAU 80〜95%（事例平均）。
+</div>
+
+<h2 id="s9-6">9-6　チャンピオン制度・研修・定着施策</h2>
+<table>
+<tr><th style="width:26%">施策</th><th>設計の勘所</th></tr>
+<tr><td>チャンピオン制度</td><td>部門ごとに1名。役割は「教える人」ではなく<b>「聞ける人」</b>。評価に軽く紐づけるが、負荷にしない</td></tr>
+<tr><td>相談会</td><td><b>減衰カーブで設計する</b>（毎週 → 隔週 → 月1）。千代田区の実績が示すとおり、初期の密度が定着率を決める</td></tr>
+<tr><td>週次Tips</td><td>Teams のプロンプト共有機能で保存・再利用できる形にする（JCB）</td></tr>
+<tr><td>コンテスト</td><td>賞金・表彰は有効（SBテクノロジー490件、九電83件、千代田区「いいね選手権」）</td></tr>
+<tr><td>研修</td><td>プロンプト教育よりも<b>「2クリックで実行できる形」で配る</b>ほうが届く。コピペ可能なプロンプト集＋部門別ユースケース集</td></tr>
+<tr><td>環境整備</td><td><b>会議室の音響環境の点検</b>（話者識別精度）。見落とされがちで効果が大きい（OBC）</td></tr>
+<tr><td>ライセンス最適化</td><td>30日未使用で回収・再配分（日本製鉄）。回収は罰ではなく再貸与可能な運用にする</td></tr>
+</table>
+
+<h2 id="s9-7">9-7　利用率底上げ（第0期＝目標と進め方の合意）</h2>
+<p>推進の現場では、<b>そもそも目標も指示も存在しない</b>状態から始まることがある。この場合、いきなり施策を打つのではなく「第0期」を置く。</p>
+<table>
+<tr><th style="width:16%">段階</th><th>内容</th></tr>
+<tr><td><b>第0期</b></td><td><b>目標と進め方の合意。</b>「何%を目指すのか」「誰が決めるのか」「いつ振り返るのか」を先に決める。ここを飛ばすと、以降の施策が評価されない</td></tr>
+<tr><td>Step 1</td><td>現状の可視化（利用率・部門差・未利用者の特定）</td></tr>
+<tr><td>Step 2</td><td>業務ルール化（2つだけ：議事録・提出前レビュー）</td></tr>
+<tr><td>Step 3</td><td>業務特化エージェントの提供（作成は自由・公開は承認制）</td></tr>
+</table>
+<p class="small">現場の実態（純正ツールの一部がブロックされている、Power Platform が未活用、外部ストレージ接続が未協議 等）は、否定材料ではなく<b>「まだ手を付けていない伸びしろ」</b>としてポジティブに変換して提示する。</p>
+
+<h2 id="s9-8">9-8　実装判断の5段ラダーと8つのアンチパターン</h2>
+<div class="box key">
+<div class="bt">誠実な判断の5原則</div>
+<b>原則1</b>｜要件を満たす<b>最も軽い段</b>を選ぶ　<b>原則2</b>｜決定論的な処理にモデル推論を払わない　<b>原則3</b>｜めったに使わない指示に常時トークンを払わない　<b>原則4</b>｜会話でないものをエージェントにしない　<b>原則5</b>｜作ったら負債になることを引き受けてから作る
+</div>
+<table>
+<tr><th style="width:10%">段</th><th style="width:26%">手段</th><th>選択条件</th></tr>
+<tr><td>Tier 1</td><td>プロンプト（定型文の配布）</td><td>人が都度使うだけで足りる。作らないのが最善という判断</td></tr>
+<tr><td>Tier 2</td><td>宣言型エージェント（Agent Builder）</td><td>参照先が固定で、会話で完結する。<b>大半のFAQはここ</b></td></tr>
+<tr><td>Tier 3</td><td>Copilot Studio（トピック＋ナレッジ）</td><td>決定論的な分岐や固定回答が要る</td></tr>
+<tr><td>Tier 4</td><td>Copilot Studio ＋ フロー</td><td>登録・更新・通知など<b>副作用のある操作</b>が要る</td></tr>
+<tr><td>Tier 5</td><td>カスタムエンジン／プロコード</td><td>独自オーケストレーション・独自モデル・M365外チャネルが要る</td></tr>
+</table>
+<h3>作ってはいけないもの（8つのアンチパターン）</h3>
+<ol>
+<li>会話である必然性がないもの（フォームで足りる）</li>
+<li>決定論で書けるのに生成に任せているもの</li>
+<li>参照先が頻繁に変わり、更新運用の担い手がいないもの</li>
+<li>1人しか使わないもの</li>
+<li>既存の検索で足りるもの</li>
+<li>網羅性・正確性が業務要件なのにRAGで作るもの</li>
+<li>権限分離が必要なのに単一ナレッジで作るもの</li>
+<li>作った後の改善サイクル（誰が・いつ・何を見て直すか）が決まっていないもの</li>
+</ol>
+<p class="small"><b>「できない」と分かることの価値</b>：判断ラダーの効用は、作れるものを増やすことではなく<b>作らない判断を早く下せる</b>ことにある。作らなかった分だけ、作るべきものに時間を使える。</p>
+<section class="part">
+  <div class="pnum">P A R T　X</div>
+  <h1 id="part10">エージェント実装カタログ</h1>
+  <div class="lead">実際に設計・構築したエージェントの型と、その過程で判明した仕様・つまずき・定石。理論ではなく「作った結果わかったこと」の層である。</div>
+</section>
+
+<h2 id="s10-1">10-1　実装した型の一覧</h2>
+<table>
+<tr><th style="width:22%">型</th><th style="width:26%">代表実装</th><th>設計上の核</th></tr>
+<tr><td><b>確実回答型</b></td><td>フロン点検ナビ／基幹システム回答エージェント</td><td>クラシックオーケストレーション＋固定回答トピック。<b>「言うことを聞かせる」ことが要件</b></td></tr>
+<tr><td><b>複雑分岐型</b></td><td>故障診断ナビ／PCトラブルナビ</td><td>段階的な絞り込み。次の対処コードによる<b>対処チェーン</b></td></tr>
+<tr><td><b>Power Platform 連携型</b></td><td>作業報告受付／工事管理案件登録</td><td>Adaptive Card × エージェントフロー × SharePoint／Dataverse</td></tr>
+<tr><td><b>選択誘導型</b></td><td>基幹システム回答（ChoiceSet構成／シンプル複合構成）</td><td>自由入力に頼らず<b>選択肢で分岐を決定論化</b>する</td></tr>
+<tr><td><b>コンシェルジュ型</b></td><td>活用コンシェルジュ／ヘルプナビ</td><td>入口を1つにして各機能へ誘導する</td></tr>
+<tr><td><b>プロコード型</b></td><td>保守点検アシスタント（ATK／TypeScript）</td><td>宣言型では届かない要件をコードで満たす</td></tr>
+</table>
+
+<h2 id="s10-2">10-2　模範3種（確実回答型・複雑分岐型・PP連携型）</h2>
+<table>
+<tr><th style="width:14%">エージェント</th><th style="width:14%">難度</th><th>構成と学べること</th></tr>
+<tr><td><b>A：フロン点検ナビ</b></td><td>初級</td><td>ナレッジ（FAQ）＋固定回答トピック。<b>オーケストレーションをクラシックにし、Web検索を切る</b>のが「確実」の正体。質問ノード（機器種別）＋数値入力（kW数）＋条件ノードで点検頻度を判定する。法令点検の判定は「確実に答える」題材として最適</td></tr>
+<tr><td><b>B：故障診断ナビ</b></td><td>中級</td><td>2ファイルのナレッジ＋生成AI設定。<b>緊急安全に関わる回答だけは固定トピックにして生成に任せない</b>。現場技術者向け診断AIは業界の本命トレンドであり、社内説明にそのまま使える</td></tr>
+<tr><td><b>C：作業報告受付</b></td><td>上級</td><td>Adaptive Card（JSON直書き）→ エージェントフロー（入力パラメータ6つ）→ SharePoint「項目の作成」→「エージェントへの応答」。<b>カードのidと自動生成変数の対応</b>、連続カード時の一意ID（actionSubmitId）が要点</td></tr>
+</table>
+
+<h2 id="s10-3">10-3　基幹システム回答エージェント — 4世代の設計変遷</h2>
+<p>同一要件（基幹システムの登録基準を、画面キャプチャ付きで確実に回答する）に対し、実構築のフィードバックで設計が4回変わった。この変遷そのものが最大の知見である。</p>
+<table>
+<tr><th style="width:12%">世代</th><th style="width:26%">構成</th><th>採用理由と、次世代へ変えた理由</th></tr>
+<tr><td><b>第1世代</b><br>（設計書v1.0/v1.1）</td><td>クラシック分岐＋エージェントフロー＋<b>Dataverse事前Base64方式</b></td><td>失注7パターンを決定論的に分岐。画像はDataverseの複数行テキストにデータURIで格納しAdaptive Cardで表示。<b>M365 Copilot USL で全行 No charge</b> を公式確認。→ PoCゲートで画像表示の実機検証が必須と判断</td></tr>
+<tr><td><b>第2世代</b><br>（マルチエージェント検証）</td><td>選択肢6個上限への対応を検証</td><td><b>接続／子エージェントは生成専用・子UIは親会話に非表示</b>と確定 → 上限回避に不適。推奨は<b>独立エージェント分割＋受付ディープリンク誘導</b>と<b>ChoiceSetドロップダウン</b></td></tr>
+<tr><td><b>第3世代</b><br>（ChoiceSet構成）</td><td>単一エージェント＋ドロップダウン操作選択→スクショカード回答</td><td>会社提出用の正式版として確定。Dataverse章を「列ごとの設定値表」方式に改良し、回答の順次追加運用を前提化。個人テナントでの事前検証手順（V0〜V8）とダミー画面生成スクリプトも整備 → <b>実構築でエラーが多発</b></td></tr>
+<tr><td><b>第4世代</b><br>（シンプル複合構成）</td><td><b>Dataverseテーブル・フロー・ChoiceSetを全廃</b>。選択メニュー4択 → Base64直書きカードで図回答＋会話ブーストトピック編集によるナレッジ回答</td><td>構成要素を減らすことでエラー源を消した。<b><code>=!IsBlank(...)</code> 分岐で「ナレッジに登録がありません」定型文を確定的に返す</b>のが核心。KWT管理会計帳票の未反映3事象（WF未承認／期マタギ／失注処理未承認）のナレッジ雛形・カードJSON・指示文を付録に収録</td></tr>
+</table>
+<div class="box key">
+<div class="bt">この変遷から得られた原則</div>
+<b>「構成要素の数がそのまま失敗確率になる」。</b>Dataverse＋フロー＋ChoiceSet＋カードの4点構成は、設計としては正しくても、実構築では4箇所で詰まる。<br>
+確実性が要件のエージェントでは、<b>まず最小構成（トピック＋直書きカード＋ナレッジ）で成立させ、必要になった時だけ要素を足す</b>。第4世代が31頁で済んだのに対し第3世代は52頁を要したことが、その差を端的に示している。
+</div>
+
+<h2 id="s10-4">10-4　PCトラブルナビ（社内ヘルプデスク横展開）</h2>
+<table>
+<tr><th style="width:26%">要素</th><th>内容</th></tr>
+<tr><td>目的</td><td>ChoiceSet構成の型を社内PCヘルプデスクへ横展開</td></tr>
+<tr><td>設計の核</td><td><b>段階対処チェーン</b>＝「次の対処コード」を1列持たせ、対処が失敗したら次の対処へ進ませる。4ボタンカード（解決した／効果なし／別の症状／担当へ連絡）</td></tr>
+<tr><td>データ</td><td>Dataverse 6列。回答表示は2トピック構成。フローは5出力</td></tr>
+<tr><td>初期ナレッジ</td><td><b>22事象・44対処</b>を Microsoft 公式記事ベースで整理し、「そのまま登録できる全文」を付録に収録</td></tr>
+<tr><td>運用</td><td>履歴確認 → 随時追加。ナレッジは完成させてから公開するのではなく、公開しながら太らせる</td></tr>
+</table>
+
+<h2 id="s10-5">10-5　汎用3エージェント（経費・人件費・ヘルプデスク）</h2>
+<table>
+<tr><th style="width:22%">エージェント</th><th>内容</th></tr>
+<tr><td>経費ナビ</td><td>経費精算の基準・科目・上限の照会。規程をナレッジ化し、判断が要る箇所は担当へ誘導</td></tr>
+<tr><td>人件費ナビ</td><td>人件費の計上区分・按分ルールの照会</td></tr>
+<tr><td>ヘルプナビ</td><td>情報システム部門への問い合わせ受付と一次回答</td></tr>
+</table>
+<p class="small">3体は共通アーキテクチャ（cards-project による Adaptive Card の共通化）で構築。この過程で <code>System.User</code> 変数・<code>Input.Number</code> の挙動・<b><code>round()</code> 関数が存在しない</b>ことなどを追加検証で確定させた。設計書pptx×3＋手順書docx×3。</p>
+
+<h2 id="s10-6">10-6　保守点検アシスタント（Copilot Studio × ATK）</h2>
+<table>
+<tr><th style="width:26%">要素</th><th>内容</th></tr>
+<tr><td>構成</td><td>Copilot Studio × Microsoft 365 Agents Toolkit × TypeScript。アーキテクチャ検討 → 設計書 → 手順書 → 動作検証済み cards-project の4点セット</td></tr>
+<tr><td>確定した仕様</td><td>①<b>エージェントフローの No charge は「エージェントが呼び出したとき」トリガー限定</b> ②<b>Teamsモバイルは Adaptive Card スキーマ 1.2 が上限</b> ③数式は一方向変換（数式モードから戻せない）</td></tr>
+<tr><td>検証</td><td>25主張を敵対的検証で confirmed</td></tr>
+</table>
+
+<h2 id="s10-7">10-7　その他の実装</h2>
+<table>
+<tr><th style="width:24%">実装</th><th>要点</th></tr>
+<tr><td>工事管理システム 案件登録エージェント</td><td>データ整形プロンプト集（棚卸し→Excel×ヘルプHTML照合→スクショ照合→不一致一覧→最終ナレッジ生成）。<b>添付14ファイル制限</b>を前提としたバッチ設計と、<b>手抜き検知とリカバリプロンプト</b>が実務的な発明。利用者が「スクショで質問」できるかはルート別（A:ビルダー製＋画像添付／B:Copilot Studio フル版／C:Copilot Chat定型プロンプト／D:Copilot Notebooks）で判定</td></tr>
+<tr><td>議事録エージェント</td><td>音声→テキストは Azure AI Speech、整形は Copilot Studio、パイプラインは Power Automate。Teams Copilot 議事録との違い（既存音声ファイルを扱えるか）が選択の分岐</td></tr>
+<tr><td>非定型Excel限定エージェント</td><td>ハルシネーション防止の<b>三重対策</b>（ナレッジ限定設定＋Web検索オフ＋指示文での明示）。Excelは前処理（1シート1テーブル）が前提</td></tr>
+<tr><td>選択肢誘導型＋活用コンシェルジュ</td><td>パターンA〜Eとして型を整理（選択肢誘導トピック／未登録基準フォールバック／活用コンシェルジュ／エージェント間連携／フィードバック収集）</td></tr>
+</table>
+
+<h2 id="s10-8">10-8　実装知見の集約（つまずきと定石）</h2>
+<table>
+<tr><th style="width:34%">つまずき</th><th>原因と定石</th></tr>
+<tr><td>フローがツール追加の一覧に出ない</td><td>公開し忘れ／トリガー種別違い／環境違い。この3つで大半が解決する</td></tr>
+<tr><td>フローがタイムアウトする</td><td>同期応答100秒。「受付だけ返して後から通知」構成へ</td></tr>
+<tr><td>カードの入力値が変数に入らない</td><td>カードJSONのidと自動生成変数の対応を確認。連続カードは Submit の data に一意IDを入れる</td></tr>
+<tr><td>Teamsでカードのボタンが警告になる</td><td>Teamsマニフェストの <code>validDomains</code> に対象ドメインがない（Teams仕様）</td></tr>
+<tr><td>M365 Copilotでカード／画像／挨拶が出ない</td><td>チャネル制限。カード前提の設計をやめ、ツールのAI聞き取り方式へ切替</td></tr>
+<tr><td>Dataverseナレッジ追加でエラー</td><td>環境でDataverse検索の有効化が必要。<b>認証が「Microsoftで認証する」以外だとDataverseナレッジは使用不可</b></td></tr>
+<tr><td>環境スイッチャーに目的の環境が出ない</td><td>その環境にDataverseがない／ロールがない。<b>「Microsoft 365 Copilot Chat」という名前の環境は課金管理用でエージェント構築禁止</b>（表示されない仕様）</td></tr>
+<tr><td>画像がカードに出ない／重い</td><td>データURIは28KBのカード実勢上限に収める。画像は15〜18KBへ圧縮（圧縮スクリプトを整備済み）</td></tr>
+<tr><td>「わかりません」を返してしまう</td><td>未登録時の応答を生成に任せない。<b><code>=!IsBlank()</code> 分岐で定型文を確定的に返す</b></td></tr>
+<tr><td>呼び分けができない</td><td>指示文ではなく<b>名前と説明文（description）</b>を直す</td></tr>
+<tr><td>ドキュメント生成側の技術メモ</td><td>pptxgenjs は負の寸法でファイルが破損する／docx の罫線順序バグは Word COM 保存で正規化される／Windows の視覚QAは PowerPoint COM <code>SaveAs(18)</code> が定石／cmd は CRLF＋CP932／SendKeys は使わない</td></tr>
+</table>
+<section class="part">
+  <div class="pnum">P A R T　XI</div>
+  <h1 id="part11">開発基盤・Azure・運用ツール</h1>
+  <div class="lead">ローコードの外側。プロコード拡張、Agents Toolkit、Azure OpenAI／Foundry、基幹システム構築、運用ツールまでを収める。</div>
+</section>
+
+<h2 id="s11-1">11-1　プロコード拡張ポイント（C# 中心）</h2>
+<table>
+<tr><th style="width:8%">#</th><th style="width:26%">拡張ポイント</th><th>用途と勘所</th></tr>
+<tr><td>①</td><td>Dataverse プラグイン（C#）</td><td>サーバーサイドロジック。例：点検レコード登録時に設備の「最終点検日」を自動更新し、要修理なら工事案件を自動起票。署名キーと登録ツールが必要</td></tr>
+<tr><td>②</td><td>Azure Functions によるカスタムAPI</td><td>独自ロジック（保守コスト計算等）。Power Platform からはカスタムコネクタ経由で呼ぶ</td></tr>
+<tr><td>③</td><td>カスタムコネクタ（OpenAPI定義）</td><td><b>operationId と summary が選択精度を決める</b></td></tr>
+<tr><td>④</td><td>Dataverse Web API を外部C#から操作</td><td>アプリ登録＋アプリケーションユーザーの登録が前提</td></tr>
+<tr><td>⑤</td><td>Azure OpenAI 連携（独自RAG・生成）</td><td><b>APIキーを使わない</b>（Entra ID キーレス認証）。データ流出・法令の観点を設計時に明示</td></tr>
+<tr><td>⑥</td><td>Microsoft 365 Agents SDK</td><td>カスタムエンジンエージェント（.NET）。ローカルデバッグは Teams チャネル接続</td></tr>
+<tr><td>⑦</td><td>PCF コードコンポーネント（TypeScript）</td><td>独自UI部品。Node.js のバージョン依存に注意</td></tr>
+</table>
+<p class="small">環境構築は winget による一括インストール、Power Platform CLI（pac）、Visual Studio 2022 のワークロード設定、pac／az の CLI 認証、CI/CD・Git の初期設定という順序で手順化済み。</p>
+
+<h2 id="s11-2">11-2　Microsoft 365 Agents Toolkit と Agents SDK</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>内容</th></tr>
+<tr><td>位置づけ</td><td>Teams Toolkit の進化版。VS Code／Visual Studio／CLI の3形態</td></tr>
+<tr><td>作れるもの</td><td>宣言型エージェント／カスタムエンジンエージェント／APIプラグイン／MCP接続の4類型</td></tr>
+<tr><td><b>ライセンス</b></td><td><b>Copilot ライセンスは「必須」ではない。</b>ただし宣言型エージェントの機能はライセンスによって差が出る（機能×ライセンスマトリクスで判断）</td></tr>
+<tr><td>SDKが解決する3問題</td><td>①チャネル差の吸収 ②認証・トークン処理 ③会話状態の管理</td></tr>
+<tr><td>プロジェクト構造</td><td><code>declarativeAgent.json</code>（本体定義）＋ <code>instruction.txt</code>（指示文）＋プラグインマニフェスト。ライフサイクルは3段階（Provision／Deploy／Publish）</td></tr>
+<tr><td>Agents Playground</td><td>ローカルテスト基盤。Teams へ配らずに動作確認できる</td></tr>
+<tr><td>Foundry 連携・TypeSpec</td><td>Microsoft Foundry（旧 Azure AI Foundry）エージェントの M365 統合。TypeSpec for Copilot でマニフェストを型付きで書ける</td></tr>
+<tr><td>使い分け（公式）</td><td>Agents Toolkit＝フルコントロールが必要な開発者／Copilot Studio＝<b>小規模（部門レベル）展開向けと明記</b>／Agent Builder＝個人・グループ生産性／SharePoint＝特定サイト範囲</td></tr>
+</table>
+
+<h2 id="s11-3">11-3　Azure OpenAI / Microsoft Foundry</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>内容</th></tr>
+<tr><td>名称の系譜</td><td>Azure OpenAI Service → Azure AI Foundry → <b>Microsoft Foundry</b>。ドキュメント上の名称が混在するため、検索時は旧名も併用する</td></tr>
+<tr><td>デプロイ方式</td><td><b>3系統×3処理範囲の9種</b>。Global／Data Zone／リージョン単一 × 標準（従量）／プロビジョンド（PTU）／バッチ（50%引き・24h目標）。<b>まず Global Standard</b>（最優先リリース・最安・最大クォータ）</td></tr>
+<tr><td>データの取扱い</td><td>プロンプト・応答は基盤モデルの学習に使用されない。<b>不正使用監視（人間レビュー）はオプトアウト可能</b>。社内説明にそのまま使える公式根拠がある</td></tr>
+<tr><td>閉域化・認証</td><td>最小セキュア構成の定石＝<b>Private Endpoint ＋ Entra ID キーレス認証 ＋ APIM ゲートウェイ</b></td></tr>
+<tr><td><b>RAG の地図（重要）</b></td><td><b>On Your Data は 2026年10月14日に廃止。</b>以降は Foundry Agent Service／自前構成（AI Search＋Responses API）／Copilot Studio 側で解く、等の方式比較で選ぶ。セキュリティトリミングは3方式</td></tr>
+<tr><td>Copilot Studio との使い分け</td><td>公式の判断軸は CAF の決定木と、宣言型→カスタムエンジンの移行トリガー（5＋1条件・第II部 2-1 参照）</td></tr>
+<tr><td>Power Platform からの接続</td><td>4経路（AI Builderプロンプト／エージェントフロー／HTTP直叩き／カスタムコネクタ）。<b>AI Builder クレジット廃止（2026-11-01）後を前提に費用設計する</b></td></tr>
+<tr><td>Copilot Studio の再編</td><td>2026年6月に<b>3ハーネス構成</b>へ再編。BYOM（モデル持ち込み）と Foundry との相互接続（マルチエージェント）が可能に</td></tr>
+</table>
+
+<h2 id="s11-4">11-4　帳票 AI-OCR・構造化抽出</h2>
+<table>
+<tr><th style="width:26%">技術</th><th>使いどころ</th></tr>
+<tr><td>Document Intelligence</td><td>定型・準定型帳票。事前構築モデル（請求書・領収書等）とカスタムモデル</td></tr>
+<tr><td>Content Understanding</td><td>2025年11月に技術選択肢が再編。マルチモーダルな抽出</td></tr>
+<tr><td>LLM（GPT系）による抽出</td><td>不揃い書式に強い。<b>JSON出力を「出力例」で固定する</b>のが実装の要</td></tr>
+<tr><td>AI Builder（フォーム処理）</td><td>ローコード。クレジット廃止後は Copilot Credits へ</td></tr>
+</table>
+<h3>運用トラブルの7類型（実装より運用で失敗する）</h3>
+<ol>
+<li><b>OCR運用</b>：精度が中途半端だと「全件目検に戻る二度手間化」</li>
+<li><b>承認</b>：30日で静かにタイムアウト／委任が設定されていない</li>
+<li><b>スロットリング</b>：月末に429が出る</li>
+<li><b>フロー停止事故</b>：接続切れ・所有者退職で「昨日まで動いていたのに」</li>
+<li><b>リスト台帳</b>：1〜2年後に一斉不調（しきい値・インデックス）</li>
+<li><b>Excel／Office Scripts</b>：ロックと型崩れ</li>
+<li><b>撤退基準</b>：自動化したのに仕事が増えた — 撤退条件を先に決めておく</li>
+</ol>
+
+<h2 id="s11-5">11-5　基幹システム構築と Azure IaaS 設計</h2>
+<h3>Power Platform ベースの基幹連携（1,000名規模）</h3>
+<ol>
+<li>環境・テナント基盤（環境戦略／DLP／共有設定）</li>
+<li>Dataverse データモデル（設備・契約・点検・作業報告。業種特有としてフロン排出抑制法対応）</li>
+<li>Azure SQL 基盤（Dataverse 仮想テーブルでの接続）— 使い分けの原則を明示</li>
+<li>業務アプリ（モデル駆動＝内勤／キャンバス＝現場モバイル、オフライン対応）</li>
+<li>業務自動化（Power Automate。承認フロー、環境変数・接続参照）</li>
+<li>Copilot 連携3方式（Graphコネクタ／Copilot Studio／Power Apps 埋め込み）</li>
+</ol>
+
+<h3>ワークフロー型基幹システムの Azure IaaS 設計（約3,000名規模）</h3>
+<table>
+<tr><th style="width:26%">領域</th><th>設計</th></tr>
+<tr><td>デプロイメント方式</td><td><b>AVD RemoteApp</b>（既存WinFormsアプリを改修最小で大規模展開）</td></tr>
+<tr><td>データベース</td><td><b>SQL Server Standard ＋ 可用性グループ（AG）</b></td></tr>
+<tr><td>ID・認証</td><td>Entra ID SSO を必須要件として実装。条件付きアクセスポリシーを併用</td></tr>
+<tr><td>バックアップ</td><td><b>6段階の多段階バックアップ</b>（3-2-1-1-0 ルールの実装）。ランサムウェア対策として不変ストレージと復旧演習を含む</td></tr>
+<tr><td>ネットワーク</td><td>既定拒否・必要な経路だけを開ける。オンプレ接続はExpressRoute／VPN</td></tr>
+<tr><td>デプロイ</td><td>IaC（基盤）＋ゴールデンイメージ方式（アプリ）＋DBの変更管理</td></tr>
+<tr><td><b>費用</b></td><td><b>年間 3,298万円（1人あたり月額 916円）</b>。Azure 小売価格APIでJPY実価格を取得して試算。感度分析と代替案比較つき</td></tr>
+</table>
+
+<h2 id="s11-6">11-6　PowerShell 管理・納品ツール</h2>
+<h3>管理業務スクリプト（学習ガイド12例）</h3>
+<p class="small">①Copilotライセンス割当状況の一覧 ②CSV駆動の一括割当 ③利用状況レポート取得 ④未利用ライセンス保持者の抽出（回収候補） ⑤Power Platform 環境の棚卸し ⑥DLPポリシーとコネクタ分類のエクスポート ⑦Default環境のアプリ・フロー棚卸し（所有者付き） ⑧<b>所有者が退職済みのフロー検出</b> ⑨Copilot Studio エージェントの棚卸し ⑩監査ログからCopilot操作イベントを検索 ⑪セキュリティグループのメンバー同期（段階展開用） ⑫定例レポートの自動化（関数化・パラメータ・エラー処理）</p>
+
+<h3>納品用GUIツール3本（実機検収済み）</h3>
+<table>
+<tr><th style="width:24%">ツール</th><th style="width:16%">対象</th><th>内容</th></tr>
+<tr><td>PC診断ツール</td><td>一般利用者に配布可</td><td>PCトラブル診断19項目（バッテリー劣化・BIOS/UEFI設定・ドライバー／ファームウェアを含む）→ 色分けHTMLレポート。<b>1ファイル配布・追加インストール不要・管理者権限不要</b></td></tr>
+<tr><td>Entra ID 情報収集ツール</td><td>管理者用</td><td>Global Reader で確認可能な13カテゴリ → テキスト＋Word 出力。デモモード付き</td></tr>
+<tr><td>タスクメモ管理</td><td>どなたでも</td><td>GUIで今日のタスクメモを登録 → Excel向け<b>BOM付きCSV</b></td></tr>
+</table>
+<p class="small">共通仕様：GUI＋コマンドライン両対応、実行中は進捗ログ表示でUIフリーズなし、操作説明書HTML＋出力見本を同梱、PowerShell 5.1／7 の両方で実機検収済み。<b>ツールは利用者ごとに分割する</b>（管理者用と一般用を1本にまとめない）方針が高評価だった。</p>
+
+<h2 id="s11-7">11-7　センサー×クラウドAI（周辺領域）</h2>
+<table>
+<tr><th style="width:26%">論点</th><th>内容</th></tr>
+<tr><td>アーキテクチャ</td><td>3層構成（デバイス → 通信・受け口 → クラウドAI処理）</td></tr>
+<tr><td>デバイス</td><td><b>Raspberry Pi は高騰・品薄</b>。2026年の低コスト主軸は <b>ESP32／M5Stack</b>。スマートフォンは追加ハードゼロの入力デバイス</td></tr>
+<tr><td>M365 E3 環境から外部AI APIを呼ぶ3経路</td><td>①Power Automate（Premium／HTTP） ②Azure Functions 経由 ③クライアント側から直接（統制上は非推奨）</td></tr>
+<tr><td>異常検知</td><td>Anomaly Detector は廃止。2026年時点の代替を前提に設計する</td></tr>
+<tr><td>セキュリティ</td><td>顧客ネットワークに触れない閉域設計、デバイス側の堅牢化、<b>間接プロンプトインジェクション</b>（LLM特有の脅威）への対処</td></tr>
+<tr><td>制度面</td><td>i-Construction 2.0 と補助金（2026年度）</td></tr>
+</table>
+<p class="small">この領域は Microsoft スタックの外側に出るため、本書では「M365 側から見た接続経路と統制」の観点でのみ収録している。</p>
+<section class="part">
+  <div class="pnum">P A R T　XII</div>
+  <h1 id="part12">成果物インデックスと未確認事項</h1>
+  <div class="lead">本書が内容を包括した原成果物の一覧と、各調査が「断定しなかった」事項の総覧。前者は原典に戻るための索引、後者は本書の限界の明示である。</div>
+</section>
+
+<h2 id="s12-1">12-1　成果物一覧（12カテゴリ）</h2>
+<p class="small">形式：H=HTML／D=DOCX／P=PPTX／X=XLSX／M=MD／Z=ZIP／F=PDF。日付はファイルの最終更新日（2026-07-18 に一括更新された形跡のあるファイル群があり、初出はそれ以前の場合がある）。</p>
+
+<h3>① 全社導入・経営説明・展開推進</h3>
+<table>
+<tr><th style="width:44%">成果物</th><th style="width:12%">形式</th><th style="width:14%">日付</th><th>要点</th></tr>
+<tr><td>M365Copilot_全成果物_統合版</td><td>H</td><td>2026-06-29</td><td>6/29時点の全社展開資料を1ページに統合</td></tr>
+<tr><td>Copilot活用ガイド／Copilot利用ガイドライン</td><td>H・D</td><td>2026-06-28</td><td>利用者向けガイドと10条構成の規程案</td></tr>
+<tr><td>Copilot導入_経営説明資料／Copilot_ROI試算</td><td>H・P／H・X</td><td>2026-06-28</td><td>4Wave段階展開・研修メニュー・感度分析</td></tr>
+<tr><td>M365Copilot_取締役会プレゼン／取締役会決議サマリ</td><td>P／D</td><td>2026-06-29</td><td>意思決定用</td></tr>
+<tr><td>M365Copilot_現場向け1枚ルール（ポスター）</td><td>D・F</td><td>2026-06-29</td><td>A4一枚に圧縮した遵守事項</td></tr>
+<tr><td>M365Copilot_実装管理マトリクス（部署別）</td><td>X</td><td>2026-06-29</td><td>展開管理台帳</td></tr>
+<tr><td>想定コスト試算書_1000名規模</td><td>H</td><td>2026-06-27</td><td>ライセンス／Azure／AI消費／初期構築／運用保守・5年TCO</td></tr>
+<tr><td>microsoft365-creative-proposal</td><td>H</td><td>2026-07-06</td><td>Clipchamp・Designer 等「契約済みの6つの武器」による内製提案</td></tr>
+<tr><td>copilot-research-report / deployment-promoter-strategy</td><td>H</td><td>2026-07-12／〜07-18</td><td>業務活用調査・推進担当者戦略</td></tr>
+<tr><td>Copilot対応可否_他社AIエージェント選定基準</td><td>H</td><td>〜2026-07-18</td><td>要望別 対応可否マトリクスと他社選定基準</td></tr>
+<tr><td>導入事例調査と具体化提案／上場企業必須業務・中堅規模事例編／実装判断編</td><td>H×3</td><td>2026-07-23〜24</td><td>国内16・海外13事例、管理部門38ユースケース、5段ラダー</td></tr>
+<tr><td>ai-adoption-proposal（AI導入提案）</td><td>H</td><td>2026-08-03</td><td>基幹ナレッジエージェント最優先戦略</td></tr>
+<tr><td>業務特化エージェント提案書／利用率底上げ統合提案書</td><td>P×2</td><td>2026-08-23</td><td>第0期＋3ステップ構成</td></tr>
+</table>
+
+<h3>② セキュリティ・ガバナンス・統制</h3>
+<table>
+<tr><th style="width:44%">成果物</th><th style="width:12%">形式</th><th style="width:14%">日付</th><th>要点</th></tr>
+<tr><td>Microsoft_Purview_完全ガイド／既存設定確認ガイド</td><td>H×2</td><td>2026-06-27／07-01</td><td>ラベル・DLP・DSPM for AI・段階ロードマップ</td></tr>
+<tr><td>報告_ラベル一括付与の可否と詳細手順／スライド版</td><td>H×2</td><td>〜07-18／07-05</td><td>手段A/B/C と推奨戦略</td></tr>
+<tr><td>Boxネイティブファイル_秘匿ラベル設計とPurview担保_完全手順書</td><td>H</td><td>〜2026-07-18</td><td>4層モデル・MDCA・Box Shield・監視・監査</td></tr>
+<tr><td>M365Copilot_DLP設定ガイド</td><td>H</td><td>〜2026-07-18</td><td>4つの保護・条件とアクション・制限事項</td></tr>
+<tr><td>DLP・監査ログ・Copilot管理項目 総合調査報告書</td><td>H</td><td>2026-07-18</td><td>費用ゼロDLP4案・監査二層構造・管理項目全量・Shadow AI 3点セット</td></tr>
+<tr><td>Microsoft_AIリスク統制情報一覧／セキュリティ設定パラメータシート／進捗管理表／説明資料</td><td>H・X・P</td><td>2026-07-18</td><td>統制情報の分類 A〜F</td></tr>
+<tr><td>Copilot管理設定調査報告書（governance-parameter-sheet）</td><td>H・X</td><td>2026-07-27</td><td>3管理画面の設定全量（M365 19+7+4／PPAC 23+8+8／Purview 11）</td></tr>
+<tr><td>AIセキュリティ調査報告書_機微情報プロンプト入力リスク</td><td>H</td><td>〜2026-07-18</td><td>EDPの適用範囲・Web検索ギャップ・EchoLeak・推奨統制</td></tr>
+<tr><td>検討依頼_生成AI利用リスクと対応方針／報告_対応状況と未決事項／別紙_未決事項調査報告</td><td>H×3</td><td>〜2026-07-18</td><td>法令起点の検討依頼と、要件×制約の総括、制御手段16種</td></tr>
+<tr><td>現状起点_CopilotWeb検索リスクとPurview未導入時の統制</td><td>H</td><td>〜2026-07-18</td><td>Web接地の実像・Phase 0の統制・Purview導入の経営説明</td></tr>
+<tr><td>追加補足反映_Copilotガバナンスギャップ評価と事前防御整備報告書</td><td>H</td><td>〜2026-07-18</td><td>規程と設定の乖離4ギャップの是正</td></tr>
+<tr><td>秘匿情報_セキュリティレベル比較／ローカルLLM vs Azure OpenAI</td><td>H×2</td><td>〜2026-07-18</td><td>3方式のセキュリティ15観点比較と構築手順</td></tr>
+<tr><td>M365Copilot_セキュリティ遵守事項_総覧</td><td>D</td><td>2026-06-29</td><td>7章構造の遵守事項カタログ</td></tr>
+<tr><td>責任あるAI_国内外政策法令 調査報告書／グローバル展開企業向け</td><td>H×2</td><td>〜2026-07-18</td><td>日米EU・国際枠組み・拠点別適用マトリクス</td></tr>
+<tr><td>エンドポイントセキュリティ体制 比較調査報告書</td><td>H</td><td>2026-08-31</td><td>CrowdStrike vs Microsoft統一・1,500台費用試算・敵対的検証51主張</td></tr>
+</table>
+
+<h3>③ Box × M365 Copilot 連携</h3>
+<table>
+<tr><th style="width:44%">成果物</th><th style="width:12%">形式</th><th style="width:14%">日付</th><th>要点</th></tr>
+<tr><td>Box×M365Copilot_連携調査レポート</td><td>H</td><td>2026-07-03</td><td>Box Copilot Connector／DLP層別設計／Box AI</td></tr>
+<tr><td>API連携方式別_詳細手順・セキュリティ調査報告書</td><td>H</td><td>2026-07-15</td><td>4方式比較・CCG認証・内部統制チェックリスト</td></tr>
+<tr><td>連携方式別_利便性セキュリティ解説と詳細手順</td><td>H</td><td>2026-07-15</td><td>タイプA（インデックス型）／タイプB（ランタイム型）の解剖</td></tr>
+<tr><td>Dr.Sum連携×Copilot活用とBox×Copilot方式判別</td><td>H</td><td>2026-08下旬</td><td>クッション設計・IPE/EUC統制・方式判別ガイド</td></tr>
+</table>
+
+<h3>④ Copilot Studio（カスタムエージェント開発）</h3>
+<table>
+<tr><th style="width:44%">成果物</th><th style="width:12%">形式</th><th style="width:14%">日付</th><th>要点</th></tr>
+<tr><td>カスタムエージェント構築手順書／初心者向け開発ガイド／機能解説_学習資料／実践手順書（最新UI版）</td><td>H×4</td><td>2026-06-26</td><td>基礎4部作</td></tr>
+<tr><td>導入支援_実務ハンドブック</td><td>H</td><td>2026-07-01</td><td>Phase 0〜4・ヒアリングシート</td></tr>
+<tr><td>copilot-studio-01 仕様総覧／02 操作手順と代替提案／03 PowerPlatform連携応用技</td><td>H×3</td><td>2026-07-02</td><td>できること・できないこと／15ケース／応用7パターン</td></tr>
+<tr><td>モデルエージェント3種（00〜03）＋ナレッジMD3本</td><td>H×4・M×3</td><td>2026-07-20</td><td>確実回答型／複雑分岐型／PP連携型</td></tr>
+<tr><td>中上級者向け_指示制御と出力フォーマット解説マニュアル</td><td>H・Z</td><td>2026-07-21</td><td>7原理・確実度マトリクス・デバッグ</td></tr>
+<tr><td>高度開発学習書（9章）</td><td>H</td><td>2026-07-25</td><td>CS仕様／高度開発／画像表示と引用制御／PP仕様／動画／ATK／未確認23項目</td></tr>
+<tr><td>Copilot Studio vs M365 Agents Toolkit 比較</td><td>H</td><td>2026-07-26</td><td>二類型×二ツールのマトリクス・ハンズオン</td></tr>
+<tr><td>Power Platform AIハブ×Agents Toolkit 徹底解説</td><td>H</td><td>2026-08-09</td><td>構築例3種・ATK手順D-F・未確認14項目</td></tr>
+<tr><td>Default環境ガバナンス調査手順書／本番移行_Teams利用部門向け</td><td>H×2</td><td>2026-07-06／〜07-18</td><td>3実施内容の可否判定と手順</td></tr>
+<tr><td>エージェント共有制限の期待乖離調査／実運用プラクティス／管理構造とコマンド統制／共有監査CLI（2版）</td><td>H×5</td><td>2026-07-25〜29</td><td>MC1138797・代替策3系統・棚卸し手順A〜E</td></tr>
+<tr><td>エージェントリリース手順書</td><td>H</td><td>2026-08-06</td><td>STEP 0〜9</td></tr>
+<tr><td>copilot-studio-build-guide（作成手順書）</td><td>H</td><td>2026-08-03</td><td>パターンA〜E</td></tr>
+<tr><td>基幹システム登録基準回答エージェント 設計書／構築手順書／承認依頼書／総括</td><td>H・P・D・M</td><td>2026-08-12</td><td>第1世代。F1〜F18の検証結果</td></tr>
+<tr><td>基幹システム回答エージェント（選択誘導型／マルチ構成／個人検証環境／ChoiceSet構成／シンプル複合構成）</td><td>D・P 多数</td><td>2026-08-18〜24</td><td>第2〜4世代の設計変遷</td></tr>
+<tr><td>PCトラブルナビ 設計書＋構築手順書</td><td>P・D</td><td>2026-08-22</td><td>22事象・44対処の初期ナレッジ</td></tr>
+<tr><td>汎用3エージェント3部作（経費／人件費／ヘルプデスク）</td><td>P×3・D×3</td><td>2026-08-17</td><td>共通アーキ・cards-project</td></tr>
+<tr><td>空調メンテ模範事例「メンテナビ」（ATK）</td><td>M・P・D・コード</td><td>2026-08-16</td><td>25主張を敵対的検証</td></tr>
+<tr><td>工事管理システム案件登録エージェント＋プロンプト集</td><td>H</td><td>〜2026-07-18</td><td>データ整形プロンプト5本＋手抜き検知</td></tr>
+</table>
+
+<h3>⑤ Power Platform</h3>
+<table>
+<tr><th style="width:44%">成果物</th><th style="width:12%">形式</th><th style="width:14%">日付</th><th>要点</th></tr>
+<tr><td>PowerApps 構築手順書／初心者向け開発ガイド／機能と応用例／解説書 全6冊</td><td>H×9</td><td>2026-06-26〜27</td><td>Power Fx・画面とデータ・応用・逆引き事例集</td></tr>
+<tr><td>PowerPlatform 初心者向け開発ガイド／機能と応用例／プロコード開発（C#）</td><td>H×3</td><td>2026-06-26</td><td>5つの道具と拡張ポイント7種</td></tr>
+<tr><td>PowerAutomate ライセンスと設定手順_事例解説</td><td>H</td><td>2026-06-29</td><td>手動／Copilotプロンプトの両方式</td></tr>
+<tr><td>PowerPlatform_操作設定仕様_調査報告書</td><td>H</td><td>2026-07-04</td><td>25クレーム検証・ユースケース9種</td></tr>
+<tr><td>市民開発禁止調査報告書／ライセンス起点編</td><td>H×2</td><td>2026-07-13</td><td>課金二分法・層別設計と損益分岐</td></tr>
+<tr><td>マネージド環境有効化_事前影響確認手順</td><td>H・X</td><td>2026-07-28</td><td>STEP 1〜8・Excel 25行</td></tr>
+<tr><td>Power Automate D365ライセンス警告調査</td><td>H</td><td>2026-07-30</td><td>判定フローと6ケースの対処</td></tr>
+<tr><td>Copilot Studio×Power Platform連携手順書／ゼロコストパターン集／パイロット版ガイド</td><td>H×3</td><td>2026-07-22</td><td>5方式比較・11行境界表・P1〜P10・ひとりテスト</td></tr>
+<tr><td>AIハブ実験ラボ手順書</td><td>H</td><td>2026-08上旬</td><td>Step 0〜6・費用境界の実測プロトコル</td></tr>
+</table>
+
+<h3>⑥〜⑫（接続・API／利用者向け／Cowork／管理運用／業務アプリ／SharePoint／GitHub Copilot）</h3>
+<table>
+<tr><th style="width:16%">カテゴリ</th><th>主な成果物</th></tr>
+<tr><td>⑥ 接続方式・API・基幹連携</td><td>M365Copilot接続方式・設定手順・コスト調査報告書／別紙_接続先安全性確認基準／M365Copilot連携API設計 完全ガイド／JSON・Webhook・GraphAPI 調査報告書／M365Copilot連携_基幹システム構築手順書／基幹システム構築 初心者向け 全10冊／RAG構築 全4冊／プロコード開発環境 構築手順書／CAD連携・Box写真AI学習 構築保守手順書</td></tr>
+<tr><td>⑦ 利用者向け活用スキル</td><td>利用者向け_事前学習・利用手順書／業務環境用_CopilotChatプロンプト集／M365Copilot_高クオリティ成果物 制作ガイド／現場向け_Copilot成果物づくり実践手順書／M365Copilotの捉え方と使い方 メンタルモデル図解／AI比較_なぜM365Copilotは分かりにくいか</td></tr>
+<tr><td>⑧ Cowork</td><td>違いと仕組み_ゼロベース解説／経営判断サマリ／IT管理者チェックリスト／パイロット計画書／セキュリティ設計書（D1〜D10の統制設計・J-SOX/ITGCマッピング）</td></tr>
+<tr><td>⑨ 管理・運用</td><td>M365設定変更_設計書／運用設計案／パラメータシート（変更後）／設定見直し_管理責任者説明資料＋別紙5点／M365Copilot_管理構造_全体図・図のみ・システム仕様書／M365設定変更タスク管理 機能構成調査報告書／管理者ロール依頼資料／<b>Microsoft管理センター全機能一覧（609行）</b>／PowerShellツール集（GUI 3本）／m365-powershell-admin-guide（12例）</td></tr>
+<tr><td>⑩ 業務アプリ構築</td><td>空調メンテナンス業_業務支援システム構築手順書／空調メンテナンス要員手配アプリ 構築手順書</td></tr>
+<tr><td>⑪ SharePoint</td><td>初心者向けサイト構築手順書／機能と応用例／連絡可能時間表示 構築手順書（Graph getSchedule）</td></tr>
+<tr><td>⑫ GitHub Copilot</td><td>始め方ガイド／機能解説とAI連携（Claude・Gemini・GPT のモデル選択）</td></tr>
+<tr><td>関連（Microsoft周辺）</td><td>Azure OpenAI×M365 Copilot×Power Platform 実践調査報告書（18章）＋請求書・見積・経費精算 実装調査／確認依頼4項目 技術調査（SharePointリスト・PAD・クラウド連携・Office Scripts）／ワークフロー型基幹システム Azure IaaS 設計書・構成図・統合設計書／センサー×クラウドAI 低コスト構築ガイド</td></tr>
+</table>
+
+<h2 id="s12-2">12-2　未確認事項の総覧</h2>
+<p class="small">各調査で「断定しなかった」事項を横断的に集約したもの。本書の記述のうち、以下に該当する部分は実機確認・ベンダー確認を経てから意思決定に使うこと。</p>
+<table>
+<tr><th style="width:22%">領域</th><th>未確認事項</th></tr>
+<tr><td>ライセンス・課金</td><td>M365 Copilot 包含分の<b>フェアユース上限の具体値</b>／自律起動の実効消費レート／従量課金のみ運用時のクラウドフロー使用権／Power Apps Per App・Copilot Studio 従量の<b>日本円単価</b>（公式非掲載）／テナント既定 Dataverse 容量の不整合（5GB・15GB の記載揺れ）</td></tr>
+<tr><td>ライセンス剥奪時</td><td>作成済み共有エージェントの存続・編集権／チャット履歴・メモリ・下書きエージェントの保持と復元可否</td></tr>
+<tr><td>Copilot Studio</td><td>M365 Copilot チャネルでの Adaptive Card 入力（Action.Submit）の完全動作／カードのデータURI上限の実測値／Teamsモバイルでのカード表示差／新オーケストレーターの挙動差</td></tr>
+<tr><td>権限・管理</td><td>Global Reader で容量ページ・ライセンス消費ページが見えるか（原則から見えない可能性大）／「agent author」ロールの日本語表記／条件付きアクセス（MFA）によるインベントリのロード失敗の有無</td></tr>
+<tr><td>共有制限・棚卸し</td><td>Graph Package Management API のライセンス要件の実態／Agent Builder 製への Dataverse 方式適用の可否／Teams アプリカタログ系手段の実効性／監査ログによる共有検知の網羅性</td></tr>
+<tr><td>Box連携</td><td>方式①のクロールアクセスの監査可否／Box Zones 利用時に複製分へレジデンシー保証が及ばない点のDPA上の扱い／Box MCP Server コネクタの Preview 表記の扱い</td></tr>
+<tr><td>Purview・DLP</td><td>「Processing prompts」の override 可否（非対応と読めるが明示なし）／Japan PII テンプレートの誤検知率／Endpoint DLP の E3 での可否（表にE3列なし＝不可と読める）</td></tr>
+<tr><td>Azure OpenAI</td><td>On Your Data 廃止後の推奨移行先の確定／小規模PoCのコスト実測／セキュリティトリミング3方式の実装難度</td></tr>
+<tr><td>マネージド環境</td><td>準拠通知の実際の強制タイミング／ロールバック時に失われる統制の範囲</td></tr>
+<tr><td>その他</td><td>キャンバスアプリ旧埋め込みの既存アプリ停止時期（公式は "limited time" のみ）／後継機能のGA時期／PPAC 読み取り専用ロールのGA時期</td></tr>
+</table>
+
+<h2 id="s12-3">12-3　時限性のある日付（ウォッチリスト）</h2>
+<table>
+<tr><th style="width:18%">日付</th><th style="width:34%">事象</th><th>影響</th></tr>
+<tr><td>2026-03-31（済）</td><td>トレンドマイクロ 従来型TSSLライセンス販売終了・ビジネスセキュリティ（オンプレ）サポート終了</td><td>エンドポイント更改の起点</td></tr>
+<tr><td>2026-04-20（済）</td><td>Copilot Credits 前払いパックが Azure サブスクリプション不要に</td><td>調達の障壁が下がった</td></tr>
+<tr><td>2026-05（済）</td><td>アドオン未保有者の Office アプリ内 Copilot Chat 削除（2,000席超テナント）</td><td>層別設計の前提が変わる</td></tr>
+<tr><td>2026-06（済）</td><td>マネージド環境のライセンス準拠通知 開始／Copilot Studio 3ハーネス構成へ再編</td><td>既定環境のマネージド化判断に直結</td></tr>
+<tr><td>2026-07-01（済）</td><td>Microsoft 365 値上げ適用開始（E3 +8.3%・E5 +5.3%。既存契約は更新時から）</td><td>費用試算の再計算</td></tr>
+<tr><td><b>2026-07-31（済）</b></td><td><b>Restricted SharePoint Search の新規有効化 不可</b></td><td>RCD へ移行</td></tr>
+<tr><td>2026-07-29（済）</td><td>Dataverse プロンプト列 GA</td><td>データ層AIの選択肢</td></tr>
+<tr><td><b>2026-10-14</b></td><td><b>Azure OpenAI「On Your Data」廃止</b></td><td>RAG実装方式の作り直し要否を判断</td></tr>
+<tr><td><b>2026-11-01</b></td><td><b>AI Builder クレジット消滅 → Copilot Credits へ統合</b>（シードクレジットもこの日まで）</td><td>AI Builder 前提の費用設計を作り直す</td></tr>
+<tr><td>2026-12-31</td><td>Apex One SaaS サポート終了</td><td>該当する場合は年内に移行判断</td></tr>
+<tr><td>2027-02／2027-04</td><td>Azure OpenAI の旧世代モデル リタイア予定（gpt-5 系／gpt-4.1・4o 系）</td><td>モデル固定実装の棚卸し</td></tr>
+<tr><td>2027-04</td><td>新リース会計基準 適用（周辺領域）</td><td>該当業種の時間軸イベント</td></tr>
+<tr><td>継続</td><td>EU AI Act の施行スケジュール（Digital Omnibus による延期）／個情法 令和8年改正法案（課徴金導入）</td><td>四半期レビュー対象</td></tr>
+</table>
+
+<h2 id="s12-4">12-4　用語集</h2>
+<table>
+<tr><th style="width:26%">用語</th><th>意味</th></tr>
+<tr><td>EDP（Enterprise Data Protection）</td><td>テナントデータを基盤モデルの学習に使用しない等の企業向けデータ保護枠組み。<b>職場アカウントでのサインイン時に適用</b></td></tr>
+<tr><td>グラウンディング</td><td>回答の根拠となるデータに接地させること。Web接地／work接地（Graph）／ファイル接地がある</td></tr>
+<tr><td>ゼロレート（No charge）</td><td>M365 Copilot ライセンス保有者の利用がクレジット消費として課金されないこと</td></tr>
+<tr><td>Copilot Credits</td><td>テナント単位の従量課金単位。$0.01／クレジット</td></tr>
+<tr><td>オーケストレーション</td><td>どのトピック・ツール・ナレッジを使うかを決める仕組み。生成／クラシックの2方式</td></tr>
+<tr><td>宣言型エージェント（DA）</td><td>Copilot のオーケストレーターとモデルをそのまま使うエージェント</td></tr>
+<tr><td>カスタムエンジンエージェント（CEA）</td><td>オーケストレーションとモデルを自前で持つエージェント</td></tr>
+<tr><td>Adaptive Card</td><td>チャット内に表示するカードUI。表・フォーム・画像の表示に使う</td></tr>
+<tr><td>エージェントフロー</td><td>Copilot Studio 内で作るフロー。Power Automate ライセンス不要</td></tr>
+<tr><td>MCP（Model Context Protocol）</td><td>エージェントと外部ツールを接続する業界標準プロトコル</td></tr>
+<tr><td>DSPM for AI</td><td>Purview の AI 利用可視化・推奨・ワンクリックポリシー機能</td></tr>
+<tr><td>RCD／RSS</td><td>Restricted Content Discovery（推奨）／Restricted SharePoint Search（退役）</td></tr>
+<tr><td>DLP</td><td>データ損失防止。Purview DLP（データ）と Power Platform DLP（コネクタ）は<b>別物</b></td></tr>
+<tr><td>マネージド環境</td><td>Power Platform の高度統制機能群。<b>全利用者にプレミアムライセンスを要求する</b></td></tr>
+<tr><td>シード（seeded）ライセンス</td><td>M365 に付属する Power Platform の利用権。標準コネクタのみ</td></tr>
+<tr><td>委任（Delegation）</td><td>Power Apps のデータ処理をデータソース側に任せる仕組み。非対応関数は先頭N件しか処理しない</td></tr>
+<tr><td>ALM</td><td>アプリケーションライフサイクル管理。ソリューションによる開発→本番の移送</td></tr>
+<tr><td>ACM</td><td>Teams のアプリ集中管理（app centric management）</td></tr>
+<tr><td>IPE／EUC</td><td>企業作成情報／エンドユーザーコンピューティング。J-SOX上の統制対象</td></tr>
+<tr><td>XPIADetected</td><td>Purview 監査に記録されるプロンプトインジェクション検知フラグ</td></tr>
+</table>
+
+<div class="fnote">
+本書は、2026年6月下旬から9月上旬にかけて作成した Microsoft 関連成果物 約150ファイルの内容を、主題別に再編成して統合したものである。個々の手順・出典URL・画面キャプチャは原成果物に収録されている。仕様・価格は調査時点のものであり、Microsoft 側の変更が頻繁なため、意思決定前には第XII部 12-2・12-3 に照らして再確認すること。<br>
+編集日：2026年9月8日
+</div>
+
+</body>
+</html>
